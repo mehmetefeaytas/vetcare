@@ -214,21 +214,42 @@ hesaplanıyor, tüm sayılar `SUM/COUNT/AVG` ile üretiliyor.
 
 ## 6. Test ve doğrulama
 
-`scripts/smoke_test.py` — Flask test istemcisiyle 69 kontrol:
+`scripts/smoke_test.py` — Flask test istemcisiyle 70 kontrol:
 
 - Anonim erişim (5 kontrol)
 - Müşteri akışı: giriş, sepete ekleme, sipariş, sahiplik ihlali (10)
-- Admin paneli: 15 sayfa + 10 rapor + 10 CSV + ürün CRUD + stok güncelleme (40)
+- Admin paneli: 15 sayfa + 10 rapor + 10 CSV + ürün CRUD + stok güncelleme (41)
 - Kasiyer POS: sepet, satış, yetki reddi (5)
 - Veteriner: randevu listesi ve detayı (2)
 - SQL günlüğü: kayıt sayısı, tip dağılımı, maskeleme, sayfa etiketi (5)
 
 ```
-Sonuç: 69 geçti, 0 başarısız
+Sonuç: 70 geçti, 0 başarısız
+```
+
+`scripts/verify.py` — 41 kontrol, ödev gereksinimlerini ve veri bütünlüğünü
+doğrular: minimum veri sayıları, üç ilişki tipinin kurulu olması, FK ihlali
+olmaması, negatif stok olmaması, fatura matematiği, ödeme toplamlarının satışla
+eşleşmesi, şifrelerin hash'li olması ve 10 raporun tamamının çalışması.
+
+```
+Sonuç: 41 geçti, 0 başarısız
 ```
 
 `scripts/run_reports.py` — 10 raporu SQL'iyle birlikte terminalde çalıştırır.
 Canlı demoda "sonuçlar gerçekten sorgudan mı geliyor?" sorusunun kanıtı.
+
+### Testte bulunan gerçek hata
+
+Ürün ekleme akışında ciddi bir hata yakalandı: `SELECT last_insert_rowid()`
+çağrısı, araya giren `query_log` INSERT'i yüzünden **log satırının** id'sini
+döndürüyordu. Sonuç: yeni ürünün stok satırları yanlış ürün id'sine yazılmaya
+çalışılıyor ve `FOREIGN KEY constraint failed` alınıyordu.
+
+**Çözüm:** `db.execute()` zaten `cursor.lastrowid` döndürüyor — bu değer log
+INSERT'inden **önce** yakalanıyor. Ürün + stok satırları tek `transaction()`
+içine alındı, böylece kısmi kayıt da imkânsız hale geldi. Bu senaryo smoke
+testine regresyon kontrolü olarak eklendi (`yeni ürün tüm şubelerde stoklandı`).
 
 ---
 
@@ -257,14 +278,15 @@ sql/03_reports.sql         10 rapor sorgusu (yorumlu)
 scripts/init_db.py         Veritabanını sıfırdan oluşturur
 scripts/seed.py            20 müşteri, 5 kasiyer, 25 hayvan, 320 sipariş
 scripts/run_reports.py     Raporları SQL'iyle terminalde çalıştırır
-scripts/smoke_test.py      69 kontrollük uçtan uca test
+scripts/smoke_test.py      70 kontrollük uçtan uca test
+scripts/verify.py          Ödev gereksinimleri + bütünlük doğrulaması (41 kontrol)
 app/db.py                  Tek SQL kapısı + query_log denetimi
 app/auth.py                Giriş/kayıt, rol dekoratörleri
 app/shop.py                Vitrin, sepet, sipariş, hayvan kayıtları
 app/admin.py               Ürün/stok/sipariş/kullanıcı/rapor/SQL günlüğü
 app/staff.py               Kasiyer POS + veteriner muayene ekranı
 app/reports.py             10 rapor tanımı (SQL + başlık + iş sorusu)
-app/templates/             34 Jinja2 şablonu
+app/templates/             36 Jinja2 şablonu
 docs/ER.md                 ER diyagramı ve tasarım dokümanı
 docs/RAPOR.md              Bu rapor
 ```

@@ -65,9 +65,19 @@ Bu çıktı, web arayüzündeki raporların **aynı sorgulardan** üretildiğini
 ## Test
 
 ```bash
+# Uygulama akışı ve yetki kontrolleri (70 kontrol)
 .venv.nosync/bin/python scripts/smoke_test.py
-# → Sonuç: 69 geçti, 0 başarısız
+# → Sonuç: 70 geçti, 0 başarısız
+
+# Ödev gereksinimleri + veritabanı bütünlüğü (41 kontrol)
+.venv.nosync/bin/python scripts/verify.py
+# → Sonuç: 41 geçti, 0 başarısız
 ```
+
+`verify.py` ödevde istenen minimumları tek tek doğrular: 50+ ürün, 20 müşteri,
+5 kasiyer, yüzlerce sipariş, 1-1 / 1-N / N-N ilişkilerin kurulu olması, FK ihlali
+olmaması, negatif stok olmaması, fatura matematiğinin tutarlılığı, şifrelerin
+hash'lenmiş olması ve 10 raporun tamamının çalışması.
 
 ---
 
@@ -82,7 +92,8 @@ scripts/
   init_db.py             Veritabanını sıfırdan kurar
   seed.py                Kullanıcı/hayvan/sipariş verisi üretir
   run_reports.py         Raporları SQL'iyle terminalde gösterir
-  smoke_test.py          Uçtan uca test (69 kontrol)
+  smoke_test.py          Uçtan uca test (70 kontrol)
+  verify.py              Ödev gereksinimleri + bütünlük doğrulaması (41 kontrol)
 app/
   db.py                  Tek SQL erişim kapısı + query_log denetimi
   auth.py                Giriş, kayıt, rol dekoratörleri
@@ -90,7 +101,7 @@ app/
   admin.py               Ürün, stok, sipariş, kullanıcı, rapor, SQL günlüğü
   staff.py               Kasiyer POS + veteriner muayene
   reports.py             10 rapor tanımı (SQL + başlık)
-  templates/             34 Jinja2 şablonu
+  templates/             36 Jinja2 şablonu
   static/                Bootstrap 5 + özel CSS
 docs/
   ER.md                  ER diyagramı (Mermaid) ve tasarım dokümanı
