@@ -28,6 +28,6 @@ if __name__ == "__main__":
         print("    python scripts/seed.py")
         sys.exit(1)
 
-    print(f"VetCare başlıyor → http://127.0.0.1:5001")
+    print("VetCare başlıyor → http://127.0.0.1:5001")
     print(f"Veritabanı: {DB_PATH}")
     app.run(host="127.0.0.1", port=5001, debug=True)

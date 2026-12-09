@@ -4,7 +4,6 @@ from __future__ import annotations
 import csv
 import io
 import sqlite3
-from datetime import date, timedelta
 
 from flask import (Blueprint, Response, abort, flash, g, redirect,
                    render_template, request, url_for)

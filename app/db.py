@@ -19,7 +19,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 
-from flask import g, has_request_context, request, session
+from flask import g, has_request_context, request
 
 from .config import DB_PATH
 
