@@ -22,10 +22,10 @@
     </div>
 
     <div class="ms-auto d-flex align-items-center gap-2">
-      <a class="btn btn-soft btn-sm position-relative" href="{{ url_for('shop.cart') }}">
-        🛒 Sepet
+      <a class="btn btn-soft btn-sm position-relative d-inline-flex align-items-center gap-1" href="{{ url_for('shop.cart') }}">
+        <span>🛒</span><span class="d-none d-sm-inline">Sepet</span>
         {% if cart_count %}
-          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ cart_count }}</span>
+          <span class="badge rounded-pill bg-danger ms-1">{{ cart_count }}</span>
         {% endif %}
       </a>
 

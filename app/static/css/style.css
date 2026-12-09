@@ -114,6 +114,12 @@ a:hover { color: var(--brand-dark); }
 .badge-rx { background: #fef3c7; color: #92400e; font-weight: 600; }
 .badge-low { background: #fee2e2; color: #991b1b; font-weight: 600; }
 
+.btn-check:checked + .btn {
+  background: #e6f7f4; border-color: var(--brand); color: var(--brand-dark);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.btn-check:focus-visible + .btn { box-shadow: 0 0 0 3px rgba(20, 184, 166, .25); }
+
 /* ---------------------------------------------------------------- tables */
 .table-vet { font-size: .86rem; margin-bottom: 0; }
 .table-vet thead th {
