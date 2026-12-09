@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv
+.venv/
+.venv.nosync
+.venv.nosync/
+*.egg-info/
+
+# Veritabanı (örnek veriler script ile üretilir)
+data/
+data.nosync/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Rapor çıktıları
+exports/*.csv
+!exports/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editör
+.idea/
+.vscode/

@@ -1,0 +1,42 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Hayvanlar{% endblock %}
+{% block page_title %}Hayvan kayıtları{% endblock %}
+{% block page_subtitle %}{{ pets|length }} kayıt · sahip (users) ile 1-N{% endblock %}
+
+{% block content %}
+{% from 'partials/macros.html' import pet_icon %}
+<div class="card-vet">
+  <div class="card-header">
+    <form class="d-flex gap-2" method="get">
+      <input class="form-control form-control-sm" type="search" name="q" value="{{ q }}"
+             placeholder="Hayvan veya sahip adı" style="max-width:280px">
+      <button class="btn btn-sm btn-soft" type="submit">Ara</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-vet">
+      <thead>
+        <tr><th>Hayvan</th><th>Tür / Irk</th><th>Sahip</th><th>Doğum</th>
+            <th class="text-end">Kilo</th><th class="text-center">Muayene</th>
+            <th>Son ziyaret</th><th>Çip</th></tr>
+      </thead>
+      <tbody>
+        {% for p in pets %}
+          <tr>
+            <td class="fw-semibold">
+              {{ pet_icon(p['species']) }} {{ p['name'] }}
+            </td>
+            <td class="text-muted">{{ p['species'] }}{% if p['breed'] %} · {{ p['breed'] }}{% endif %}</td>
+            <td>{{ p['owner_name'] }}</td>
+            <td class="text-muted">{{ p['birth_date']|date_only if p['birth_date'] else '—' }}</td>
+            <td class="text-end">{{ p['weight_kg'] or '—' }}</td>
+            <td class="text-center"><span class="badge badge-soft">{{ p['visit_count'] }}</span></td>
+            <td class="text-muted">{{ p['last_visit']|dt if p['last_visit'] else '—' }}</td>
+            <td class="mono small text-muted">{{ p['microchip_no'] or '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

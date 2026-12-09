@@ -1,0 +1,72 @@
+{% extends 'admin/layout.html' %}
+{% block title %}{{ report.code }} · {{ report.title }}{% endblock %}
+{% block page_title %}{{ report.code }} — {{ report.title }}{% endblock %}
+{% block page_subtitle %}{{ report.question }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <a class="btn btn-sm btn-light border" href="{{ url_for('admin.reports') }}">← Tüm raporlar</a>
+  <div class="d-flex gap-2">
+    <a class="btn btn-sm btn-soft" href="{{ url_for('admin.report_csv', key=report.key) }}">CSV indir</a>
+  </div>
+</div>
+
+<div class="card-vet mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Sonuç <span class="text-muted small">({{ rows|length }} satır)</span></span>
+    <button class="btn btn-sm btn-light border sql-toggle" type="button"
+            data-bs-toggle="collapse" data-bs-target="#sqlPanel">Sorguyu göster</button>
+  </div>
+
+  <div class="collapse" id="sqlPanel">
+    <div class="p-3 bg-dark">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="small text-white-50">Bu raporu üreten SQL ifadesi</span>
+        <button class="btn btn-sm btn-outline-light" type="button" onclick="copySql(this)">Kopyala</button>
+      </div>
+      <pre class="sql-block" id="sqlText">{{ report.sql.strip() }}</pre>
+      <div class="small text-white-50 mt-2">
+        Parametreler: {{ report.params if report.params else 'yok' }} ·
+        Sayfa etiketi <code class="text-info">report.{{ report.key }}</code> ile
+        <code class="text-info">query_log</code> tablosuna yazılır.
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table table-vet">
+      <thead>
+        <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>{% for cell in row %}<td>{{ cell if cell is not none else '—' }}</td>{% endfor %}</tr>
+        {% else %}
+          <tr><td colspan="{{ headers|length or 1 }}" class="text-center text-muted py-4">
+            Bu dönem için kayıt bulunamadı.
+          </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="alert alert-light border small mb-0">
+  “Bu ay” filtresi sabit bir tarih değildir:
+  <code>strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now')</code> ile
+  çalıştırıldığı ana göre hesaplanır.
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function copySql(btn) {
+    var text = document.getElementById('sqlText').innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      var old = btn.innerText;
+      btn.innerText = 'Kopyalandı ✓';
+      setTimeout(function () { btn.innerText = old; }, 1500);
+    });
+  }
+</script>
+{% endblock %}

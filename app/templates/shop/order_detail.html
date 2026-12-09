@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Sipariş {{ order['order_no'] }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <a class="small text-muted" href="{{ url_for('shop.my_orders') }}">← Siparişlerim</a>
+    <h4 class="mb-0 mt-1">Sipariş {{ order['order_no'] }}</h4>
+  </div>
+  <span class="badge bg-{{ STATUS_CLASS.get(order['status'], 'secondary') }} fs-6">
+    {{ STATUS_TR.get(order['status'], order['status']) }}
+  </span>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card-vet">
+      <div class="card-header">Sipariş kalemleri</div>
+      <table class="table table-vet">
+        <thead>
+          <tr><th>Ürün</th><th class="text-center">Adet</th><th class="text-end">Birim</th><th class="text-end">Tutar</th></tr>
+        </thead>
+        <tbody>
+          {% for i in items %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ i['name'] }}</div>
+                <div class="text-muted small mono">{{ i['sku'] }}</div>
+              </td>
+              <td class="text-center">{{ i['quantity'] }}</td>
+              <td class="text-end">{{ i['unit_price_kurus']|money }}</td>
+              <td class="text-end">{{ (i['quantity'] * i['unit_price_kurus'])|money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if order['total_kurus'] is not none %}
+        <div class="p-3 border-top">
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-muted">Ara toplam</span><span>{{ order['subtotal_kurus']|money }}</span>
+          </div>
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-muted">İndirim</span><span>-{{ order['discount_kurus']|money }}</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 mt-2">
+            <span>Genel toplam</span><span>{{ order['total_kurus']|money }}</span>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-vet p-4 mb-3">
+      <h6 class="mb-3">Sipariş bilgisi</h6>
+      <dl class="row small mb-0">
+        <dt class="col-5 text-muted fw-normal">Tarih</dt><dd class="col-7">{{ order['order_date']|dt }}</dd>
+        <dt class="col-5 text-muted fw-normal">Kanal</dt><dd class="col-7">{{ 'Online' if order['channel'] == 'ONLINE' else 'Mağaza (POS)' }}</dd>
+        <dt class="col-5 text-muted fw-normal">Şube</dt><dd class="col-7">{{ order['branch_name'] }}</dd>
+        {% if order['invoice_no'] %}
+          <dt class="col-5 text-muted fw-normal">Fatura</dt><dd class="col-7 mono">{{ order['invoice_no'] }}</dd>
+        {% endif %}
+        {% if order['notes'] %}
+          <dt class="col-5 text-muted fw-normal">Not</dt><dd class="col-7">{{ order['notes'] }}</dd>
+        {% endif %}
+      </dl>
+    </div>
+
+    {% if payments %}
+      <div class="card-vet p-4">
+        <h6 class="mb-3">Ödemeler</h6>
+        {% for p in payments %}
+          <div class="d-flex justify-content-between small mb-2">
+            <span class="text-muted">{{ PAYMENT_TR.get(p['method'], p['method']) }}</span>
+            <span>{{ p['amount_kurus']|money }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

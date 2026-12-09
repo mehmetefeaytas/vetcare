@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Kayıt ol{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card-vet p-4">
+      <h4 class="mb-1">Hesap oluştur</h4>
+      <p class="text-muted small mb-4">
+        Yeni kayıtlar <strong>müşteri</strong> rolüyle açılır. Admin ve kasiyer
+        hesapları yalnızca yönetici tarafından atanır.
+      </p>
+
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label" for="full_name">Ad soyad</label>
+          <input class="form-control" id="full_name" name="full_name" required
+                 value="{{ request.form.get('full_name', '') }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">E-posta</label>
+          <input type="email" class="form-control" id="email" name="email" required
+                 value="{{ request.form.get('email', '') }}">
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="phone">Telefon</label>
+            <input class="form-control" id="phone" name="phone"
+                   value="{{ request.form.get('phone', '') }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="city">Şehir</label>
+            <input class="form-control" id="city" name="city"
+                   value="{{ request.form.get('city', '') }}">
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="password">Şifre</label>
+            <input type="password" class="form-control" id="password" name="password"
+                   minlength="6" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="password2">Şifre (tekrar)</label>
+            <input type="password" class="form-control" id="password2" name="password2"
+                   minlength="6" required>
+          </div>
+        </div>
+        <div class="small text-muted mb-3">Şifre en az 6 karakter olmalıdır.</div>
+        <button class="btn btn-brand w-100" type="submit">Kayıt ol</button>
+      </form>
+
+      <div class="text-center small text-muted mt-3">
+        Zaten hesabınız var mı? <a href="{{ url_for('auth.login') }}">Giriş yapın</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

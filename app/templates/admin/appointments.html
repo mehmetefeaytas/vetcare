@@ -1,0 +1,45 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Randevular{% endblock %}
+{% block page_title %}Randevular{% endblock %}
+{% block page_subtitle %}Muayene kayıtları · son 200 kayıt{% endblock %}
+
+{% block content %}
+<div class="card-vet">
+  <div class="card-header d-flex flex-wrap gap-2">
+    <a class="btn btn-sm {{ 'btn-brand' if not status else 'btn-light border' }}"
+       href="{{ url_for('admin.appointments') }}">Tümü</a>
+    {% for code, label in STATUS_TR.items() if code in ['SCHEDULED','COMPLETED','CANCELLED','NO_SHOW'] %}
+      <a class="btn btn-sm {{ 'btn-brand' if status == code else 'btn-light border' }}"
+         href="{{ url_for('admin.appointments', durum=code) }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="table-wrap">
+    <table class="table table-vet">
+      <thead>
+        <tr><th>Tarih</th><th>Hayvan</th><th>Sahip</th><th>Veteriner</th>
+            <th>Şube</th><th>Neden</th><th>Teşhis</th><th>Durum</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+          <tr>
+            <td class="text-nowrap">{{ a['scheduled_at']|dt }}</td>
+            <td class="fw-semibold">{{ a['pet_name'] }}<div class="text-muted fw-normal" style="font-size:.72rem">{{ a['species'] }}</div></td>
+            <td>{{ a['owner_name'] }}</td>
+            <td class="text-muted">{{ a['vet_name'] }}</td>
+            <td class="text-muted">{{ a['branch_name'] }}</td>
+            <td class="text-muted small">{{ a['reason'] or '—' }}</td>
+            <td class="small">{{ a['diagnosis'] or '—' }}</td>
+            <td><span class="badge bg-{{ STATUS_CLASS.get(a['status'], 'secondary') }}">{{ STATUS_TR.get(a['status'], a['status']) }}</span></td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-light border" href="{{ url_for('staff.vet_appointment_detail', appointment_id=a['id']) }}">Aç</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="9" class="text-center text-muted py-4">Kayıt bulunamadı.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

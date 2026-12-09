@@ -1,0 +1,22 @@
+{#- Kategori adına göre ürün ikonu döndürür.
+    Tek yerde tanımlı; katalog, ürün detayı ve sepet aynı makroyu kullanır. -#}
+{% macro category_icon(category_name) -%}
+  {%- set cat = category_name or '' -%}
+  {%- if cat in ['Mama', 'Kedi Maması', 'Köpek Maması', 'Kuş Yemi'] -%}🥣
+  {%- elif cat in ['İlaç', 'Antibiyotik', 'Parazit Kontrolü', 'Aşı'] -%}💊
+  {%- elif cat in ['Takviye', 'Vitamin & Mineral', 'Eklem & Kemik'] -%}🌿
+  {%- elif cat in ['Aksesuar', 'Tasma & Gezdirme'] -%}🦴
+  {%- elif cat == 'Oyuncak' -%}🎾
+  {%- elif cat in ['Bakım & Hijyen', 'Kedi Kumu'] -%}🧴
+  {%- else -%}🐾
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro pet_icon(species) -%}
+  {%- if species == 'Kedi' -%}🐱
+  {%- elif species == 'Köpek' -%}🐶
+  {%- elif species == 'Kuş' -%}🐦
+  {%- elif species == 'Tavşan' -%}🐰
+  {%- else -%}🐾
+  {%- endif -%}
+{%- endmacro %}

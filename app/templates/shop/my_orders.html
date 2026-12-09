@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Siparişlerim{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h4 class="mb-1">Siparişlerim</h4>
+    <div class="text-muted small">Yalnızca kendi siparişleriniz listelenir (rol bazlı filtre).</div>
+  </div>
+  <a class="btn btn-soft btn-sm" href="{{ url_for('shop.index') }}">Yeni sipariş</a>
+</div>
+
+{% if orders %}
+<div class="card-vet">
+  <div class="table-wrap">
+    <table class="table table-vet">
+      <thead>
+        <tr>
+          <th>Sipariş No</th><th>Tarih</th><th>Şube</th><th>Kanal</th>
+          <th class="text-center">Kalem</th><th class="text-end">Tutar</th>
+          <th>Durum</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td class="mono">{{ o['order_no'] }}</td>
+            <td>{{ o['order_date']|dt }}</td>
+            <td>{{ o['branch_name'] }}</td>
+            <td>
+              <span class="badge {{ 'badge-soft' if o['channel'] == 'ONLINE' else 'bg-light text-dark border' }}">
+                {{ 'Online' if o['channel'] == 'ONLINE' else 'Mağaza' }}
+              </span>
+            </td>
+            <td class="text-center">{{ o['item_count'] }}</td>
+            <td class="text-end fw-semibold">{{ (o['total_kurus'] or o['subtotal_kurus'])|money }}</td>
+            <td><span class="badge bg-{{ STATUS_CLASS.get(o['status'], 'secondary') }}">{{ STATUS_TR.get(o['status'], o['status']) }}</span></td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-light border" href="{{ url_for('shop.order_detail', order_id=o['id']) }}">Detay</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+  <div class="empty-state card-vet">
+    <span class="emoji">📦</span>
+    <div class="fw-semibold">Henüz siparişiniz yok.</div>
+    <a class="btn btn-brand mt-3" href="{{ url_for('shop.index') }}">İlk siparişinizi verin</a>
+  </div>
+{% endif %}
+{% endblock %}

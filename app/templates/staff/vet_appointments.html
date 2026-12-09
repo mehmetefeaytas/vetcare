@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Randevularım{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h4 class="mb-0">Muayene randevuları</h4>
+    <div class="text-muted small">{{ current_user['full_name'] }} · veteriner hekim ekranı</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-sm {{ 'btn-brand' if not status else 'btn-light border' }}"
+       href="{{ url_for('staff.vet_appointments') }}">Tümü</a>
+    {% for code, label in STATUS_TR.items() if code in ['SCHEDULED','COMPLETED','NO_SHOW'] %}
+      <a class="btn btn-sm {{ 'btn-brand' if status == code else 'btn-light border' }}"
+         href="{{ url_for('staff.vet_appointments', durum=code) }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card-vet">
+  <div class="table-wrap">
+    <table class="table table-vet">
+      <thead>
+        <tr><th>Tarih</th><th>Hayvan</th><th>Sahip</th><th>Neden</th>
+            <th>Teşhis</th><th class="text-center">Reçete</th><th>Durum</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+          <tr>
+            <td class="text-nowrap">{{ a['scheduled_at']|dt }}</td>
+            <td class="fw-semibold">{{ a['pet_name'] }}
+              <div class="text-muted fw-normal" style="font-size:.72rem">{{ a['species'] }}{% if a['breed'] %} · {{ a['breed'] }}{% endif %}</div>
+            </td>
+            <td>{{ a['owner_name'] }}</td>
+            <td class="text-muted small">{{ a['reason'] or '—' }}</td>
+            <td class="small">{{ a['diagnosis'] or '—' }}</td>
+            <td class="text-center">
+              {% if a['has_rx'] %}<span class="badge badge-soft">var</span>{% else %}<span class="text-muted">—</span>{% endif %}
+            </td>
+            <td><span class="badge bg-{{ STATUS_CLASS.get(a['status'], 'secondary') }}">{{ STATUS_TR.get(a['status'], a['status']) }}</span></td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-soft" href="{{ url_for('staff.vet_appointment_detail', appointment_id=a['id']) }}">Muayene</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="text-center text-muted py-4">Randevu bulunamadı.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

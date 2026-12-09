@@ -1,0 +1,69 @@
+<nav class="navbar-vet py-2">
+  <div class="container d-flex align-items-center gap-2">
+    <a class="brand me-2" href="{{ url_for('shop.index') }}">
+      <span class="brand-mark">🐾</span> VetCare
+    </a>
+
+    <div class="d-none d-lg-flex align-items-center gap-1 ms-2">
+      <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.index' }}" href="{{ url_for('shop.index') }}">Mağaza</a>
+      {% if current_user and 'customer' in current_roles %}
+        <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.my_orders' }}" href="{{ url_for('shop.my_orders') }}">Siparişlerim</a>
+        <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.my_pets' }}" href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a>
+      {% endif %}
+      {% if current_user and 'admin' in current_roles %}
+        <a class="nav-link-vet" href="{{ url_for('admin.dashboard') }}">Yönetim Paneli</a>
+      {% endif %}
+      {% if current_user and 'cashier' in current_roles %}
+        <a class="nav-link-vet" href="{{ url_for('staff.pos') }}">Kasa</a>
+      {% endif %}
+      {% if current_user and 'vet' in current_roles %}
+        <a class="nav-link-vet" href="{{ url_for('staff.vet_appointments') }}">Randevular</a>
+      {% endif %}
+    </div>
+
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <a class="btn btn-soft btn-sm position-relative" href="{{ url_for('shop.cart') }}">
+        🛒 Sepet
+        {% if cart_count %}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ cart_count }}</span>
+        {% endif %}
+      </a>
+
+      {% if current_user %}
+        <div class="dropdown">
+          <button class="btn btn-sm btn-light border d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+            <span class="avatar">{{ current_user['full_name'][:1] }}</span>
+            <span class="d-none d-md-inline small">{{ current_user['full_name'] }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li class="px-3 py-2">
+              <div class="small fw-semibold">{{ current_user['full_name'] }}</div>
+              <div class="text-muted" style="font-size:.75rem">{{ current_user['email'] }}</div>
+              <div class="mt-1">
+                {% for role in current_roles %}
+                  <span class="badge badge-soft">{{ ROLE_TR.get(role, role) }}</span>
+                {% endfor %}
+              </div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            {% if 'customer' in current_roles %}
+              <li><a class="dropdown-item" href="{{ url_for('shop.my_orders') }}">Siparişlerim</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a></li>
+            {% endif %}
+            {% if 'admin' in current_roles %}
+              <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}">Yönetim Paneli</a></li>
+            {% endif %}
+            <li>
+              <form method="post" action="{{ url_for('auth.logout') }}">
+                <button class="dropdown-item text-danger" type="submit">Çıkış yap</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      {% else %}
+        <a class="btn btn-sm btn-light border" href="{{ url_for('auth.login') }}">Giriş</a>
+        <a class="btn btn-sm btn-brand" href="{{ url_for('auth.register') }}">Kayıt ol</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>

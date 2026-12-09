@@ -1,0 +1,78 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Sipariş {{ order['order_no'] }}{% endblock %}
+{% block page_title %}Sipariş {{ order['order_no'] }}{% endblock %}
+{% block page_subtitle %}{{ order['order_date']|dt }} · {{ order['channel'] }}{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-vet">
+      <div class="card-header">Kalemler</div>
+      <table class="table table-vet">
+        <thead><tr><th>Ürün</th><th>SKU</th><th class="text-center">Adet</th>
+                   <th class="text-end">Birim</th><th class="text-end">Tutar</th></tr></thead>
+        <tbody>
+          {% for i in items %}
+            <tr>
+              <td class="fw-semibold">{{ i['name'] }}</td>
+              <td class="mono text-muted">{{ i['sku'] }}</td>
+              <td class="text-center">{{ i['quantity'] }}</td>
+              <td class="text-end">{{ i['unit_price_kurus']|money }}</td>
+              <td class="text-end">{{ (i['quantity'] * i['unit_price_kurus'])|money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        {% if order['total_kurus'] is not none %}
+          <tfoot>
+            <tr><td colspan="4" class="text-end text-muted">Ara toplam</td><td class="text-end">{{ order['subtotal_kurus']|money }}</td></tr>
+            <tr><td colspan="4" class="text-end text-muted">İndirim</td><td class="text-end">-{{ order['discount_kurus']|money }}</td></tr>
+            <tr><td colspan="4" class="text-end fw-bold">Genel toplam</td><td class="text-end fw-bold">{{ order['total_kurus']|money }}</td></tr>
+          </tfoot>
+        {% endif %}
+      </table>
+    </div>
+
+    <div class="card-vet mt-3 p-3">
+      <form method="post" action="{{ url_for('admin.order_status', order_id=order['id']) }}"
+            class="d-flex flex-wrap align-items-center gap-2">
+        <label class="form-label mb-0 me-1" for="status">Sipariş durumunu güncelle:</label>
+        <select class="form-select form-select-sm" id="status" name="status" style="width:180px">
+          {% for code, label in STATUS_TR.items() if code in ['PENDING','PAID','SHIPPED','COMPLETED','CANCELLED'] %}
+            <option value="{{ code }}" {{ 'selected' if order['status'] == code }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-sm btn-brand" type="submit">Kaydet</button>
+        <span class="small text-muted">UPDATE orders SET status = ? WHERE id = ?</span>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-vet p-4">
+      <h6 class="mb-3">Müşteri</h6>
+      <div class="fw-semibold">{{ order['customer_name'] }}</div>
+      <div class="small text-muted">{{ order['customer_email'] }}</div>
+      <hr>
+      <dl class="row small mb-0">
+        <dt class="col-5 text-muted fw-normal">Şube</dt><dd class="col-7">{{ order['branch_name'] }}</dd>
+        <dt class="col-5 text-muted fw-normal">Kasiyer</dt><dd class="col-7">{{ order['cashier_name'] or '—' }}</dd>
+        <dt class="col-5 text-muted fw-normal">Kanal</dt><dd class="col-7">{{ order['channel'] }}</dd>
+        <dt class="col-5 text-muted fw-normal">Fatura</dt><dd class="col-7 mono">{{ order['invoice_no'] or '—' }}</dd>
+        <dt class="col-5 text-muted fw-normal">Satış tarihi</dt><dd class="col-7">{{ order['sale_date']|dt }}</dd>
+      </dl>
+    </div>
+
+    <div class="card-vet p-4 mt-3">
+      <h6 class="mb-3">Ödemeler</h6>
+      {% for p in payments %}
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="text-muted">{{ PAYMENT_TR.get(p['method'], p['method']) }}</span>
+          <span>{{ p['amount_kurus']|money }}</span>
+        </div>
+      {% else %}
+        <div class="small text-muted">Bu sipariş için ödeme kaydı yok.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Raporlar{% endblock %}
+{% block page_title %}Raporlama sorguları{% endblock %}
+{% block page_subtitle %}10 rapor · tüm sonuçlar SQL ile üretilir{% endblock %}
+
+{% block content %}
+<div class="alert alert-light border small d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <span>
+    5 zorunlu rapor + 5 ek rapor. Her karttaki sonuç, arka planda çalışan
+    <strong>gerçek SELECT sorgusundan</strong> gelir; sorguyu rapor detayında ve
+    <a href="{{ url_for('admin.sql_log', tip='SELECT') }}">SQL günlüğünde</a> görebilirsiniz.
+  </span>
+  <code class="mono">scripts/run_reports.py</code>
+</div>
+
+<div class="row g-3">
+  {% for r in reports %}
+    <div class="col-md-6 col-xl-4">
+      <a class="card-vet report-card p-4 d-block text-decoration-none text-reset h-100"
+         href="{{ url_for('admin.report_detail', key=r.key) }}">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <span class="code">{{ r.code }}</span>
+          {% if loop.index <= 5 %}
+            <span class="badge bg-warning-subtle text-warning-emphasis">zorunlu</span>
+          {% else %}
+            <span class="badge badge-soft">ek rapor</span>
+          {% endif %}
+        </div>
+        <div class="fw-semibold mb-1">{{ r.title }}</div>
+        <div class="small text-muted">{{ r.question }}</div>
+      </a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Stok{% endblock %}
+{% block page_title %}Stok / envanter{% endblock %}
+{% block page_subtitle %}Ürün × şube bazlı stok (N-N ilişki){% endblock %}
+
+{% block content %}
+<div class="card-vet">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <form class="d-flex flex-wrap gap-2 align-items-center" method="get">
+      <select class="form-select form-select-sm" name="sube" style="width:180px">
+        <option value="0">Tüm şubeler</option>
+        {% for b in branches %}
+          <option value="{{ b['id'] }}" {{ 'selected' if branch_id == b['id'] }}>{{ b['name'] }}</option>
+        {% endfor %}
+      </select>
+      <label class="btn btn-sm btn-light border d-flex align-items-center gap-1 mb-0">
+        <input type="checkbox" name="dusuk" value="1" {{ 'checked' if low_only }}> Yalnızca kritik stok
+      </label>
+      <button class="btn btn-sm btn-soft" type="submit">Uygula</button>
+    </form>
+    <span class="small text-muted">Değerleri değiştirip <em>Kaydet</em>'e basın</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table table-vet">
+      <thead>
+        <tr><th>Ürün</th><th>Şube</th><th colspan="4">Miktar · kritik seviye · durum</th></tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ r['product_name'] }}</div>
+              <div class="text-muted mono" style="font-size:.72rem">{{ r['sku'] }}</div>
+            </td>
+            <td class="text-muted">{{ r['branch_name'] }}</td>
+            <td colspan="3">
+              <form method="post" class="d-flex align-items-center gap-2">
+                <input type="hidden" name="product_id" value="{{ r['product_id'] }}">
+                <input type="hidden" name="branch_id" value="{{ r['branch_id'] }}">
+                <input type="hidden" name="dusuk" value="{{ '1' if low_only else '' }}">
+                <input type="number" class="form-control form-control-sm" name="quantity"
+                       value="{{ r['quantity'] }}" min="0" style="width:90px">
+                <input type="number" class="form-control form-control-sm" name="reorder_level"
+                       value="{{ r['reorder_level'] }}" min="0" style="width:100px">
+                {% if r['quantity'] <= r['reorder_level'] %}
+                  <span class="badge badge-low">kritik</span>
+                {% else %}
+                  <span class="badge badge-soft">yeterli</span>
+                {% endif %}
+                <button class="btn btn-sm btn-soft ms-auto" type="submit">Kaydet</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">Kayıt bulunamadı.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="alert alert-light border small mt-3 mb-0">
+  Stok, <code>order_items</code> tablosuna eklenen her kalemde <strong>trigger</strong>
+  ile otomatik düşer; <code>inventory.quantity CHECK (quantity &gt;= 0)</code> kısıtı
+  stok sıfırın altına inerse işlemi reddeder.
+</div>
+{% endblock %}

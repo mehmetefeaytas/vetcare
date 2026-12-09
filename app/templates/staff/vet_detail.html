@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Muayene · {{ appointment['pet_name'] }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <a class="small text-muted" href="{{ url_for('staff.vet_appointments') }}">← Randevular</a>
+    <h4 class="mb-0 mt-1">{{ appointment['pet_name'] }}</h4>
+    <div class="text-muted small">
+      {{ appointment['species'] }}{% if appointment['breed'] %} · {{ appointment['breed'] }}{% endif %}
+      · Sahip: {{ appointment['owner_name'] }}{% if appointment['owner_phone'] %} ({{ appointment['owner_phone'] }}){% endif %}
+    </div>
+  </div>
+  <span class="badge bg-{{ STATUS_CLASS.get(appointment['status'], 'secondary') }} fs-6">
+    {{ STATUS_TR.get(appointment['status'], appointment['status']) }}
+  </span>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="post" class="card-vet p-4">
+      <input type="hidden" name="action" value="save">
+      <h6 class="mb-3">Muayene kaydı</h6>
+      <div class="row g-2 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="status">Durum</label>
+          <select class="form-select" id="status" name="status">
+            {% for code, label in STATUS_TR.items() if code in ['SCHEDULED','COMPLETED','CANCELLED','NO_SHOW'] %}
+              <option value="{{ code }}" {{ 'selected' if appointment['status'] == code }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="fee">Ücret (TL)</label>
+          <input class="form-control" id="fee" name="fee"
+                 value="{{ '%.2f'|format(appointment['fee_kurus'] / 100) }}">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="diagnosis">Teşhis</label>
+        <input class="form-control" id="diagnosis" name="diagnosis"
+               value="{{ appointment['diagnosis'] or '' }}" maxlength="200">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="notes">Notlar</label>
+        <textarea class="form-control" id="notes" name="notes" rows="3">{{ appointment['notes'] or '' }}</textarea>
+      </div>
+      <button class="btn btn-brand" type="submit">Muayeneyi kaydet</button>
+    </form>
+
+    <div class="card-vet p-4 mt-3">
+      <h6 class="mb-3">Reçete</h6>
+      {% if rx_items %}
+        <table class="table table-vet mb-3">
+          <thead><tr><th>İlaç</th><th>Doz</th><th class="text-center">Adet</th></tr></thead>
+          <tbody>
+            {% for i in rx_items %}
+              <tr>
+                <td class="fw-semibold">{{ i['name'] }} <span class="text-muted mono small">{{ i['sku'] }}</span></td>
+                <td class="text-muted">{{ i['dose'] or '—' }}</td>
+                <td class="text-center">{{ i['quantity'] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="text-muted small mb-3">Bu muayene için henüz reçete kalemi yok.</div>
+      {% endif %}
+
+      <form method="post" class="row g-2 align-items-end">
+        <input type="hidden" name="action" value="prescribe">
+        <div class="col-md-6">
+          <label class="form-label" for="product_id">İlaç / aşı</label>
+          <select class="form-select form-select-sm" id="product_id" name="product_id" required>
+            <option value="">Seçin…</option>
+            {% for p in rx_products %}
+              <option value="{{ p['id'] }}">{{ p['name'] }} — {{ p['price_kurus']|money }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="dose">Doz</label>
+          <input class="form-control form-control-sm" id="dose" name="dose" placeholder="Günde 2 kez">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="quantity">Adet</label>
+          <input type="number" class="form-control form-control-sm" id="quantity" name="quantity" value="1" min="1">
+        </div>
+        <div class="col-md-1">
+          <button class="btn btn-sm btn-soft w-100" type="submit">Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-vet p-4">
+      <h6 class="mb-3">Hasta bilgisi</h6>
+      <dl class="row small mb-0">
+        <dt class="col-5 text-muted fw-normal">Doğum tarihi</dt>
+        <dd class="col-7">{{ appointment['birth_date']|date_only if appointment['birth_date'] else '—' }}</dd>
+        <dt class="col-5 text-muted fw-normal">Kilo</dt>
+        <dd class="col-7">{{ appointment['weight_kg'] or '—' }} kg</dd>
+        <dt class="col-5 text-muted fw-normal">Randevu</dt>
+        <dd class="col-7">{{ appointment['scheduled_at']|dt }}</dd>
+        <dt class="col-5 text-muted fw-normal">Neden</dt>
+        <dd class="col-7">{{ appointment['reason'] or '—' }}</dd>
+      </dl>
+    </div>
+
+    <div class="card-vet p-4 mt-3">
+      <h6 class="mb-3">Geçmiş muayeneler</h6>
+      {% for h in history %}
+        <div class="d-flex justify-content-between border-bottom py-2 small">
+          <div>
+            <div>{{ h['scheduled_at']|dt }}</div>
+            <div class="text-muted">{{ h['diagnosis'] or 'teşhis girilmemiş' }}</div>
+          </div>
+          <div class="text-end">
+            <span class="badge bg-{{ STATUS_CLASS.get(h['status'], 'secondary') }}">{{ STATUS_TR.get(h['status'], h['status']) }}</span>
+            <div><a class="mono small" href="{{ url_for('staff.vet_appointment_detail', appointment_id=h['id']) }}">#{{ h['id'] }}</a></div>
+          </div>
+        </div>
+      {% else %}
+        <div class="small text-muted">Geçmiş kayıt yok.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

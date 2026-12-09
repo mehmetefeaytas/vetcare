@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Giriş{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center g-4">
+  <div class="col-lg-5">
+    <div class="card-vet p-4">
+      <div class="brand-mark mb-3" style="width:44px;height:44px;font-size:1.3rem">🐾</div>
+      <h4 class="mb-1">Tekrar hoş geldiniz</h4>
+      <p class="text-muted small mb-4">Hesabınıza giriş yapın; siparişleriniz ve hayvan kayıtlarınız hazır.</p>
+
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label" for="email">E-posta</label>
+          <input type="email" class="form-control" id="email" name="email"
+                 value="{{ request.form.get('email', '') }}" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Şifre</label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <button class="btn btn-brand w-100" type="submit">Giriş yap</button>
+      </form>
+
+      <div class="text-center small text-muted mt-3">
+        Hesabınız yok mu? <a href="{{ url_for('auth.register') }}">Kayıt olun</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-vet p-4">
+      <h6 class="mb-1">Demo hesapları</h6>
+      <p class="small text-muted">Sunumda hızlı geçiş için karta tıklayın, form otomatik dolsun.</p>
+      {% for email, role, note in [
+          ('admin@vetcare.com', 'Yönetici', 'Ürün/stok yönetimi, raporlar ve SQL günlüğü'),
+          ('kasiyer1@vetcare.com', 'Kasiyer', 'POS ekranından satış'),
+          ('vet1@vetcare.com', 'Veteriner', 'Randevu ve reçete'),
+          ('ayse.yilmaz@ornek.com', 'Müşteri', 'Sipariş ve hayvan kaydı')
+      ] %}
+        <button type="button" class="btn btn-light border w-100 text-start p-3 mb-2 demo-account"
+                data-email="{{ email }}">
+          <div class="d-flex justify-content-between">
+            <span class="fw-semibold">{{ role }}</span>
+            <span class="badge badge-soft">demo</span>
+          </div>
+          <div class="small text-muted mono">{{ email }}</div>
+          <div class="small text-muted">{{ note }}</div>
+        </button>
+      {% endfor %}
+      <div class="alert alert-light border small mb-0 mt-3">
+        Tüm demo hesaplarının şifresi: <code>Vetcare123!</code><br>
+        Şifreler veritabanında <strong>hash</strong> olarak saklanır, düz metin yoktur.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.demo-account').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('email').value = btn.dataset.email;
+      document.getElementById('password').value = 'Vetcare123!';
+      document.getElementById('password').focus();
+    });
+  });
+</script>
+{% endblock %}
