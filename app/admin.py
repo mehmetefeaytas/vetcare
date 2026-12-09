@@ -215,22 +215,25 @@ def _save_product(product_id: int | None) -> str | None:
 
     try:
         if product_id is None:
-            db.execute(
-                """INSERT INTO products (sku, name, category_id, supplier_id, unit,
-                                         price_kurus, cost_kurus, requires_prescription, is_active)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (sku, name, category_id, supplier_id, unit, price, cost,
-                 requires_rx, is_active),
-                page="admin.product_insert",
-            )
-            new_id = db.scalar("SELECT last_insert_rowid()", page="admin.product_last_id")
-            # Yeni ürün her şubede sıfır stokla açılır
-            db.execute_many(
-                """INSERT INTO inventory (product_id, branch_id, quantity, reorder_level)
-                   SELECT ?, id, 0, 15 FROM branches""",
-                [(new_id,)],
-                page="admin.product_inventory_init",
-            )
+            # Ürün ve şube stok satırları tek transaction'da yazılır: biri
+            # başarısız olursa ürün de eklenmez (kısmi kayıt kalmaz).
+            with db.transaction():
+                # lastrowid, log INSERT'inden ÖNCE yakalandığı için doğru id'yi verir.
+                new_id = db.execute(
+                    """INSERT INTO products (sku, name, category_id, supplier_id, unit,
+                                             price_kurus, cost_kurus, requires_prescription, is_active)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (sku, name, category_id, supplier_id, unit, price, cost,
+                     requires_rx, is_active),
+                    page="admin.product_insert",
+                )
+                # Yeni ürün her şubede sıfır stokla açılır
+                db.execute(
+                    """INSERT INTO inventory (product_id, branch_id, quantity, reorder_level)
+                       SELECT ?, id, 0, 15 FROM branches""",
+                    (new_id,),
+                    page="admin.product_inventory_init",
+                )
         else:
             db.execute(
                 """UPDATE products

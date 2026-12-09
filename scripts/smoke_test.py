@@ -115,6 +115,15 @@ def main() -> None:
             pid = db.scalar("SELECT id FROM products WHERE sku = 'TEST-999'")
         check("ürün veritabanında", pid is not None)
 
+        # Regresyon: yeni ürün her şubede stok satırıyla birlikte açılmalı.
+        # (lastrowid log INSERT'inden önce yakalanmazsa FK hatası veriyordu.)
+        with app.app_context():
+            branch_rows = db.scalar(
+                "SELECT COUNT(*) FROM inventory WHERE product_id = ?", (pid,))
+            branch_total = db.scalar("SELECT COUNT(*) FROM branches")
+        check("yeni ürün tüm şubelerde stoklandı",
+              branch_rows == branch_total, f"{branch_rows}/{branch_total}")
+
         r = c.post(f"/admin/urunler/{pid}/duzenle", data={
             "sku": "TEST-999", "name": "Test Ürünü v2", "category_id": "1",
             "unit": "adet", "price": "150", "cost": "100", "is_active": "on",

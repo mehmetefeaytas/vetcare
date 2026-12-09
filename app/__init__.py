@@ -110,6 +110,7 @@ def create_app() -> Flask:
             "current_roles": g.get("roles", []),
             "cart_count": sum(int(q) for q in cart.values()),  # toplam ürün adedi
             "today": _dt.date.today(),
+            "request_trace": db.request_trace,
         }
 
     @app.errorhandler(403)

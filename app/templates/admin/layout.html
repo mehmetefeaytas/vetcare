@@ -34,7 +34,7 @@
 
     <main class="admin-content">
       {% block content %}{% endblock %}
-    </main>
-  </div>
+      {% include 'partials/sql_trace.html' %}
+    </main>  </div>
 </div>
 {% endblock %}

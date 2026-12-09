@@ -7,6 +7,11 @@ tam işlevli satış/sipariş sistemi.
 **Öne çıkan özellik:** Uygulamanın çalıştırdığı **her SQL ifadesi** `query_log`
 tablosuna yazılır ve web arayüzünden görüntülenebilir → *Admin → SQL Günlüğü*.
 
+Bunun yanında her yönetici sayfasının altında **"Bu sayfada çalışan sorgular"**
+şeridi vardır: o sayfa yüklenirken veritabanına gönderilen tüm SQL ifadelerini,
+parametreleriyle ve süreleriyle gösterir. Rapor sayfalarında ise raporu üreten
+SQL paneli açık gelir.
+
 ---
 
 ## Hızlı başlangıç
@@ -128,6 +133,10 @@ SQL'i göster → R05 kategori raporu → R07 kritik stok → CSV indir.
 *SQL Günlüğü* → az önce yapılan `INSERT`, `UPDATE`, `SELECT` kayıtları:
 kullanıcı, rol, sayfa etiketi, süre, etkilenen satır, **tam SQL + parametreler**.
 Filtre: tip = INSERT → ürün ekleme kaydını göster.
+
+> Demo ipucu: yönetici sayfalarının en altındaki **"Bu sayfada çalışan sorgular"**
+> düğmesine basın. O sayfa yüklenirken çalışan tüm SQL ifadeleri orada.
+> Rapor sayfalarında SQL paneli zaten açık gelir.
 
 **5. Terminal kanıtı (1 dk)**
 ```bash

@@ -1,0 +1,34 @@
+{#- Yönetici sayfalarının altında, o sayfa yüklenirken çalışan SQL ifadelerini
+    gösteren katlanabilir şerit. Demo sırasında "bu sayfa veritabanına ne
+    sordu?" sorusunun tek tıkla cevabı. -#}
+{% set trace = request_trace(60) %}
+{% if trace %}
+  <div class="mt-4">
+    <button class="btn btn-sm btn-dark w-100 d-flex justify-content-between align-items-center"
+            type="button" data-bs-toggle="collapse" data-bs-target="#sqlTrace">
+      <span>🗒️ Bu sayfada çalışan sorgular <span class="badge bg-light text-dark ms-1">{{ trace|length }}</span></span>
+      <span class="small opacity-75">aç / kapat</span>
+    </button>
+    <div class="collapse" id="sqlTrace">
+      <div class="bg-dark p-3 rounded-bottom" style="max-height:420px;overflow:auto">
+        {% for t in trace %}
+          <div class="mb-3 pb-2" style="border-bottom:1px solid rgba(255,255,255,.12)">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+              <span class="badge bg-{{ 'success' if t['statement_type'] == 'SELECT'
+                                      else 'primary' if t['statement_type'] == 'INSERT'
+                                      else 'warning text-dark' if t['statement_type'] == 'UPDATE'
+                                      else 'danger' if t['statement_type'] == 'DELETE'
+                                      else 'secondary' }}">{{ t['statement_type'] }}</span>
+              <code class="text-info small">{{ t['page'] or '—' }}</code>
+              <span class="text-white-50 small">{{ t['row_count'] }} satır · {{ '%.2f'|format(t['duration_ms']) }} ms</span>
+            </div>
+            <pre class="sql-block">{{ t['sql_text'] }}</pre>
+            {% if t['params_json'] and t['params_json'] != '[]' %}
+              <div class="small text-white-50 mt-1">parametreler: <code class="mono">{{ t['params_json'] }}</code></div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endif %}

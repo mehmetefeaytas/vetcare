@@ -54,7 +54,10 @@ def load_logged_in_user() -> None:
 
 
 def init_app(app) -> None:
-    app.before_request(load_logged_in_user)
+    @app.before_request
+    def _before():
+        load_logged_in_user()
+        db.mark_request_start()
 
 
 # ---------------------------------------------------------------------------

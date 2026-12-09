@@ -193,3 +193,35 @@ def transaction():
 def total_of(*pairs) -> int:
     """(miktar, birim fiyat) çiftlerinin toplamını kuruş cinsinden hesaplar."""
     return sum(qty * price for qty, price in pairs)
+
+
+# ---------------------------------------------------------------------------
+# Canlı SQL izi: yönetici sayfalarının altında "bu sayfada çalışan sorgular"
+# ---------------------------------------------------------------------------
+def mark_request_start() -> None:
+    """İstek başında query_log'un son id'sini işaretler."""
+    if not has_request_context():
+        return
+    try:
+        conn = get_db()
+        row = conn.execute("SELECT COALESCE(MAX(id), 0) FROM query_log").fetchone()
+        g._log_marker = row[0] if row else 0
+    except sqlite3.Error:
+        g._log_marker = 0
+
+
+def request_trace(limit: int = 40) -> list:
+    """Bu istek sırasında yazılan günlük satırlarını döndürür (yeniden eskiye)."""
+    marker = g.get("_log_marker")
+    if marker is None:
+        return []
+    return fetch_all(
+        """SELECT id, page, statement_type, sql_text, params_json,
+                  row_count, duration_ms
+             FROM query_log
+            WHERE id > ?
+            ORDER BY id
+            LIMIT ?""",
+        (marker, limit),
+        page="trace.read",
+    )
