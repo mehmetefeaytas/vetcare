@@ -1,43 +1,56 @@
 {% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Siparişlerim{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
-    <h4 class="mb-1">Siparişlerim</h4>
-    <div class="text-muted small">Yalnızca kendi siparişleriniz listelenir (rol bazlı filtre).</div>
+    <h1 class="mb-0" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Siparişlerim</h1>
+    <div class="text-muted" style="font-size:12.5px">
+      Yalnızca kendi siparişleriniz listelenir (rol bazlı filtre)
+    </div>
   </div>
-  <a class="btn btn-soft btn-sm" href="{{ url_for('shop.index') }}">Yeni sipariş</a>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('shop.index') }}">
+    {{ icon('plus', 14) }} Yeni sipariş
+  </a>
 </div>
 
 {% if orders %}
 <div class="card-vet">
   <div class="table-wrap">
-    <table class="table table-vet">
+    <table class="table-vet">
       <thead>
         <tr>
-          <th>Sipariş No</th><th>Tarih</th><th>Şube</th><th>Kanal</th>
-          <th class="text-center">Kalem</th><th class="text-end">Tutar</th>
-          <th>Durum</th><th></th>
+          <th>Sipariş</th>
+          <th>Tarih</th>
+          <th class="d-none d-md-table-cell">Şube</th>
+          <th>Kanal</th>
+          <th class="text-center">Kalem</th>
+          <th class="text-end">Tutar</th>
+          <th>Durum</th>
         </tr>
       </thead>
       <tbody>
         {% for o in orders %}
           <tr>
-            <td class="mono">{{ o['order_no'] }}</td>
-            <td>{{ o['order_date']|dt }}</td>
-            <td>{{ o['branch_name'] }}</td>
             <td>
-              <span class="badge {{ 'badge-soft' if o['channel'] == 'ONLINE' else 'bg-light text-dark border' }}">
-                {{ 'Online' if o['channel'] == 'ONLINE' else 'Mağaza' }}
-              </span>
+              <a class="mono fw-semibold" href="{{ url_for('shop.order_detail', order_id=o['id']) }}">{{ o['order_no'] }}</a>
+              {% if o['invoice_no'] %}
+                <div class="mono text-muted" style="font-size:10.5px">{{ o['invoice_no'] }}</div>
+              {% endif %}
             </td>
-            <td class="text-center">{{ o['item_count'] }}</td>
-            <td class="text-end fw-semibold">{{ (o['total_kurus'] or o['subtotal_kurus'])|money }}</td>
-            <td><span class="badge bg-{{ STATUS_CLASS.get(o['status'], 'secondary') }}">{{ STATUS_TR.get(o['status'], o['status']) }}</span></td>
-            <td class="text-end">
-              <a class="btn btn-sm btn-light border" href="{{ url_for('shop.order_detail', order_id=o['id']) }}">Detay</a>
+            <td class="text-muted nowrap">{{ o['order_date']|dt('%d.%m.%y %H:%M') }}</td>
+            <td class="text-muted nowrap d-none d-md-table-cell">{{ o['branch_name'] }}</td>
+            <td class="nowrap">
+              {% if o['channel'] == 'ONLINE' %}
+                <span class="status info">Online</span>
+              {% else %}
+                <span class="status muted">Mağaza</span>
+              {% endif %}
             </td>
+            <td class="text-center num">{{ o['item_count'] }}</td>
+            <td class="text-end num nowrap fw-semibold">{{ (o['total_kurus'] or o['subtotal_kurus'])|money }}</td>
+            <td class="nowrap"><span class="status {{ STATUS_CLASS.get(o['status'], 'muted') }}">{{ STATUS_TR.get(o['status'], o['status']) }}</span></td>
           </tr>
         {% endfor %}
       </tbody>
@@ -45,10 +58,11 @@
   </div>
 </div>
 {% else %}
-  <div class="empty-state card-vet">
-    <span class="emoji">📦</span>
-    <div class="fw-semibold">Henüz siparişiniz yok.</div>
-    <a class="btn btn-brand mt-3" href="{{ url_for('shop.index') }}">İlk siparişinizi verin</a>
+  <div class="empty-state">
+    <span class="icon-empty">{{ icon('inbox', 18) }}</span>
+    <div class="fw-semibold" style="color:var(--ink-2)">Henüz siparişiniz yok</div>
+    <div style="font-size:12.5px">Katalogdan ürün seçip ilk siparişinizi oluşturun.</div>
+    <a class="btn btn-brand mt-3" href="{{ url_for('shop.index') }}">Ürünlere göz at</a>
   </div>
 {% endif %}
 {% endblock %}

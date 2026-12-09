@@ -1,26 +1,38 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Kategoriler{% endblock %}
 {% block page_title %}Kategoriler{% endblock %}
-{% block page_subtitle %}Öz-referanslı hiyerarşi (üst kategori → alt kategori){% endblock %}
+{% block page_subtitle %}{{ categories|length }} kategori · öz-referanslı hiyerarşi{% endblock %}
 
 {% block content %}
 <div class="row g-3">
-  <div class="col-lg-8">
+  <div class="col-xl-8">
     <div class="card-vet">
       <div class="table-wrap">
-        <table class="table table-vet">
-          <thead><tr><th>#</th><th>Kategori</th><th>Üst kategori</th><th class="text-center">Ürün</th><th class="text-end">İşlem</th></tr></thead>
+        <table class="table-vet">
+          <thead>
+            <tr>
+              <th style="width:52px">#</th>
+              <th>Kategori</th>
+              <th>Üst kategori</th>
+              <th class="text-center">Ürün</th>
+              <th class="text-end"></th>
+            </tr>
+          </thead>
           <tbody>
             {% for c in categories %}
               <tr>
-                <td class="text-muted">{{ c['id'] }}</td>
-                <td class="{{ 'ps-4 text-muted' if c['parent_id'] }} fw-semibold">{{ c['name'] }}</td>
+                <td class="text-muted num">{{ c['id'] }}</td>
+                <td class="{{ 'ps-4 text-muted fw-normal' if c['parent_id'] else 'fw-semibold' }}">
+                  {% if c['parent_id'] %}<span class="text-muted" style="font-size:11px">└</span>{% endif %}
+                  {{ c['name'] }}
+                </td>
                 <td class="text-muted">{{ c['parent_name'] or '—' }}</td>
-                <td class="text-center"><span class="badge badge-soft">{{ c['product_count'] }}</span></td>
+                <td class="text-center"><span class="badge badge-soft num">{{ c['product_count'] }}</span></td>
                 <td class="text-end">
                   <form method="post" action="{{ url_for('admin.category_delete', category_id=c['id']) }}"
                         class="d-inline" onsubmit="return confirm('Kategori silinsin mi?');">
-                    <button class="btn btn-sm btn-outline-danger" type="submit">Sil</button>
+                    <button class="btn btn-sm btn-outline-danger" type="submit" title="Sil">{{ icon('trash', 13) }}</button>
                   </form>
                 </td>
               </tr>
@@ -31,30 +43,32 @@
     </div>
   </div>
 
-  <div class="col-lg-4">
-    <form method="post" class="card-vet p-4">
-      <h6 class="mb-3">Yeni kategori</h6>
-      <div class="mb-2">
-        <label class="form-label" for="name">Ad</label>
-        <input class="form-control" id="name" name="name" required maxlength="60">
-      </div>
-      <div class="mb-2">
-        <label class="form-label" for="parent_id">Üst kategori</label>
-        <select class="form-select" id="parent_id" name="parent_id">
-          <option value="">Ana kategori</option>
-          {% for c in categories if not c['parent_id'] %}
-            <option value="{{ c['id'] }}">{{ c['name'] }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="description">Açıklama</label>
-        <textarea class="form-control" id="description" name="description" rows="2"></textarea>
-      </div>
-      <button class="btn btn-brand w-100" type="submit">Ekle</button>
-      <div class="small text-muted mt-2">
-        Ürünü olan veya alt kategorisi bulunan kategori <code>ON DELETE RESTRICT</code>
-        kuralı gereği silinemez.
+  <div class="col-xl-4">
+    <form method="post" class="card-vet">
+      <div class="card-header">{{ icon('plus', 14) }} Yeni kategori</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="name">Ad</label>
+          <input class="form-control" id="name" name="name" required maxlength="60" placeholder="Örn. Kuş Aksesuarı">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="parent_id">Üst kategori</label>
+          <select class="form-select" id="parent_id" name="parent_id">
+            <option value="">Ana kategori</option>
+            {% for c in categories if not c['parent_id'] %}
+              <option value="{{ c['id'] }}">{{ c['name'] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="description">Açıklama</label>
+          <textarea class="form-control" id="description" name="description" rows="2"></textarea>
+        </div>
+        <button class="btn btn-brand w-100" type="submit">Kategori ekle</button>
+        <p class="small text-muted mb-0 mt-2">
+          Ürünü olan veya alt kategorisi bulunan kategori <code>ON DELETE RESTRICT</code>
+          kuralı gereği silinemez.
+        </p>
       </div>
     </form>
   </div>

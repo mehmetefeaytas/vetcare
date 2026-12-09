@@ -20,13 +20,13 @@ STATUS_TR = {
 }
 
 STATUS_CLASS = {
-    "PENDING": "secondary",
+    "PENDING": "muted",
     "PAID": "info",
-    "SHIPPED": "primary",
+    "SHIPPED": "info",
     "COMPLETED": "success",
     "CANCELLED": "danger",
-    "SCHEDULED": "warning",
-    "NO_SHOW": "dark",
+    "SCHEDULED": "warn",
+    "NO_SHOW": "muted",
 }
 
 ROLE_TR = {
@@ -74,6 +74,21 @@ def date_only(value) -> str:
     return dt(value, "%d.%m.%Y")
 
 
+def dedent_sql(text: str) -> str:
+    """SQL metnini blok içinde okunur hale getirir.
+
+    1. Ortak sol girinti kırpılır.
+    2. `AS "..."` hizalaması için kullanılan geniş boşluk dizileri iki boşluğa
+       indirilir; böylece uzun satırlar yatay kaydırma gerektirmez, hizalama
+       yine korunur.
+    """
+    import re
+    import textwrap
+
+    text = textwrap.dedent(text).strip()
+    return re.sub(r"[ \t]{2,}(?=AS\s+\")", "  ", text)
+
+
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config.update(
@@ -95,6 +110,7 @@ def create_app() -> Flask:
     app.jinja_env.filters["money"] = money
     app.jinja_env.filters["dt"] = dt
     app.jinja_env.filters["date_only"] = date_only
+    app.jinja_env.filters["sqlfmt"] = dedent_sql
     app.jinja_env.globals.update(
         STATUS_TR=STATUS_TR,
         STATUS_CLASS=STATUS_CLASS,

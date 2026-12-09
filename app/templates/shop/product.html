@@ -1,89 +1,138 @@
 {% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/macros.html' import category_icon %}
 {% block title %}{{ product['name'] }}{% endblock %}
 
 {% block content %}
-{% from 'partials/macros.html' import category_icon %}
-<nav aria-label="breadcrumb" class="small mb-3">
-  <a href="{{ url_for('shop.index') }}">Mağaza</a>
+<nav aria-label="breadcrumb" class="mb-3" style="font-size:12.5px">
+  <a href="{{ url_for('shop.index') }}" class="text-muted">Mağaza</a>
   <span class="text-muted mx-1">/</span>
-  <a href="{{ url_for('shop.index', kategori=product['category_id']) }}">{{ product['category_name'] }}</a>
+  <a href="{{ url_for('shop.index', kategori=product['category_id']) }}" class="text-muted">{{ product['category_name'] }}</a>
   <span class="text-muted mx-1">/</span>
   <span class="text-muted">{{ product['name'] }}</span>
 </nav>
 
-<div class="row g-4">
-  <div class="col-lg-7">
-    <div class="card-vet p-4">
-      <div class="d-flex gap-3 align-items-start">
-        <div class="product-thumb rounded-3" style="width:110px;height:110px;font-size:2.6rem">{{ category_icon(product['category_name']) }}</div>
-        <div>
-          <h3 class="mb-2">{{ product['name'] }}</h3>
-          <div class="text-muted small mb-2">
-            {{ product['category_name'] }} · Stok kodu {{ product['sku'] }} · {{ product['unit'] }}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-vet">
+      <div class="card-body">
+        <div class="d-flex gap-4 align-items-start flex-wrap">
+          <div class="product-thumb rounded-3" style="width:120px;height:120px;border:1px solid var(--border);border-radius:10px">
+            {{ category_icon(product['category_name'], 40) }}
           </div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="fs-4 fw-bold text-success">{{ product['price_kurus']|money }}</span>
-            {% if product['requires_prescription'] %}
-              <span class="badge badge-rx">Reçeteli ürün</span>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="badge badge-soft">{{ product['category_name'] }}</span>
+              {% if product['requires_prescription'] %}
+                <span class="badge badge-rx">Reçeteli ürün</span>
+              {% endif %}
+              {% if product['is_active'] %}
+                <span class="status success">Satışta</span>
+              {% else %}
+                <span class="status muted">Temin edilemiyor</span>
+              {% endif %}
+            </div>
+            <h1 class="mb-2" style="font-size:22px;font-weight:670;letter-spacing:-.022em">{{ product['name'] }}</h1>
+            <div class="text-muted mb-3" style="font-size:12.5px">
+              Stok kodu <span class="mono">{{ product['sku'] }}</span> · birim: {{ product['unit'] }}
+            </div>
+            <div class="d-flex align-items-baseline gap-2">
+              <span class="num" style="font-size:26px;font-weight:660;letter-spacing:-.025em">{{ product['price_kurus']|money }}</span>
+              <span class="text-muted" style="font-size:12.5px">/ {{ product['unit'] }}</span>
+            </div>
+
+            {% if 'admin' in current_roles %}
+              <div class="mt-3 pt-3 d-flex flex-wrap gap-4" style="border-top:1px solid var(--border-soft)">
+                <div>
+                  <div class="text-muted" style="font-size:11.5px">Tedarikçi</div>
+                  <div class="fw-semibold" style="font-size:13px">{{ product['supplier_name'] or '—' }}</div>
+                </div>
+                <div>
+                  <div class="text-muted" style="font-size:11.5px">Tedarik maliyeti</div>
+                  <div class="fw-semibold num" style="font-size:13px">{{ product['cost_kurus']|money }}</div>
+                </div>
+                <div>
+                  <div class="text-muted" style="font-size:11.5px">Kâr marjı</div>
+                  <div class="fw-semibold num" style="font-size:13px">
+                    {{ '%.1f'|format(100 * (product['price_kurus'] - product['cost_kurus']) / product['price_kurus'])
+                       if product['price_kurus'] else '—' }}%
+                  </div>
+                </div>
+              </div>
             {% endif %}
           </div>
         </div>
-      </div>
 
-      <hr class="my-4">
-      <dl class="row mb-0 small">
-        <dt class="col-sm-4 text-muted fw-normal">Kategori</dt>
-        <dd class="col-sm-8">{{ product['category_name'] }}</dd>
-        <dt class="col-sm-4 text-muted fw-normal">Birim</dt>
-        <dd class="col-sm-8">{{ product['unit'] }}</dd>
-        <dt class="col-sm-4 text-muted fw-normal">Durum</dt>
-        <dd class="col-sm-8">{{ 'Satışta' if product['is_active'] else 'Temin edilemiyor' }}</dd>
-        {% if 'admin' in current_roles %}
-          <dt class="col-sm-4 text-muted fw-normal">Tedarikçi</dt>
-          <dd class="col-sm-8">{{ product['supplier_name'] or '—' }}</dd>
-          <dt class="col-sm-4 text-muted fw-normal">Tedarik maliyeti</dt>
-          <dd class="col-sm-8">{{ product['cost_kurus']|money }}</dd>
+        {% if product['requires_prescription'] %}
+          <div class="mt-3 p-3 d-flex gap-2 align-items-start"
+               style="background:var(--warn-bg);border:1px solid #fde68a;border-radius:8px">
+            <span style="color:var(--warn);display:inline-flex">{{ icon('alert', 15) }}</span>
+            <div style="font-size:12.5px;color:var(--warn)">
+              Bu ürün reçeteye tabidir. Sipariş sonrası veteriner hekimimiz reçete kontrolünü yapar.
+            </div>
+          </div>
         {% endif %}
-      </dl>
+      </div>
+    </div>
 
-      {% if product['requires_prescription'] %}
-        <div class="alert alert-warning small mt-3 mb-0">
-          Bu ürün reçeteye tabidir. Sipariş sonrası veteriner hekimimiz reçete
-          kontrolünü yapar.
-        </div>
-      {% endif %}
+    <div class="card-vet mt-3">
+      <div class="card-header">{{ icon('store', 14) }} Şube stok durumu</div>
+      <div class="table-wrap" style="max-height:none">
+        <table class="table-vet">
+          <thead><tr><th>Şube</th><th class="text-end">Durum</th></tr></thead>
+          <tbody>
+            {% for s in stock %}
+              <tr>
+                <td>{{ s['name'] }}</td>
+                <td class="text-end">
+                  {% if s['quantity'] > 0 %}
+                    <span class="badge badge-soft num">{{ s['quantity'] }} adet</span>
+                  {% else %}
+                    <span class="status danger">stok yok</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 
-  <div class="col-lg-5">
-    <div class="card-vet p-4">
-      <h6 class="mb-3">Şube stok durumu</h6>
-      <table class="table table-vet">
-        <tbody>
-          {% for s in stock %}
-            <tr>
-              <td>{{ s['name'] }}</td>
-              <td class="text-end">
-                {% if s['quantity'] > 0 %}
-                  <span class="badge badge-soft">{{ s['quantity'] }} adet</span>
-                {% else %}
-                  <span class="badge badge-low">stok yok</span>
-                {% endif %}
-              </td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-
-      <form method="post" action="{{ url_for('shop.add_to_cart') }}" class="mt-3">
-        <input type="hidden" name="product_id" value="{{ product['id'] }}">
-        <input type="hidden" name="next" value="{{ url_for('shop.product_detail', product_id=product['id']) }}">
-        <div class="d-flex gap-2">
-          <input type="number" class="form-control qty-input" name="quantity" value="1" min="1" max="20">
-          <button class="btn btn-brand flex-grow-1" type="submit">Sepete ekle</button>
+  <div class="col-lg-4">
+    <div class="card-vet" style="position:sticky;top:calc(var(--topbar-h) + 16px)">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <span class="fw-semibold" style="font-size:13.5px">Sipariş</span>
+          <span class="text-muted num" style="font-size:12.5px">{{ product['price_kurus']|money }}</span>
         </div>
-      </form>
-      <a class="btn btn-light border w-100 mt-2" href="{{ url_for('shop.cart') }}">Sepete git</a>
+
+        <form method="post" action="{{ url_for('shop.add_to_cart') }}">
+          <input type="hidden" name="product_id" value="{{ product['id'] }}">
+          <input type="hidden" name="next" value="{{ url_for('shop.product_detail', product_id=product['id']) }}">
+          <label class="form-label" for="quantity">Adet</label>
+          <div class="d-flex gap-2 mb-3">
+            <input type="number" class="form-control text-center num" id="quantity" name="quantity"
+                   value="1" min="1" max="20">
+            <button class="btn btn-brand flex-grow-1" type="submit">
+              {{ icon('cart', 14) }} Sepete ekle
+            </button>
+          </div>
+        </form>
+
+        <a class="btn btn-light border w-100" href="{{ url_for('shop.cart') }}">Sepete git</a>
+
+        <div class="mt-3 pt-3" style="border-top:1px solid var(--border-soft)">
+          <div class="d-flex gap-2 align-items-start mb-2">
+            <span class="text-muted" style="display:inline-flex">{{ icon('truck', 14) }}</span>
+            <div style="font-size:12px;color:var(--muted)">Seçtiğiniz şubede hazırlanır, aynı gün teslim.</div>
+          </div>
+          <div class="d-flex gap-2 align-items-start">
+            <span class="text-muted" style="display:inline-flex">{{ icon('shield', 14) }}</span>
+            <div style="font-size:12px;color:var(--muted)">Orijinal ürün garantisi, yetkili tedarikçi.</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

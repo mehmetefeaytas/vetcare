@@ -1,39 +1,58 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/macros.html' import pet_icon %}
 {% block title %}Hayvanlar{% endblock %}
 {% block page_title %}Hayvan kayıtları{% endblock %}
 {% block page_subtitle %}{{ pets|length }} kayıt · sahip (users) ile 1-N{% endblock %}
 
 {% block content %}
-{% from 'partials/macros.html' import pet_icon %}
 <div class="card-vet">
-  <div class="card-header">
-    <form class="d-flex gap-2" method="get">
-      <input class="form-control form-control-sm" type="search" name="q" value="{{ q }}"
-             placeholder="Hayvan veya sahip adı" style="max-width:280px">
+  <div class="toolbar">
+    <form method="get" class="flex-grow-1">
+      <div class="position-relative">
+        <span class="position-absolute d-flex align-items-center" style="left:10px;top:50%;transform:translateY(-50%);color:var(--muted-2)">
+          {{ icon('search', 14) }}
+        </span>
+        <input class="form-control form-control-sm ps-4" type="search" name="q" value="{{ q }}"
+               placeholder="Hayvan veya sahip adı" style="width:260px" aria-label="Hayvan ara">
+      </div>
       <button class="btn btn-sm btn-soft" type="submit">Ara</button>
+      {% if q %}<a class="btn btn-sm btn-light border" href="{{ url_for('admin.pets') }}">Temizle</a>{% endif %}
     </form>
   </div>
+
   <div class="table-wrap">
-    <table class="table table-vet">
+    <table class="table-vet">
       <thead>
-        <tr><th>Hayvan</th><th>Tür / Irk</th><th>Sahip</th><th>Doğum</th>
-            <th class="text-end">Kilo</th><th class="text-center">Muayene</th>
-            <th>Son ziyaret</th><th>Çip</th></tr>
+        <tr>
+          <th>Hayvan</th>
+          <th>Tür / Irk</th>
+          <th>Sahip</th>
+          <th class="d-none d-lg-table-cell">Doğum</th>
+          <th class="text-end d-none d-lg-table-cell">Kilo</th>
+          <th class="text-center">Muayene</th>
+          <th class="d-none d-xl-table-cell">Son ziyaret</th>
+          <th class="d-none d-xxl-table-cell">Çip</th>
+        </tr>
       </thead>
       <tbody>
         {% for p in pets %}
           <tr>
-            <td class="fw-semibold">
-              {{ pet_icon(p['species']) }} {{ p['name'] }}
+            <td>
+              <div class="d-flex align-items-center gap-2 fw-semibold">
+                <span style="color:var(--accent);display:inline-flex">{{ pet_icon(p['species'], 15) }}</span>
+                {{ p['name'] }}
+              </div>
             </td>
-            <td class="text-muted">{{ p['species'] }}{% if p['breed'] %} · {{ p['breed'] }}{% endif %}</td>
-            <td>{{ p['owner_name'] }}</td>
-            <td class="text-muted">{{ p['birth_date']|date_only if p['birth_date'] else '—' }}</td>
-            <td class="text-end">{{ p['weight_kg'] or '—' }}</td>
-            <td class="text-center"><span class="badge badge-soft">{{ p['visit_count'] }}</span></td>
-            <td class="text-muted">{{ p['last_visit']|dt if p['last_visit'] else '—' }}</td>
-            <td class="mono small text-muted">{{ p['microchip_no'] or '—' }}</td>
-          </tr>
+            <td class="text-muted nowrap">{{ p['species'] }}{% if p['breed'] %} · {{ p['breed'] }}{% endif %}</td>
+            <td class="text-truncate" style="max-width:130px">{{ p['owner_name'] }}</td>
+            <td class="text-muted nowrap d-none d-lg-table-cell">{{ p['birth_date']|date_only if p['birth_date'] else '—' }}</td>
+            <td class="text-end num d-none d-lg-table-cell">{{ p['weight_kg'] or '—' }}</td>
+            <td class="text-center"><span class="badge badge-soft num">{{ p['visit_count'] }}</span></td>
+            <td class="text-muted nowrap d-none d-xl-table-cell">{{ p['last_visit']|dt('%d.%m.%Y') if p['last_visit'] else '—' }}</td>
+            <td class="mono text-muted d-none d-xxl-table-cell" style="font-size:11px">{{ p['microchip_no'] or '—' }}</td>          </tr>
+        {% else %}
+          <tr><td colspan="8" class="text-center text-muted py-4">Kayıt bulunamadı.</td></tr>
         {% endfor %}
       </tbody>
     </table>

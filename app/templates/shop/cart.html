@@ -1,70 +1,87 @@
 {% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/macros.html' import category_icon %}
 {% block title %}Sepet{% endblock %}
 
 {% block content %}
-{% from 'partials/macros.html' import category_icon %}
-<h4 class="mb-3">Sepetim</h4>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="mb-0" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Sepetim</h1>
+    <div class="text-muted" style="font-size:12.5px">{{ items|length }} farklı ürün</div>
+  </div>
+  <a class="btn btn-sm btn-light border" href="{{ url_for('shop.index') }}">Alışverişe devam et</a>
+</div>
 
 {% if items %}
-<div class="row g-4">
+<div class="row g-3">
   <div class="col-lg-8">
-    <div class="card-vet p-3">
+    <div class="card-vet">
       <form method="post" action="{{ url_for('shop.update_cart') }}">
-        {% for item in items %}
-          {% set p = item.product %}
-          <div class="cart-line">
-            <div class="product-thumb rounded-3" style="width:58px;height:58px;font-size:1.5rem">{{ category_icon(p['category_name']) }}</div>
-            <div class="flex-grow-1">
-              <a class="fw-semibold d-block" href="{{ url_for('shop.product_detail', product_id=p['id']) }}">
-                {{ p['name'] }}
-              </a>
-              <div class="text-muted small">{{ p['sku'] }} · {{ p['price_kurus']|money }} / {{ p['unit'] }}</div>
-              <div class="text-muted small">Stok: {{ p['stock'] }}</div>
+        <div class="card-body">
+          {% for item in items %}
+            {% set p = item.product %}
+            <div class="cart-line">
+              <div class="product-thumb" style="width:56px;height:56px;border:1px solid var(--border);border-radius:8px;flex:0 0 56px">
+                {{ category_icon(p['category_name'], 22) }}
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <a class="fw-semibold d-block text-truncate" style="color:var(--ink);font-size:13.5px"
+                   href="{{ url_for('shop.product_detail', product_id=p['id']) }}">{{ p['name'] }}</a>
+                <div class="text-muted" style="font-size:11.5px">
+                  <span class="mono">{{ p['sku'] }}</span> · {{ p['price_kurus']|money }} / {{ p['unit'] }} · stok {{ p['stock'] }}
+                </div>
+              </div>
+              <div>
+                <input type="number" class="form-control form-control-sm text-center num qty-input"
+                       name="qty_{{ p['id'] }}" value="{{ item.quantity }}" min="0" max="99"
+                       aria-label="{{ p['name'] }} adedi">
+              </div>
+              <div class="text-end" style="min-width:96px">
+                <div class="fw-semibold num" style="font-size:13.5px">{{ item.line_total|money }}</div>
+                {% if item.quantity > p['stock'] %}
+                  <div class="text-danger" style="font-size:11px">stok yetersiz</div>
+                {% endif %}
+              </div>
             </div>
-            <div>
-              <input type="number" class="form-control form-control-sm qty-input"
-                     name="qty_{{ p['id'] }}" value="{{ item.quantity }}" min="0" max="99">
-            </div>
-            <div class="text-end" style="min-width:110px">
-              <div class="fw-semibold">{{ item.line_total|money }}</div>
-              {% if item.quantity > p['stock'] %}
-                <div class="small text-danger">stok yetersiz</div>
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
-        <div class="d-flex justify-content-between align-items-center mt-3">
-          <a class="btn btn-light border btn-sm" href="{{ url_for('shop.index') }}">Alışverişe devam et</a>
-          <button class="btn btn-soft btn-sm" type="submit">Adetleri güncelle</button>
+          {% endfor %}
+        </div>
+        <div class="card-body d-flex justify-content-between align-items-center pt-0">
+          <button class="btn btn-sm btn-soft" type="submit">Adetleri güncelle</button>
+          <span class="text-muted" style="font-size:11.5px">0 girip güncellerseniz ürün sepetten çıkar</span>
         </div>
       </form>
     </div>
   </div>
 
   <div class="col-lg-4">
-    <div class="card-vet p-4">
-      <h6 class="mb-3">Sipariş özeti</h6>
-      <div class="d-flex justify-content-between mb-2">
-        <span class="text-muted">Ara toplam</span><span>{{ total|money }}</span>
+    <div class="card-vet" style="position:sticky;top:calc(var(--topbar-h) + 16px)">
+      <div class="card-header">Sipariş özeti</div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2" style="font-size:13px">
+          <span class="text-muted">Ara toplam</span><span class="num">{{ total|money }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2" style="font-size:13px">
+          <span class="text-muted">Teslimat</span><span style="color:var(--ok);font-size:12.5px">Mağazadan teslim</span>
+        </div>
+        <div class="d-flex justify-content-between fw-semibold pt-3 mt-2"
+             style="border-top:1px solid var(--border-soft);font-size:16px">
+          <span>Toplam</span><span class="num">{{ total|money }}</span>
+        </div>
+        <a class="btn btn-brand w-100 mt-3" href="{{ url_for('shop.checkout') }}">
+          Siparişi tamamla {{ icon('arrow-right', 14) }}
+        </a>
+        {% if not current_user %}
+          <div class="text-muted mt-2" style="font-size:11.5px">Devam etmek için giriş yapmanız istenecek.</div>
+        {% endif %}
       </div>
-      <div class="d-flex justify-content-between mb-2">
-        <span class="text-muted">Kargo</span><span class="text-success">Mağazadan teslim</span>
-      </div>
-      <hr>
-      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
-        <span>Toplam</span><span>{{ total|money }}</span>
-      </div>
-      <a class="btn btn-brand w-100" href="{{ url_for('shop.checkout') }}">Siparişi tamamla</a>
-      {% if not current_user %}
-        <div class="small text-muted mt-2">Devam etmek için giriş yapmanız istenecek.</div>
-      {% endif %}
     </div>
   </div>
 </div>
 {% else %}
-  <div class="empty-state card-vet">
-    <span class="emoji">🛒</span>
-    <div class="fw-semibold">Sepetiniz boş.</div>
+  <div class="empty-state">
+    <span class="icon-empty">{{ icon('cart', 18) }}</span>
+    <div class="fw-semibold" style="color:var(--ink-2)">Sepetiniz boş</div>
+    <div style="font-size:12.5px">Kataloğa göz atıp ilk ürününüzü ekleyin.</div>
     <a class="btn btn-brand mt-3" href="{{ url_for('shop.index') }}">Ürünlere göz at</a>
   </div>
 {% endif %}

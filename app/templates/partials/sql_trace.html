@@ -1,30 +1,41 @@
 {#- Yönetici sayfalarının altında, o sayfa yüklenirken çalışan SQL ifadelerini
     gösteren katlanabilir şerit. Demo sırasında "bu sayfa veritabanına ne
     sordu?" sorusunun tek tıkla cevabı. -#}
+{% from 'partials/icons.html' import icon %}
 {% set trace = request_trace(60) %}
 {% if trace %}
-  <div class="mt-4">
-    <button class="btn btn-sm btn-dark w-100 d-flex justify-content-between align-items-center"
-            type="button" data-bs-toggle="collapse" data-bs-target="#sqlTrace">
-      <span>🗒️ Bu sayfada çalışan sorgular <span class="badge bg-light text-dark ms-1">{{ trace|length }}</span></span>
-      <span class="small opacity-75">aç / kapat</span>
+  <div class="mt-3">
+    <button class="trace-toggle" type="button" data-bs-toggle="collapse"
+            data-bs-target="#sqlTrace" aria-expanded="false" aria-controls="sqlTrace">
+      <span class="d-flex align-items-center gap-2">
+        {{ icon('database', 14) }}
+        Bu sayfada çalışan sorgular
+        <span class="badge badge-soft num">{{ trace|length }}</span>
+      </span>
+      <span class="small text-muted">aç / kapat</span>
     </button>
+
     <div class="collapse" id="sqlTrace">
-      <div class="bg-dark p-3 rounded-bottom" style="max-height:420px;overflow:auto">
+      <div class="trace-body">
         {% for t in trace %}
-          <div class="mb-3 pb-2" style="border-bottom:1px solid rgba(255,255,255,.12)">
-            <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
-              <span class="badge bg-{{ 'success' if t['statement_type'] == 'SELECT'
-                                      else 'primary' if t['statement_type'] == 'INSERT'
-                                      else 'warning text-dark' if t['statement_type'] == 'UPDATE'
-                                      else 'danger' if t['statement_type'] == 'DELETE'
-                                      else 'secondary' }}">{{ t['statement_type'] }}</span>
-              <code class="text-info small">{{ t['page'] or '—' }}</code>
-              <span class="text-white-50 small">{{ t['row_count'] }} satır · {{ '%.2f'|format(t['duration_ms']) }} ms</span>
+          <div class="trace-item">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+              {% set st = t['statement_type'] %}
+              <span class="status {{ 'success' if st == 'SELECT'
+                                  else 'info' if st == 'INSERT'
+                                  else 'warn' if st == 'UPDATE'
+                                  else 'danger' if st == 'DELETE' else 'muted' }}"
+                    style="background:transparent;border-color:rgba(255,255,255,.18);color:#8ee6d8">{{ st }}</span>
+              <code style="color:#7dd3fc;font-size:11.5px">{{ t['page'] or '—' }}</code>
+              <span style="color:#7c8fa8;font-size:11.5px">
+                {{ t['row_count'] }} satır · {{ '%.2f'|format(t['duration_ms']) }} ms
+              </span>
             </div>
-            <pre class="sql-block">{{ t['sql_text'] }}</pre>
+            <pre class="sql-block">{{ t['sql_text']|sqlfmt }}</pre>
             {% if t['params_json'] and t['params_json'] != '[]' %}
-              <div class="small text-white-50 mt-1">parametreler: <code class="mono">{{ t['params_json'] }}</code></div>
+              <div class="mt-1" style="color:#7c8fa8;font-size:11.5px">
+                parametreler: <code class="mono" style="color:#cfdcec">{{ t['params_json'] }}</code>
+              </div>
             {% endif %}
           </div>
         {% endfor %}

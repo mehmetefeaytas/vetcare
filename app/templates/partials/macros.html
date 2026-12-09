@@ -1,22 +1,24 @@
-{#- Kategori adına göre ürün ikonu döndürür.
-    Tek yerde tanımlı; katalog, ürün detayı ve sepet aynı makroyu kullanır. -#}
-{% macro category_icon(category_name) -%}
-  {%- set cat = category_name or '' -%}
-  {%- if cat in ['Mama', 'Kedi Maması', 'Köpek Maması', 'Kuş Yemi'] -%}🥣
-  {%- elif cat in ['İlaç', 'Antibiyotik', 'Parazit Kontrolü', 'Aşı'] -%}💊
-  {%- elif cat in ['Takviye', 'Vitamin & Mineral', 'Eklem & Kemik'] -%}🌿
-  {%- elif cat in ['Aksesuar', 'Tasma & Gezdirme'] -%}🦴
-  {%- elif cat == 'Oyuncak' -%}🎾
-  {%- elif cat in ['Bakım & Hijyen', 'Kedi Kumu'] -%}🧴
-  {%- else -%}🐾
-  {%- endif -%}
+{#- Kategori / tür ikonları. Tek yerde tanımlı; katalog, ürün detayı, sepet ve
+    yönetim listeleri aynı eşlemeyi kullanır. -#}
+{% from 'partials/icons.html' import icon %}
+
+{%- set CATEGORY_ICONS = {
+  'Mama': 'bowl', 'Kedi Maması': 'bowl', 'Köpek Maması': 'bowl', 'Kuş Yemi': 'bowl',
+  'İlaç': 'pill', 'Antibiyotik': 'pill', 'Parazit Kontrolü': 'pill', 'Aşı': 'pill',
+  'Takviye': 'leaf', 'Vitamin & Mineral': 'leaf', 'Eklem & Kemik': 'leaf',
+  'Aksesuar': 'bone', 'Tasma & Gezdirme': 'bone',
+  'Oyuncak': 'gamepad',
+  'Bakım & Hijyen': 'droplet', 'Kedi Kumu': 'droplet',
+} -%}
+
+{%- set PET_ICONS = {
+  'Kedi': 'paw', 'Köpek': 'bone', 'Kuş': 'bird', 'Tavşan': 'rabbit', 'Diğer': 'paw',
+} -%}
+
+{% macro category_icon(category_name, size=26) -%}
+  {{ icon(CATEGORY_ICONS.get(category_name or '', 'package'), size) }}
 {%- endmacro %}
 
-{% macro pet_icon(species) -%}
-  {%- if species == 'Kedi' -%}🐱
-  {%- elif species == 'Köpek' -%}🐶
-  {%- elif species == 'Kuş' -%}🐦
-  {%- elif species == 'Tavşan' -%}🐰
-  {%- else -%}🐾
-  {%- endif -%}
+{% macro pet_icon(species, size=16) -%}
+  {{ icon(PET_ICONS.get(species or '', 'paw'), size) }}
 {%- endmacro %}

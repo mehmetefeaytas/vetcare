@@ -1,26 +1,35 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Tedarikçiler{% endblock %}
 {% block page_title %}Tedarikçiler{% endblock %}
-{% block page_subtitle %}Ürün-tedarikçi ilişkisi N-N ara tablo ile kurulur{% endblock %}
+{% block page_subtitle %}{{ suppliers|length }} firma · ürün-tedarikçi ilişkisi N-N ara tablo ile{% endblock %}
 
 {% block content %}
 <div class="row g-3">
-  <div class="col-lg-8">
+  <div class="col-xl-8">
     <div class="card-vet">
       <div class="table-wrap">
-        <table class="table table-vet">
-          <thead><tr><th>Tedarikçi</th><th>İlgili kişi</th><th>Telefon</th><th>Şehir</th><th class="text-center">Ürün</th></tr></thead>
+        <table class="table-vet">
+          <thead>
+            <tr>
+              <th>Tedarikçi</th>
+              <th>İlgili kişi</th>
+              <th>Telefon</th>
+              <th>Şehir</th>
+              <th class="text-center">Ürün</th>
+            </tr>
+          </thead>
           <tbody>
             {% for s in suppliers %}
               <tr>
                 <td>
                   <div class="fw-semibold">{{ s['name'] }}</div>
-                  <div class="text-muted small">{{ s['email'] or '' }}</div>
+                  <div class="text-muted" style="font-size:11.5px">{{ s['email'] or '—' }}</div>
                 </td>
-                <td>{{ s['contact_name'] or '—' }}</td>
-                <td class="mono small">{{ s['phone'] or '—' }}</td>
-                <td>{{ s['city'] or '—' }}</td>
-                <td class="text-center"><span class="badge badge-soft">{{ s['product_count'] }}</span></td>
+                <td class="text-muted">{{ s['contact_name'] or '—' }}</td>
+                <td class="mono text-muted">{{ s['phone'] or '—' }}</td>
+                <td class="text-muted">{{ s['city'] or '—' }}</td>
+                <td class="text-center"><span class="badge badge-soft num">{{ s['product_count'] }}</span></td>
               </tr>
             {% endfor %}
           </tbody>
@@ -29,32 +38,34 @@
     </div>
   </div>
 
-  <div class="col-lg-4">
-    <form method="post" class="card-vet p-4">
-      <h6 class="mb-3">Yeni tedarikçi</h6>
-      <div class="mb-2">
-        <label class="form-label" for="name">Firma adı</label>
-        <input class="form-control" id="name" name="name" required maxlength="80">
-      </div>
-      <div class="mb-2">
-        <label class="form-label" for="contact_name">İlgili kişi</label>
-        <input class="form-control" id="contact_name" name="contact_name" maxlength="80">
-      </div>
-      <div class="row g-2 mb-2">
-        <div class="col-6">
-          <label class="form-label" for="phone">Telefon</label>
-          <input class="form-control" id="phone" name="phone" maxlength="24">
+  <div class="col-xl-4">
+    <form method="post" class="card-vet">
+      <div class="card-header">{{ icon('plus', 14) }} Yeni tedarikçi</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="name">Firma adı</label>
+          <input class="form-control" id="name" name="name" required maxlength="80">
         </div>
-        <div class="col-6">
-          <label class="form-label" for="city">Şehir</label>
-          <input class="form-control" id="city" name="city" maxlength="40">
+        <div class="mb-3">
+          <label class="form-label" for="contact_name">İlgili kişi</label>
+          <input class="form-control" id="contact_name" name="contact_name" maxlength="80">
         </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label" for="phone">Telefon</label>
+            <input class="form-control" id="phone" name="phone" maxlength="24">
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="city">Şehir</label>
+            <input class="form-control" id="city" name="city" maxlength="40">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">E-posta</label>
+          <input type="email" class="form-control" id="email" name="email" maxlength="80">
+        </div>
+        <button class="btn btn-brand w-100" type="submit">Tedarikçi ekle</button>
       </div>
-      <div class="mb-3">
-        <label class="form-label" for="email">E-posta</label>
-        <input type="email" class="form-control" id="email" name="email" maxlength="80">
-      </div>
-      <button class="btn btn-brand w-100" type="submit">Ekle</button>
     </form>
   </div>
 </div>

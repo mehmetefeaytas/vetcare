@@ -1,39 +1,40 @@
+{% from 'partials/icons.html' import icon %}
 {% set ep = request.endpoint or '' %}
-<aside class="admin-sidebar">
-  <a class="brand d-flex align-items-center gap-2 mb-3 px-2" href="{{ url_for('admin.dashboard') }}">
-    <span class="brand-mark">🐾</span>
-    <span>VetCare<small class="d-block text-white-50" style="font-size:.66rem;font-weight:500">yönetim paneli</small></span>
+<aside class="admin-sidebar" id="adminSidebar">
+  <a class="brand" href="{{ url_for('admin.dashboard') }}">
+    <span class="brand-mark">{{ icon('paw', 17) }}</span>
+    <span>VetCare<small>Yönetim paneli</small></span>
   </a>
 
-  <div class="section">Genel</div>
+  <div class="admin-section">Genel</div>
   <a class="admin-link {{ 'active' if ep == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">
-    <span class="ico">📊</span> Panel</a>
+    {{ icon('dashboard') }} Panel</a>
 
-  <div class="section">Katalog</div>
+  <div class="admin-section">Katalog</div>
   <a class="admin-link {{ 'active' if ep in ['admin.products', 'admin.product_new', 'admin.product_edit'] }}"
-     href="{{ url_for('admin.products') }}"><span class="ico">📦</span> Ürünler</a>
+     href="{{ url_for('admin.products') }}">{{ icon('package') }} Ürünler</a>
   <a class="admin-link {{ 'active' if ep == 'admin.categories' }}" href="{{ url_for('admin.categories') }}">
-    <span class="ico">🗂️</span> Kategoriler</a>
+    {{ icon('tags') }} Kategoriler</a>
   <a class="admin-link {{ 'active' if ep == 'admin.inventory' }}" href="{{ url_for('admin.inventory') }}">
-    <span class="ico">🏬</span> Stok</a>
+    {{ icon('store') }} Stok</a>
   <a class="admin-link {{ 'active' if ep == 'admin.suppliers' }}" href="{{ url_for('admin.suppliers') }}">
-    <span class="ico">🚚</span> Tedarikçiler</a>
+    {{ icon('truck') }} Tedarikçiler</a>
 
-  <div class="section">Satış</div>
+  <div class="admin-section">Satış</div>
   <a class="admin-link {{ 'active' if ep in ['admin.orders', 'admin.order_detail'] }}"
-     href="{{ url_for('admin.orders') }}"><span class="ico">🧾</span> Siparişler</a>
+     href="{{ url_for('admin.orders') }}">{{ icon('receipt') }} Siparişler</a>
   <a class="admin-link {{ 'active' if ep in ['admin.reports', 'admin.report_detail'] }}"
-     href="{{ url_for('admin.reports') }}"><span class="ico">📈</span> Raporlar</a>
+     href="{{ url_for('admin.reports') }}">{{ icon('chart') }} Raporlar</a>
   <a class="admin-link {{ 'active' if ep == 'admin.sql_log' }}" href="{{ url_for('admin.sql_log') }}">
-    <span class="ico">🗒️</span> SQL Günlüğü</a>
+    {{ icon('database') }} SQL günlüğü</a>
 
-  <div class="section">Klinik</div>
+  <div class="admin-section">Klinik</div>
   <a class="admin-link {{ 'active' if ep == 'admin.pets' }}" href="{{ url_for('admin.pets') }}">
-    <span class="ico">🐾</span> Hayvanlar</a>
+    {{ icon('paw') }} Hayvanlar</a>
   <a class="admin-link {{ 'active' if ep == 'admin.appointments' }}" href="{{ url_for('admin.appointments') }}">
-    <span class="ico">📅</span> Randevular</a>
+    {{ icon('calendar') }} Randevular</a>
 
-  <div class="section">Sistem</div>
+  <div class="admin-section">Sistem</div>
   <a class="admin-link {{ 'active' if ep == 'admin.users' }}" href="{{ url_for('admin.users') }}">
-    <span class="ico">👥</span> Kullanıcılar</a>
+    {{ icon('users') }} Kullanıcılar</a>
 </aside>

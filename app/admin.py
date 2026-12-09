@@ -54,6 +54,81 @@ def _csv_response(rows, headers, filename: str) -> Response:
     )
 
 
+def _build_chart(rows, days: int = 7) -> dict:
+    """Son N günün cirosunu SVG çizimine hazır seriye çevirir.
+
+    Boş günler sıfırla doldurulur; böylece grafik her zaman `days` nokta içerir
+    ve genişlik ne olursa olsun taşmaz (koordinatlar viewBox içinde hesaplanır).
+    """
+    import datetime as _dt
+
+    values = {row["gun"]: row["tutar"] or 0 for row in rows}
+    today = _dt.date.today()
+    labels, series = [], []
+    for offset in range(days - 1, -1, -1):
+        day = today - _dt.timedelta(days=offset)
+        key = day.isoformat()
+        labels.append(day.strftime("%d.%m"))
+        series.append(values.get(key, 0))
+
+    peak = max(series) or 1
+    width, height = 720, 300
+    pad_l, pad_r, pad_t, pad_b = 56, 12, 14, 30
+    plot_w = width - pad_l - pad_r
+    plot_h = height - pad_t - pad_b
+    step = plot_w / max(len(series) - 1, 1)
+
+    points = []
+    for index, value in enumerate(series):
+        x = pad_l + index * step
+        y = pad_t + plot_h * (1 - value / peak)
+        points.append({
+            "x": round(x, 1), "y": round(y, 1),
+            "label": labels[index], "value": value,
+            "value_fmt": f"{value / 100:,.0f}".replace(",", "."),
+        })
+
+    # Yumuşak (monotone benzeri) çizgi: kontrol noktaları aradaki boşluğun 1/3'ü
+    path = f"M{points[0]['x']},{points[0]['y']}"
+    for i in range(1, len(points)):
+        prev, cur = points[i - 1], points[i]
+        cx = (cur["x"] - prev["x"]) / 3
+        path += (f" C{prev['x'] + cx:.1f},{prev['y']:.1f}"
+                 f" {cur['x'] - cx:.1f},{cur['y']:.1f}"
+                 f" {cur['x']:.1f},{cur['y']:.1f}")
+    area = f"{path} L{points[-1]['x']},{pad_t + plot_h} L{points[0]['x']},{pad_t + plot_h} Z"
+
+    ticks = []
+    for frac in (0, 0.5, 1):
+        value = peak * frac
+        ticks.append({
+            "y": round(pad_t + plot_h * (1 - frac), 1),
+            "label": f"{value / 100:,.0f}".replace(",", "."),
+        })
+
+    total = sum(series)
+    return {
+        "width": width, "height": height,
+        "pad_l": pad_l, "pad_r": pad_r, "pad_t": pad_t, "pad_b": pad_b,
+        "plot_bottom": pad_t + plot_h,
+        "points": points, "line": path, "area": area, "ticks": ticks,
+        "total_fmt": f"{total / 100:,.2f}".replace(",", "@").replace(".", ",").replace("@", "."),
+        "peak_fmt": f"{peak / 100:,.0f}".replace(",", "."),
+        "days": days,
+    }
+
+
+def _delta(current: int, previous: int) -> dict:
+    """İki dönemi karşılaştırıp yüzde değişim ve yön döndürür."""
+    if not previous:
+        return {"pct": None, "dir": "flat", "text": "önceki dönem yok"}
+    change = (current - previous) / previous * 100
+    direction = "up" if change > 0.05 else "down" if change < -0.05 else "flat"
+    sign = "+" if change > 0 else ""
+    return {"pct": round(change, 1), "dir": direction,
+            "text": f"{sign}{change:.1f}%"}
+
+
 # ---------------------------------------------------------------------------
 # Panel
 # ---------------------------------------------------------------------------
@@ -65,10 +140,16 @@ def dashboard():
              (SELECT COUNT(*) FROM sales WHERE date(sale_date) = date('now'))          AS today_sales,
              (SELECT COALESCE(SUM(total_kurus), 0) FROM sales
                WHERE date(sale_date) = date('now'))                                     AS today_revenue,
+             (SELECT COALESCE(SUM(total_kurus), 0) FROM sales
+               WHERE date(sale_date) = date('now', '-1 day'))                            AS yesterday_revenue,
              (SELECT COUNT(*) FROM sales
                WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now'))           AS month_sales,
              (SELECT COALESCE(SUM(total_kurus), 0) FROM sales
                WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now'))           AS month_revenue,
+             (SELECT COALESCE(SUM(total_kurus), 0) FROM sales
+               WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now', '-1 month')) AS last_month_revenue,
+             (SELECT COALESCE(AVG(total_kurus), 0) FROM sales
+               WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now'))           AS avg_basket,
              (SELECT COUNT(*) FROM orders WHERE status = 'PENDING')                      AS pending_orders,
              (SELECT COUNT(*) FROM inventory WHERE quantity <= reorder_level)            AS critical_stock,
              (SELECT COUNT(*) FROM users u JOIN user_roles ur ON ur.user_id = u.id
@@ -97,7 +178,7 @@ def dashboard():
              JOIN users u ON u.id = o.customer_id
              JOIN branches b ON b.id = o.branch_id
              LEFT JOIN sales s ON s.order_id = o.id
-            ORDER BY o.order_date DESC LIMIT 8""",
+            ORDER BY o.order_date DESC LIMIT 7""",
         page="admin.dashboard_recent_orders",
     )
 
@@ -112,8 +193,27 @@ def dashboard():
         page="admin.dashboard_top_products",
     )
 
-    return render_template("admin/dashboard.html", kpi=kpi, daily=daily,
-                           recent_orders=recent_orders, top_products=top_products)
+    chart = _build_chart(daily)
+    deltas = {
+        "today": _delta(kpi["today_revenue"], kpi["yesterday_revenue"]),
+        "month": _delta(kpi["month_revenue"], kpi["last_month_revenue"]),
+    }
+
+    critical_items = db.fetch_all(
+        """SELECT i.quantity, i.reorder_level,
+                  p.name AS product_name, b.name AS branch_name
+             FROM inventory i
+             JOIN products p ON p.id = i.product_id
+             JOIN branches b ON b.id = i.branch_id
+            WHERE i.quantity <= i.reorder_level
+            ORDER BY (i.reorder_level - i.quantity) DESC
+            LIMIT 4""",
+        page="admin.dashboard_critical",
+    )
+
+    return render_template("admin/dashboard.html", kpi=kpi, daily=daily, chart=chart,
+                           deltas=deltas, recent_orders=recent_orders[:4],
+                           top_products=top_products, critical_items=critical_items)
 
 
 # ---------------------------------------------------------------------------

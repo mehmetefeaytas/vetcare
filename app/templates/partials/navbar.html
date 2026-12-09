@@ -1,17 +1,20 @@
-<nav class="navbar-vet py-2">
-  <div class="container d-flex align-items-center gap-2">
-    <a class="brand me-2" href="{{ url_for('shop.index') }}">
-      <span class="brand-mark">🐾</span> VetCare
+{% from 'partials/icons.html' import icon %}
+<nav class="navbar-vet">
+  <div class="container d-flex align-items-center gap-1">
+
+    <a class="brand me-3" href="{{ url_for('shop.index') }}">
+      <span class="brand-mark">{{ icon('paw', 17) }}</span>
+      <span>VetCare</span>
     </a>
 
-    <div class="d-none d-lg-flex align-items-center gap-1 ms-2">
+    <div class="d-none d-lg-flex align-items-center gap-1">
       <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.index' }}" href="{{ url_for('shop.index') }}">Mağaza</a>
       {% if current_user and 'customer' in current_roles %}
         <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.my_orders' }}" href="{{ url_for('shop.my_orders') }}">Siparişlerim</a>
         <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.my_pets' }}" href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a>
       {% endif %}
       {% if current_user and 'admin' in current_roles %}
-        <a class="nav-link-vet" href="{{ url_for('admin.dashboard') }}">Yönetim Paneli</a>
+        <a class="nav-link-vet" href="{{ url_for('admin.dashboard') }}">Yönetim</a>
       {% endif %}
       {% if current_user and 'cashier' in current_roles %}
         <a class="nav-link-vet" href="{{ url_for('staff.pos') }}">Kasa</a>
@@ -22,24 +25,24 @@
     </div>
 
     <div class="ms-auto d-flex align-items-center gap-2">
-      <a class="btn btn-soft btn-sm position-relative d-inline-flex align-items-center gap-1" href="{{ url_for('shop.cart') }}">
-        <span>🛒</span><span class="d-none d-sm-inline">Sepet</span>
-        {% if cart_count %}
-          <span class="badge rounded-pill bg-danger ms-1">{{ cart_count }}</span>
-        {% endif %}
+      <a class="btn btn-sm btn-soft" href="{{ url_for('shop.cart') }}">
+        {{ icon('cart', 15) }}
+        <span class="d-none d-sm-inline">Sepet</span>
+        {% if cart_count %}<span class="badge badge-soft ms-1">{{ cart_count }}</span>{% endif %}
       </a>
 
       {% if current_user %}
         <div class="dropdown">
-          <button class="btn btn-sm btn-light border d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+          <button class="btn btn-sm btn-soft" data-bs-toggle="dropdown" aria-expanded="false">
             <span class="avatar">{{ current_user['full_name'][:1] }}</span>
-            <span class="d-none d-md-inline small">{{ current_user['full_name'] }}</span>
+            <span class="d-none d-md-inline">{{ current_user['full_name'].split(' ')[0] }}</span>
+            {{ icon('chevron-down', 13) }}
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-            <li class="px-3 py-2">
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="px-2 py-2">
               <div class="small fw-semibold">{{ current_user['full_name'] }}</div>
-              <div class="text-muted" style="font-size:.75rem">{{ current_user['email'] }}</div>
-              <div class="mt-1">
+              <div class="text-muted" style="font-size:11.5px">{{ current_user['email'] }}</div>
+              <div class="mt-1 d-flex flex-wrap gap-1">
                 {% for role in current_roles %}
                   <span class="badge badge-soft">{{ ROLE_TR.get(role, role) }}</span>
                 {% endfor %}
@@ -51,17 +54,19 @@
               <li><a class="dropdown-item" href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a></li>
             {% endif %}
             {% if 'admin' in current_roles %}
-              <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}">Yönetim Paneli</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}">Yönetim paneli</a></li>
             {% endif %}
             <li>
               <form method="post" action="{{ url_for('auth.logout') }}">
-                <button class="dropdown-item text-danger" type="submit">Çıkış yap</button>
+                <button class="dropdown-item text-danger d-flex align-items-center gap-2" type="submit">
+                  {{ icon('logout', 14) }} Çıkış yap
+                </button>
               </form>
             </li>
           </ul>
         </div>
       {% else %}
-        <a class="btn btn-sm btn-light border" href="{{ url_for('auth.login') }}">Giriş</a>
+        <a class="btn btn-sm btn-soft" href="{{ url_for('auth.login') }}">Giriş</a>
         <a class="btn btn-sm btn-brand" href="{{ url_for('auth.register') }}">Kayıt ol</a>
       {% endif %}
     </div>

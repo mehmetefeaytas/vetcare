@@ -1,98 +1,183 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Panel{% endblock %}
 {% block page_title %}Genel bakış{% endblock %}
 {% block page_subtitle %}Canlı veritabanı sorgularından özet göstergeler{% endblock %}
 
 {% block content %}
+
+{# ------------------------------------------------------------------ KPI #}
 <div class="row g-3 mb-3">
   <div class="col-6 col-xl-3">
     <div class="stat">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div class="min-w-0">
-          <div class="label">Bugünkü ciro</div>
-          <div class="value">{{ kpi['today_revenue']|money }}</div>
-          <div class="hint">{{ kpi['today_sales'] }} satış</div>
-        </div>
-        <div class="icon">💰</div>
+      <div class="stat-head">
+        <span class="stat-label">Bugünkü ciro</span>
+        <span class="stat-icon">{{ icon('wallet', 15) }}</span>
+      </div>
+      <div class="stat-value">{{ kpi['today_revenue']|money }}</div>
+      <div class="stat-foot">
+        <span class="delta {{ deltas.today.dir }}">
+          {% if deltas.today.dir == 'up' %}{{ icon('arrow-up', 11) }}
+          {% elif deltas.today.dir == 'down' %}{{ icon('arrow-down', 11) }}{% endif %}
+          {{ deltas.today.text }}
+        </span>
+        <span>düne göre · {{ kpi['today_sales'] }} satış</span>
       </div>
     </div>
   </div>
+
   <div class="col-6 col-xl-3">
     <div class="stat">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div class="min-w-0">
-          <div class="label">Bu ay ciro</div>
-          <div class="value">{{ kpi['month_revenue']|money }}</div>
-          <div class="hint">{{ kpi['month_sales'] }} satış kaydı</div>
-        </div>
-        <div class="icon">📈</div>
+      <div class="stat-head">
+        <span class="stat-label">Bu ay ciro</span>
+        <span class="stat-icon">{{ icon('trending', 15) }}</span>
+      </div>
+      <div class="stat-value">{{ kpi['month_revenue']|money }}</div>
+      <div class="stat-foot">
+        <span class="delta {{ deltas.month.dir }}">
+          {% if deltas.month.dir == 'up' %}{{ icon('arrow-up', 11) }}
+          {% elif deltas.month.dir == 'down' %}{{ icon('arrow-down', 11) }}{% endif %}
+          {{ deltas.month.text }}
+        </span>
+        <span>geçen aya göre</span>
       </div>
     </div>
   </div>
+
   <div class="col-6 col-xl-3">
     <div class="stat">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div class="min-w-0">
-          <div class="label">Bekleyen sipariş</div>
-          <div class="value">{{ kpi['pending_orders'] }}</div>
-          <div class="hint">onay bekliyor</div>
-        </div>
-        <div class="icon">⏳</div>
+      <div class="stat-head">
+        <span class="stat-label">Bu ay satış</span>
+        <span class="stat-icon">{{ icon('receipt', 15) }}</span>
+      </div>
+      <div class="stat-value">{{ kpi['month_sales'] }}</div>
+      <div class="stat-foot">
+        <span>ortalama sepet {{ kpi['avg_basket']|money }}</span>
       </div>
     </div>
   </div>
+
   <div class="col-6 col-xl-3">
     <div class="stat">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div class="min-w-0">
-          <div class="label">Kritik stok</div>
-          <div class="value">{{ kpi['critical_stock'] }}</div>
-          <div class="hint">ürün-şube kombinasyonu</div>
-        </div>
-        <div class="icon">⚠️</div>
+      <div class="stat-head">
+        <span class="stat-label">Kritik stok</span>
+        <span class="stat-icon">{{ icon('alert', 15) }}</span>
+      </div>
+      <div class="stat-value">{{ kpi['critical_stock'] }}</div>
+      <div class="stat-foot">
+        <a class="d-inline-flex align-items-center gap-1" href="{{ url_for('admin.inventory', dusuk=1) }}">
+          ürün-şube · incele {{ icon('arrow-right', 11) }}
+        </a>
       </div>
     </div>
   </div>
 </div>
 
-<div class="row g-3">
-  <div class="col-lg-7">
-    <div class="card-vet">
-      <div class="card-header d-flex justify-content-between align-items-center">
+{# ------------------------------------------------------- grafik + siparişler #}
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <div class="card-vet chart-card">
+      <div class="card-header">
         <span>Son 7 günün cirosu</span>
-        <span class="text-muted small">SELECT date(sale_date) … GROUP BY</span>
+        <span class="chart-legend d-none d-sm-flex">
+          <span style="width:14px;height:2px;background:var(--accent);border-radius:2px"></span>
+          toplam {{ chart.total_fmt }} ₺
+        </span>
       </div>
-      <div class="p-3">
-        {% set maxrev = (daily|map(attribute='tutar')|list|max) if daily else 1 %}
-        <div class="d-flex align-items-end gap-2" style="height:170px">
-          {% for d in daily %}
-            {% set h = ((d['tutar'] / maxrev) * 100)|round|int %}
-            <div class="flex-fill text-center d-flex flex-column justify-content-end h-100">
-              <div class="small text-muted mb-1 text-nowrap" style="font-size:.68rem">{{ d['tutar']|money }}</div>
-              <div style="background:linear-gradient(180deg,#2dd4bf,#0f766e);height:{{ h }}%;min-height:6px;border-radius:8px 8px 4px 4px"></div>
-              <div class="small text-muted mt-1">{{ d['gun'][5:] }}</div>
-            </div>
-          {% else %}
-            <div class="text-muted small w-100 text-center">Son 7 günde satış kaydı yok.</div>
+      <div class="card-body">
+        <div class="chart-scroll">
+        <svg class="chart-svg" viewBox="0 0 {{ chart.width }} {{ chart.height }}"
+             role="img" aria-label="Son 7 günün günlük ciro grafiği">
+          <defs>
+            <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f766e" stop-opacity=".16"/>
+              <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          {# yatay kılavuz çizgileri + eksen etiketleri #}
+          {% for tick in chart.ticks %}
+            <line class="chart-grid" x1="{{ chart.pad_l }}" y1="{{ tick.y }}"
+                  x2="{{ chart.width - chart.pad_r }}" y2="{{ tick.y }}"/>
+            <text class="chart-axis" x="{{ chart.pad_l - 8 }}" y="{{ tick.y + 3 }}"
+                  text-anchor="end">{{ tick.label }}</text>
           {% endfor %}
+
+          <path d="{{ chart.area }}" fill="url(#areaFill)"/>
+          <path class="chart-line" d="{{ chart.line }}" vector-effect="non-scaling-stroke"/>
+
+          {% for p in chart.points %}
+            <circle class="{{ 'chart-dot-last' if loop.last else 'chart-dot' }}"
+                    cx="{{ p.x }}" cy="{{ p.y }}" r="{{ 4 if loop.last else 3 }}"
+                    vector-effect="non-scaling-stroke">
+              <title>{{ p.label }} · {{ p.value_fmt }} ₺</title>
+            </circle>
+            <text class="chart-axis" x="{{ p.x }}" y="{{ chart.height - 8 }}"
+                  text-anchor="middle">{{ p.label }}</text>
+          {% endfor %}
+        </svg>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="card-vet mt-3">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <span>Bu ayın en çok satanları</span>
-        <a class="small" href="{{ url_for('admin.report_detail', key='r01_en_cok_satan_urun') }}">R01 raporu →</a>
+  <div class="col-xl-4">
+    <div class="d-flex flex-column gap-3 h-100">
+      <div class="card-vet">
+        <div class="card-header">
+          <span>Son siparişler</span>
+          <a class="ms-auto small d-inline-flex align-items-center gap-1" href="{{ url_for('admin.orders') }}">
+            Tümü {{ icon('arrow-right', 12) }}
+          </a>
+        </div>
+        <div class="table-wrap" style="max-height:none">
+          <table class="table-vet compact">
+            <thead>
+              <tr><th>Sipariş</th><th class="text-end">Tutar</th></tr>
+            </thead>
+            <tbody>
+              {% for o in recent_orders %}
+                <tr>
+                  <td>
+                    <a class="mono nowrap" style="font-size:11.5px"
+                       href="{{ url_for('admin.order_detail', order_id=o['id']) }}">{{ o['order_no'] }}</a>
+                    <div class="d-flex align-items-center gap-2 mt-1">
+                      <span class="text-muted text-truncate" style="font-size:11.5px;max-width:110px">{{ o['customer_name'] }}</span>
+                      <span class="status {{ STATUS_CLASS.get(o['status'], 'muted') }}" style="font-size:10.5px">{{ STATUS_TR.get(o['status'], o['status']) }}</span>
+                    </div>
+                  </td>
+                  <td class="text-end num nowrap fw-semibold">{{ o['total_kurus']|money }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div class="p-3">
+    </div>
+  </div>
+</div>
+
+{# ------------------------------------------------------ en çok satanlar #}
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-vet h-100">
+      <div class="card-header">
+        <span>Bu ayın en çok satanları</span>
+        <a class="ms-auto small d-inline-flex align-items-center gap-1"
+           href="{{ url_for('admin.report_detail', key='r01_en_cok_satan_urun') }}">
+          R01 raporu {{ icon('arrow-right', 12) }}
+        </a>
+      </div>
+      <div class="card-body">
+        {% set peak = (top_products[0]['adet'] if top_products else 1) or 1 %}
         {% for p in top_products %}
-          {% set w = ((p['adet'] / (top_products[0]['adet'] or 1)) * 100)|round|int %}
-          <div class="mb-2">
-            <div class="d-flex justify-content-between small mb-1">
-              <span>{{ p['name'] }}</span><span class="text-muted">{{ p['adet'] }} adet</span>
+          <div class="{{ 'mb-3' if not loop.last }}">
+            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-1">
+              <span class="text-truncate" style="font-size:13px">{{ p['name'] }}</span>
+              <span class="text-muted num nowrap" style="font-size:12px">{{ p['adet'] }} adet</span>
             </div>
-            <div class="progress" style="height:7px">
-              <div class="progress-bar" style="width:{{ w }}%;background:#0f766e"></div>
+            <div class="progress">
+              <div class="progress-bar" style="width:{{ (p['adet'] / peak * 100)|round|int }}%"></div>
             </div>
           </div>
         {% else %}
@@ -102,48 +187,58 @@
     </div>
   </div>
 
-  <div class="col-lg-5">
-    <div class="card-vet">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <span>Son siparişler</span>
-        <a class="small" href="{{ url_for('admin.orders') }}">Tümü →</a>
+  <div class="col-xl-4">
+    <div class="card-vet h-100">
+      <div class="card-header">
+        <span>Kritik stok uyarıları</span>
+        <a class="ms-auto small d-inline-flex align-items-center gap-1"
+           href="{{ url_for('admin.inventory', dusuk=1) }}">
+          Tümü {{ icon('arrow-right', 12) }}
+        </a>
       </div>
-      <div class="table-wrap" style="max-height:420px">
-        <table class="table table-vet table-sm align-middle">
-          <thead><tr><th>Sipariş</th><th>Müşteri</th><th class="text-end">Tutar</th><th>Durum</th></tr></thead>
+      <div class="table-wrap" style="max-height:none">
+        <table class="table-vet compact">
+          <thead><tr><th>Ürün</th><th class="text-end">Stok</th></tr></thead>
           <tbody>
-            {% for o in recent_orders %}
+            {% for c in critical_items %}
               <tr>
                 <td>
-                  <a class="mono" href="{{ url_for('admin.order_detail', order_id=o['id']) }}">{{ o['order_no'] }}</a>
-                  <div class="text-muted" style="font-size:.7rem">{{ o['order_date']|dt }}</div>
+                  <div class="text-truncate fw-semibold" style="max-width:150px">{{ c['product_name'] }}</div>
+                  <div class="text-muted text-truncate" style="font-size:11.5px">{{ c['branch_name'] }}</div>
                 </td>
-                <td style="max-width:110px">{{ o['customer_name'] }}</td>
-                <td class="text-end text-nowrap">{{ o['total_kurus']|money }}</td>
-                <td><span class="badge bg-{{ STATUS_CLASS.get(o['status'], 'secondary') }}" style="font-size:.66rem">{{ STATUS_TR.get(o['status'], o['status']) }}</span></td>
+                <td class="text-end">
+                  <span class="badge badge-low num">{{ c['quantity'] }}</span>
+                  <div class="text-muted num" style="font-size:11px">/ {{ c['reorder_level'] }}</div>
+                </td>
               </tr>
+            {% else %}
+              <tr><td colspan="2" class="text-muted small py-3">Kritik stokta ürün yok.</td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </div>
-
-    <div class="row g-3 mt-0">
-      {% for label, value, link, sub in [
-          ('Müşteri', kpi['customers'], 'admin.users', 'kayıtlı'),
-          ('Ürün', kpi['products'], 'admin.products', 'aktif'),
-          ('Hayvan', kpi['pets'], 'admin.pets', 'kayıtlı'),
-          ('Yaklaşan randevu', kpi['upcoming_appointments'], 'admin.appointments', 'planlandı')
-      ] %}
-        <div class="col-6">
-          <a class="stat d-block text-decoration-none text-reset" href="{{ url_for(link) }}">
-            <div class="label">{{ label }}</div>
-            <div class="value">{{ value }}</div>
-            <div class="hint">{{ sub }}</div>
-          </a>
-        </div>
-      {% endfor %}
-    </div>
   </div>
+</div>
+
+{# ------------------------------------------------------------ sayaç şeridi #}
+<div class="row g-3 mt-1">
+  {% for label, value, endpoint, sub, ic in [
+      ('Müşteri', kpi['customers'], 'admin.users', 'kayıtlı', 'users'),
+      ('Aktif ürün', kpi['products'], 'admin.products', 'satışta', 'package'),
+      ('Kayıtlı hayvan', kpi['pets'], 'admin.pets', 'klinik', 'paw'),
+      ('Bekleyen sipariş', kpi['pending_orders'], 'admin.orders', 'onay bekliyor', 'clock')
+  ] %}
+    <div class="col-6 col-xl-3">
+      <a class="stat text-decoration-none" href="{{ url_for(endpoint) }}">
+        <div class="stat-head">
+          <span class="stat-label">{{ label }}</span>
+          <span class="stat-icon">{{ icon(ic, 15) }}</span>
+        </div>
+        <div class="stat-value">{{ value }}</div>
+        <div class="stat-foot"><span>{{ sub }}</span></div>
+      </a>
+    </div>
+  {% endfor %}
 </div>
 {% endblock %}

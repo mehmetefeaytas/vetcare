@@ -1,95 +1,110 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}{{ 'Ürün düzenle' if product else 'Yeni ürün' }}{% endblock %}
 {% block page_title %}{{ 'Ürünü düzenle' if product else 'Yeni ürün' }}{% endblock %}
 {% block page_subtitle %}{{ product['sku'] if product else 'Kataloğa yeni ürün ekle' }}{% endblock %}
 
 {% block content %}
 <div class="row g-3">
-  <div class="col-lg-8">
-    <form method="post" class="card-vet p-4">
-      <div class="row g-3">
-        <div class="col-md-4">
-          <label class="form-label" for="sku">Stok kodu (SKU)</label>
-          <input class="form-control" id="sku" name="sku" required maxlength="24"
-                 value="{{ request.form.get('sku', product['sku'] if product else '') }}">
-        </div>
-        <div class="col-md-8">
-          <label class="form-label" for="name">Ürün adı</label>
-          <input class="form-control" id="name" name="name" required maxlength="120"
-                 value="{{ request.form.get('name', product['name'] if product else '') }}">
-        </div>
-
-        <div class="col-md-6">
-          <label class="form-label" for="category_id">Kategori</label>
-          <select class="form-select" id="category_id" name="category_id" required>
-            <option value="">Seçin…</option>
-            {% for c in categories %}
-              <option value="{{ c['id'] }}"
-                {{ 'selected' if (product and product['category_id'] == c['id']) or request.form.get('category_id')|int == c['id'] }}>
-                {{ c['name'] }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-        <div class="col-md-6">
-          <label class="form-label" for="supplier_id">Tedarikçi</label>
-          <select class="form-select" id="supplier_id" name="supplier_id">
-            <option value="">—</option>
-            {% for s in suppliers %}
-              <option value="{{ s['id'] }}"
-                {{ 'selected' if product and product['supplier_id'] == s['id'] }}>{{ s['name'] }}</option>
-            {% endfor %}
-          </select>
-        </div>
-
-        <div class="col-md-4">
-          <label class="form-label" for="price">Satış fiyatı (TL)</label>
-          <input class="form-control" id="price" name="price" required
-                 value="{{ request.form.get('price', '%.2f'|format(product['price_kurus'] / 100) if product else '') }}">
-        </div>
-        <div class="col-md-4">
-          <label class="form-label" for="cost">Tedarik maliyeti (TL)</label>
-          <input class="form-control" id="cost" name="cost"
-                 value="{{ request.form.get('cost', '%.2f'|format(product['cost_kurus'] / 100) if product else '') }}">
-        </div>
-        <div class="col-md-4">
-          <label class="form-label" for="unit">Birim</label>
-          <input class="form-control" id="unit" name="unit" maxlength="16"
-                 value="{{ request.form.get('unit', product['unit'] if product else 'adet') }}">
-        </div>
-
-        <div class="col-12">
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="requires_prescription"
-                   name="requires_prescription" {{ 'checked' if product and product['requires_prescription'] }}>
-            <label class="form-check-label" for="requires_prescription">
-              Reçeteye tabi ürün (Rx)
-            </label>
+  <div class="col-xl-8">
+    <form method="post" class="card-vet">
+      <div class="card-header">Ürün bilgileri</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="sku">Stok kodu (SKU)</label>
+            <input class="form-control mono" id="sku" name="sku" required maxlength="24"
+                   placeholder="KTM-010"
+                   value="{{ request.form.get('sku', product['sku'] if product else '') }}">
           </div>
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="is_active" name="is_active"
-                   {{ 'checked' if not product or product['is_active'] }}>
-            <label class="form-check-label" for="is_active">Satışta (aktif)</label>
+          <div class="col-md-8">
+            <label class="form-label" for="name">Ürün adı</label>
+            <input class="form-control" id="name" name="name" required maxlength="120"
+                   value="{{ request.form.get('name', product['name'] if product else '') }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="category_id">Kategori</label>
+            <select class="form-select" id="category_id" name="category_id" required>
+              <option value="">Seçin…</option>
+              {% for c in categories %}
+                <option value="{{ c['id'] }}"
+                  {{ 'selected' if (product and product['category_id'] == c['id']) or request.form.get('category_id')|int == c['id'] }}>
+                  {{ c['name'] }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="supplier_id">Tedarikçi</label>
+            <select class="form-select" id="supplier_id" name="supplier_id">
+              <option value="">—</option>
+              {% for s in suppliers %}
+                <option value="{{ s['id'] }}"
+                  {{ 'selected' if product and product['supplier_id'] == s['id'] }}>{{ s['name'] }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label" for="price">Satış fiyatı</label>
+            <div class="input-group">
+              <input class="form-control num" id="price" name="price" required placeholder="0,00"
+                     value="{{ request.form.get('price', '%.2f'|format(product['price_kurus'] / 100) if product else '') }}">
+              <span class="input-group-text">₺</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="cost">Tedarik maliyeti</label>
+            <div class="input-group">
+              <input class="form-control num" id="cost" name="cost" placeholder="0,00"
+                     value="{{ request.form.get('cost', '%.2f'|format(product['cost_kurus'] / 100) if product else '') }}">
+              <span class="input-group-text">₺</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="unit">Birim</label>
+            <input class="form-control" id="unit" name="unit" maxlength="16"
+                   value="{{ request.form.get('unit', product['unit'] if product else 'adet') }}">
+          </div>
+
+          <div class="col-12">
+            <div class="d-flex flex-column gap-2 pt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="requires_prescription"
+                       name="requires_prescription" {{ 'checked' if product and product['requires_prescription'] }}>
+                <label class="form-check-label" for="requires_prescription">
+                  Reçeteye tabi ürün <span class="badge badge-rx ms-1">Rx</span>
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="is_active" name="is_active"
+                       {{ 'checked' if not product or product['is_active'] }}>
+                <label class="form-check-label" for="is_active">Satışta (aktif)</label>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="d-flex gap-2 mt-4">
-        <button class="btn btn-brand" type="submit">{{ 'Güncelle' if product else 'Kaydet' }}</button>
-        <a class="btn btn-light border" href="{{ url_for('admin.products') }}">Vazgeç</a>
+        <div class="d-flex gap-2 mt-4 pt-3" style="border-top:1px solid var(--border-soft)">
+          <button class="btn btn-brand" type="submit">{{ 'Güncelle' if product else 'Ürünü kaydet' }}</button>
+          <a class="btn btn-light border" href="{{ url_for('admin.products') }}">Vazgeç</a>
+        </div>
       </div>
     </form>
   </div>
 
-  <div class="col-lg-4">
-    <div class="card-vet p-4">
-      <h6 class="mb-2">Notlar</h6>
-      <ul class="small text-muted mb-0 ps-3">
-        <li>Fiyatlar kuruş cinsinden <strong>INTEGER</strong> saklanır, kayan nokta hatası oluşmaz.</li>
-        <li>Yeni eklenen ürün her şubede 0 stokla açılır; stok sekmesinden güncellenir.</li>
-        <li>SKU tekil (UNIQUE) olmalıdır.</li>
-        <li>Geçmiş siparişlerde kullanılan ürün silinemez, pasife alınır (FK RESTRICT).</li>
-      </ul>
+  <div class="col-xl-4">
+    <div class="card-vet">
+      <div class="card-header">{{ icon('database', 14) }} Veritabanı notları</div>
+      <div class="card-body">
+        <ul class="small text-muted mb-0 ps-3" style="line-height:1.7">
+          <li>Fiyatlar kuruş cinsinden <strong>INTEGER</strong> saklanır; kayan nokta hatası oluşmaz.</li>
+          <li>Yeni ürün her şubede 0 stokla açılır; stok sekmesinden güncellenir.</li>
+          <li>SKU tekil (<code>UNIQUE</code>) olmalıdır.</li>
+          <li>Geçmiş siparişlerde kullanılan ürün silinemez, pasife alınır (<code>FK RESTRICT</code>).</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>

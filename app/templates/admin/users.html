@@ -1,41 +1,59 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Kullanıcılar{% endblock %}
 {% block page_title %}Kullanıcılar{% endblock %}
-{% block page_subtitle %}Rol atamaları user_roles ara tablosunda (N-N){% endblock %}
+{% block page_subtitle %}{{ users|length }} hesap · roller <code>user_roles</code> ara tablosunda{% endblock %}
 
 {% block content %}
 <div class="card-vet">
-  <div class="card-header">
-    <form class="d-flex gap-2" method="get">
-      <input class="form-control form-control-sm" type="search" name="q" value="{{ q }}"
-             placeholder="Ad veya e-posta" style="max-width:280px">
+  <div class="toolbar">
+    <form method="get" class="flex-grow-1">
+      <div class="position-relative">
+        <span class="position-absolute d-flex align-items-center" style="left:10px;top:50%;transform:translateY(-50%);color:var(--muted-2)">
+          {{ icon('search', 14) }}
+        </span>
+        <input class="form-control form-control-sm ps-4" type="search" name="q" value="{{ q }}"
+               placeholder="Ad veya e-posta" style="width:260px" aria-label="Kullanıcı ara">
+      </div>
       <button class="btn btn-sm btn-soft" type="submit">Ara</button>
+      {% if q %}<a class="btn btn-sm btn-light border" href="{{ url_for('admin.users') }}">Temizle</a>{% endif %}
     </form>
   </div>
+
   <div class="table-wrap">
-    <table class="table table-vet">
+    <table class="table-vet">
       <thead>
-        <tr><th>#</th><th>Ad soyad</th><th>E-posta</th><th>Şehir</th>
-            <th>Roller</th><th class="text-center">Sipariş</th><th>Durum</th><th class="text-end">İşlem</th></tr>
+        <tr>
+          <th style="width:52px">#</th>
+          <th>Ad soyad</th>
+          <th>E-posta</th>
+          <th class="d-none d-lg-table-cell">Şehir</th>
+          <th>Roller</th>
+          <th class="text-center">Sipariş</th>
+          <th>Durum</th>
+          <th class="text-end"></th>
+        </tr>
       </thead>
       <tbody>
         {% for u in users %}
           <tr>
-            <td class="text-muted">{{ u['id'] }}</td>
-            <td class="fw-semibold">{{ u['full_name'] }}</td>
-            <td class="text-muted small">{{ u['email'] }}</td>
-            <td>{{ u['city'] or '—' }}</td>
+            <td class="text-muted num">{{ u['id'] }}</td>
+            <td class="fw-semibold nowrap">{{ u['full_name'] }}</td>
+            <td class="text-muted text-truncate" style="max-width:190px;font-size:12.5px">{{ u['email'] }}</td>
+            <td class="text-muted d-none d-lg-table-cell">{{ u['city'] or '—' }}</td>
             <td>
-              {% for code in (u['role_codes'] or '').split(', ') if code %}
-                <span class="badge badge-soft">{{ ROLE_TR.get(code, code) }}</span>
-              {% endfor %}
+              <div class="d-flex flex-wrap gap-1">
+                {% for code in (u['role_codes'] or '').split(', ') if code %}
+                  <span class="badge badge-soft">{{ ROLE_TR.get(code, code) }}</span>
+                {% endfor %}
+              </div>
             </td>
-            <td class="text-center">{{ u['order_count'] }}</td>
+            <td class="text-center num">{{ u['order_count'] }}</td>
             <td>
               {% if u['is_active'] %}
-                <span class="badge bg-success-subtle text-success-emphasis">Aktif</span>
+                <span class="status success">Aktif</span>
               {% else %}
-                <span class="badge bg-secondary-subtle text-secondary-emphasis">Pasif</span>
+                <span class="status muted">Pasif</span>
               {% endif %}
             </td>
             <td class="text-end">

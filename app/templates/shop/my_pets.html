@@ -1,59 +1,84 @@
 {% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/macros.html' import pet_icon %}
 {% block title %}Hayvanlarım{% endblock %}
 
 {% block content %}
-{% from 'partials/macros.html' import pet_icon %}
-<h4 class="mb-1">Hayvan kayıtlarım</h4>
-<div class="text-muted small mb-3">Muayene geçmişi ve reçeteler bu kayıtlara bağlanır.</div>
+<div class="mb-3">
+  <h1 class="mb-1" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Hayvan kayıtlarım</h1>
+  <div class="text-muted" style="font-size:12.5px">
+    Muayene geçmişi ve reçeteler bu kayıtlara bağlanır.
+  </div>
+</div>
 
-<div class="row g-4">
+<div class="row g-3">
   <div class="col-lg-8">
     {% if pets %}
       <div class="row g-3">
         {% for pet in pets %}
           <div class="col-md-6">
-            <div class="card-vet p-3 h-100">
-              <div class="d-flex justify-content-between align-items-start">
-                <div>
-                  <div class="fw-semibold fs-6">
-                    {{ pet_icon(pet['species']) }} {{ pet['name'] }}
+            <div class="card-vet h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span style="color:var(--accent);display:inline-flex">{{ pet_icon(pet['species'], 20) }}</span>
+                    <div>
+                      <div class="fw-semibold" style="font-size:14px">{{ pet['name'] }}</div>
+                      <div class="text-muted" style="font-size:11.5px">
+                        {{ pet['species'] }}{% if pet['breed'] %} · {{ pet['breed'] }}{% endif %}
+                      </div>
+                    </div>
                   </div>
-                  <div class="text-muted small">{{ pet['species'] }}{% if pet['breed'] %} · {{ pet['breed'] }}{% endif %}</div>
+                  <span class="badge badge-soft num">{{ pet['visit_count'] }} muayene</span>
                 </div>
-                <span class="badge badge-soft">{{ pet['visit_count'] }} muayene</span>
+
+                <dl class="row small mb-0">
+                  {% if pet['birth_date'] %}
+                    <dt class="col-5 text-muted fw-normal">Doğum</dt>
+                    <dd class="col-7">{{ pet['birth_date']|date_only }}</dd>
+                  {% endif %}
+                  {% if pet['weight_kg'] %}
+                    <dt class="col-5 text-muted fw-normal">Kilo</dt>
+                    <dd class="col-7 num">{{ pet['weight_kg'] }} kg</dd>
+                  {% endif %}
+                  {% if pet['gender'] %}
+                    <dt class="col-5 text-muted fw-normal">Cinsiyet</dt>
+                    <dd class="col-7">{{ 'Erkek' if pet['gender'] == 'E' else 'Dişi' }}</dd>
+                  {% endif %}
+                  {% if pet['microchip_no'] %}
+                    <dt class="col-5 text-muted fw-normal">Çip</dt>
+                    <dd class="col-7 mono" style="font-size:11px">{{ pet['microchip_no'] }}</dd>
+                  {% endif %}
+                </dl>
+
+                {% if pet['notes'] %}
+                  <div class="mt-2 pt-2 text-muted" style="border-top:1px solid var(--border-soft);font-size:12px">
+                    {{ pet['notes'] }}
+                  </div>
+                {% endif %}
               </div>
-              <hr class="my-2">
-              <div class="small text-muted">
-                {% if pet['birth_date'] %}Doğum: {{ pet['birth_date']|date_only }}{% endif %}
-                {% if pet['weight_kg'] %} · {{ pet['weight_kg'] }} kg{% endif %}
-                {% if pet['gender'] %} · {{ 'Erkek' if pet['gender'] == 'E' else 'Dişi' }}{% endif %}
-              </div>
-              {% if pet['microchip_no'] %}
-                <div class="small text-muted mono mt-1">Çip: {{ pet['microchip_no'] }}</div>
-              {% endif %}
-              {% if pet['notes'] %}<div class="small mt-1">{{ pet['notes'] }}</div>{% endif %}
             </div>
           </div>
         {% endfor %}
       </div>
     {% else %}
-      <div class="empty-state card-vet">
-        <span class="emoji">🐾</span>
-        <div class="fw-semibold">Henüz kayıtlı hayvanınız yok.</div>
-        <div class="small">Sağdaki formdan ilk kaydınızı oluşturabilirsiniz.</div>
+      <div class="empty-state">
+        <span class="icon-empty">{{ icon('paw', 18) }}</span>
+        <div class="fw-semibold" style="color:var(--ink-2)">Henüz kayıtlı hayvanınız yok</div>
+        <div style="font-size:12.5px">Sağdaki formdan ilk kaydınızı oluşturabilirsiniz.</div>
       </div>
     {% endif %}
   </div>
 
   <div class="col-lg-4">
-    <div class="card-vet p-4">
-      <h6 class="mb-3">Yeni hayvan kaydı</h6>
-      <form method="post">
-        <div class="mb-2">
+    <form method="post" class="card-vet">
+      <div class="card-header">{{ icon('plus', 14) }} Yeni hayvan kaydı</div>
+      <div class="card-body">
+        <div class="mb-3">
           <label class="form-label" for="name">Ad</label>
           <input class="form-control" id="name" name="name" required maxlength="60">
         </div>
-        <div class="mb-2">
+        <div class="mb-3">
           <label class="form-label" for="species">Tür</label>
           <select class="form-select" id="species" name="species">
             {% for s in ['Kedi', 'Köpek', 'Kuş', 'Tavşan', 'Diğer'] %}
@@ -61,21 +86,21 @@
             {% endfor %}
           </select>
         </div>
-        <div class="mb-2">
+        <div class="mb-3">
           <label class="form-label" for="breed">Irk</label>
           <input class="form-control" id="breed" name="breed" maxlength="60">
         </div>
-        <div class="row g-2 mb-2">
+        <div class="row g-2 mb-3">
           <div class="col-6">
             <label class="form-label" for="birth_date">Doğum tarihi</label>
             <input type="date" class="form-control" id="birth_date" name="birth_date">
           </div>
           <div class="col-6">
             <label class="form-label" for="weight_kg">Kilo (kg)</label>
-            <input type="number" step="0.1" min="0.1" class="form-control" id="weight_kg" name="weight_kg">
+            <input type="number" step="0.1" min="0.1" class="form-control num" id="weight_kg" name="weight_kg">
           </div>
         </div>
-        <div class="mb-2">
+        <div class="mb-3">
           <label class="form-label" for="gender">Cinsiyet</label>
           <select class="form-select" id="gender" name="gender">
             <option value="">Belirtilmedi</option>
@@ -88,8 +113,8 @@
           <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
         </div>
         <button class="btn btn-brand w-100" type="submit">Kaydet</button>
-      </form>
-    </div>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}

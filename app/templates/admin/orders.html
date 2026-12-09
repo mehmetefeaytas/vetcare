@@ -1,50 +1,77 @@
 {% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Siparişler{% endblock %}
 {% block page_title %}Siparişler{% endblock %}
-{% block page_subtitle %}{{ total }} kayıt{% endblock %}
+{% block page_subtitle %}{{ total }} kayıt · {{ 'filtreli' if status or channel or q else 'tümü' }}{% endblock %}
 
 {% block content %}
 <div class="card-vet">
-  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <form class="d-flex flex-wrap gap-2" method="get">
-      <input class="form-control form-control-sm" type="search" name="q" value="{{ q }}"
-             placeholder="Sipariş no veya müşteri" style="min-width:200px">
-      <select class="form-select form-select-sm" name="durum" style="width:150px">
+  <div class="toolbar">
+    <form method="get" class="flex-grow-1">
+      <div class="position-relative">
+        <span class="position-absolute d-flex align-items-center" style="left:10px;top:50%;transform:translateY(-50%);color:var(--muted-2)">
+          {{ icon('search', 14) }}
+        </span>
+        <input class="form-control form-control-sm ps-4" type="search" name="q" value="{{ q }}"
+               placeholder="Sipariş no veya müşteri" style="width:230px" aria-label="Sipariş ara">
+      </div>
+      <select class="form-select form-select-sm" name="durum" style="width:150px" aria-label="Durum">
         <option value="">Tüm durumlar</option>
         {% for code, label in STATUS_TR.items() if code in ['PENDING','PAID','SHIPPED','COMPLETED','CANCELLED'] %}
           <option value="{{ code }}" {{ 'selected' if status == code }}>{{ label }}</option>
         {% endfor %}
       </select>
-      <select class="form-select form-select-sm" name="kanal" style="width:130px">
+      <select class="form-select form-select-sm" name="kanal" style="width:130px" aria-label="Kanal">
         <option value="">Tüm kanallar</option>
         <option value="ONLINE" {{ 'selected' if channel == 'ONLINE' }}>Online</option>
         <option value="POS" {{ 'selected' if channel == 'POS' }}>POS</option>
       </select>
       <button class="btn btn-sm btn-soft" type="submit">Filtrele</button>
+      {% if status or channel or q %}
+        <a class="btn btn-sm btn-light border" href="{{ url_for('admin.orders') }}">Temizle</a>
+      {% endif %}
     </form>
-    <a class="btn btn-sm btn-light border" href="{{ url_for('admin.sql_log', tip='INSERT') }}">SQL kayıtlarını gör</a>
+    <a class="btn btn-sm btn-light border text-nowrap" href="{{ url_for('admin.sql_log', tip='INSERT') }}">
+      {{ icon('database', 13) }} SQL kayıtları
+    </a>
   </div>
 
   <div class="table-wrap">
-    <table class="table table-vet">
+    <table class="table-vet">
       <thead>
-        <tr><th>Sipariş No</th><th>Tarih</th><th>Müşteri</th><th>Şube</th><th>Kasiyer</th>
-            <th>Kanal</th><th class="text-end">Tutar</th><th>Durum</th><th></th></tr>
+        <tr>
+          <th>Sipariş</th>
+          <th>Tarih</th>
+          <th>Müşteri</th>
+          <th class="d-none d-xl-table-cell">Şube</th>
+          <th class="d-none d-xl-table-cell">Kasiyer</th>
+          <th>Kanal</th>
+          <th class="text-end">Tutar</th>
+          <th>Durum</th>
+        </tr>
       </thead>
       <tbody>
         {% for o in orders %}
           <tr>
-            <td class="mono">{{ o['order_no'] }}{% if o['invoice_no'] %}<div class="text-muted" style="font-size:.7rem">{{ o['invoice_no'] }}</div>{% endif %}</td>
-            <td class="text-nowrap">{{ o['order_date']|dt }}</td>
-            <td>{{ o['customer_name'] }}</td>
-            <td class="text-muted">{{ o['branch_name'] }}</td>
-            <td class="text-muted">{{ o['cashier_name'] or '—' }}</td>
-            <td><span class="badge {{ 'badge-soft' if o['channel'] == 'ONLINE' else 'bg-light text-dark border' }}">{{ o['channel'] }}</span></td>
-            <td class="text-end fw-semibold">{{ (o['total_kurus'] or o['subtotal_kurus'])|money }}</td>
-            <td><span class="badge bg-{{ STATUS_CLASS.get(o['status'], 'secondary') }}">{{ STATUS_TR.get(o['status'], o['status']) }}</span></td>
-            <td class="text-end">
-              <a class="btn btn-sm btn-light border" href="{{ url_for('admin.order_detail', order_id=o['id']) }}">Detay</a>
+            <td>
+              <a class="mono fw-semibold" href="{{ url_for('admin.order_detail', order_id=o['id']) }}">{{ o['order_no'] }}</a>
+              {% if o['invoice_no'] %}
+                <div class="mono text-muted" style="font-size:10.5px">{{ o['invoice_no'] }}</div>
+              {% endif %}
             </td>
+            <td class="text-muted nowrap">{{ o['order_date']|dt('%d.%m.%y %H:%M') }}</td>
+            <td class="text-truncate" style="max-width:130px">{{ o['customer_name'] }}</td>
+            <td class="text-muted nowrap d-none d-xl-table-cell">{{ o['branch_name'] }}</td>
+            <td class="text-muted nowrap d-none d-xl-table-cell">{{ o['cashier_name'] or '—' }}</td>
+            <td class="nowrap">
+              {% if o['channel'] == 'ONLINE' %}
+                <span class="status info">Online</span>
+              {% else %}
+                <span class="status muted">POS</span>
+              {% endif %}
+            </td>
+            <td class="text-end num nowrap fw-semibold">{{ (o['total_kurus'] or o['subtotal_kurus'])|money }}</td>
+            <td class="nowrap"><span class="status {{ STATUS_CLASS.get(o['status'], 'muted') }}">{{ STATUS_TR.get(o['status'], o['status']) }}</span></td>
           </tr>
         {% endfor %}
       </tbody>

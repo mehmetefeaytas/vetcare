@@ -101,8 +101,12 @@ def index():
         page="shop.categories",
     )
 
+    all_count = db.scalar("SELECT COUNT(*) FROM products WHERE is_active = 1",
+                          page="shop.all_count")
+
     return render_template("shop/index.html", products=products, categories=categories,
                            q=q, category_id=category_id, total=total, page_no=page_no,
+                           all_count=all_count,
                            pages=max(1, (total + PER_PAGE - 1) // PER_PAGE))
 
 

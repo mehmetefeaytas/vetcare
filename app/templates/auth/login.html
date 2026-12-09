@@ -1,56 +1,77 @@
 {% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
 {% block title %}Giriş{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center g-4">
+<div class="row justify-content-center g-3 mt-2">
   <div class="col-lg-5">
-    <div class="card-vet p-4">
-      <div class="brand-mark mb-3" style="width:44px;height:44px;font-size:1.3rem">🐾</div>
-      <h4 class="mb-1">Tekrar hoş geldiniz</h4>
-      <p class="text-muted small mb-4">Hesabınıza giriş yapın; siparişleriniz ve hayvan kayıtlarınız hazır.</p>
+    <div class="card-vet">
+      <div class="card-body p-4">
+        <span class="brand-mark mb-3" style="width:36px;height:36px;border-radius:9px">{{ icon('paw', 19) }}</span>
+        <h1 class="mb-1" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Tekrar hoş geldiniz</h1>
+        <p class="text-muted mb-4" style="font-size:12.5px">
+          Hesabınıza giriş yapın; siparişleriniz ve hayvan kayıtlarınız hazır.
+        </p>
 
-      <form method="post">
-        <div class="mb-3">
-          <label class="form-label" for="email">E-posta</label>
-          <input type="email" class="form-control" id="email" name="email"
-                 value="{{ request.form.get('email', '') }}" required autofocus>
-        </div>
-        <div class="mb-3">
-          <label class="form-label" for="password">Şifre</label>
-          <input type="password" class="form-control" id="password" name="password" required>
-        </div>
-        <button class="btn btn-brand w-100" type="submit">Giriş yap</button>
-      </form>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label" for="email">E-posta</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   value="{{ request.form.get('email', '') }}" required autofocus
+                   autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Şifre</label>
+            <input type="password" class="form-control" id="password" name="password" required
+                   autocomplete="current-password">
+          </div>
+          <button class="btn btn-brand w-100" type="submit">Giriş yap</button>
+        </form>
 
-      <div class="text-center small text-muted mt-3">
-        Hesabınız yok mu? <a href="{{ url_for('auth.register') }}">Kayıt olun</a>
+        <div class="text-center text-muted mt-3" style="font-size:12.5px">
+          Hesabınız yok mu? <a href="{{ url_for('auth.register') }}">Kayıt olun</a>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="col-lg-5">
-    <div class="card-vet p-4">
-      <h6 class="mb-1">Demo hesapları</h6>
-      <p class="small text-muted">Sunumda hızlı geçiş için karta tıklayın, form otomatik dolsun.</p>
-      {% for email, role, note in [
-          ('admin@vetcare.com', 'Yönetici', 'Ürün/stok yönetimi, raporlar ve SQL günlüğü'),
-          ('kasiyer1@vetcare.com', 'Kasiyer', 'POS ekranından satış'),
-          ('vet1@vetcare.com', 'Veteriner', 'Randevu ve reçete'),
-          ('ayse.yilmaz@ornek.com', 'Müşteri', 'Sipariş ve hayvan kaydı')
-      ] %}
-        <button type="button" class="btn btn-light border w-100 text-start p-3 mb-2 demo-account"
-                data-email="{{ email }}">
-          <div class="d-flex justify-content-between">
-            <span class="fw-semibold">{{ role }}</span>
-            <span class="badge badge-soft">demo</span>
+    <div class="card-vet">
+      <div class="card-header">
+        {{ icon('sparkles', 14) }} Demo hesapları
+      </div>
+      <div class="card-body">
+        <p class="text-muted mb-3" style="font-size:12px">
+          Sunumda hızlı geçiş için karta tıklayın, form otomatik dolsun.
+        </p>
+
+        {% for email, role, note, ic in [
+            ('admin@vetcare.com', 'Yönetici', 'Ürün/stok yönetimi, raporlar ve SQL günlüğü', 'shield'),
+            ('kasiyer1@vetcare.com', 'Kasiyer', 'POS ekranından satış', 'wallet'),
+            ('vet1@vetcare.com', 'Veteriner', 'Randevu ve reçete', 'stethoscope'),
+            ('ayse.yilmaz@ornek.com', 'Müşteri', 'Sipariş ve hayvan kaydı', 'user')
+        ] %}
+          <button type="button" class="btn btn-light border w-100 text-start p-3 mb-2 demo-account"
+                  data-email="{{ email }}" style="display:block;white-space:normal">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="d-flex align-items-center gap-2 fw-semibold" style="font-size:13px">
+                <span style="color:var(--accent);display:inline-flex">{{ icon(ic, 14) }}</span>
+                {{ role }}
+              </span>
+              <span class="badge badge-soft">demo</span>
+            </div>
+            <div class="mono text-muted" style="font-size:11px">{{ email }}</div>
+            <div class="text-muted" style="font-size:11.5px">{{ note }}</div>
+          </button>
+        {% endfor %}
+
+        <div class="mt-3 pt-3 d-flex gap-2 align-items-start" style="border-top:1px solid var(--border-soft)">
+          <span class="text-muted flex-shrink-0" style="display:inline-flex">{{ icon('shield', 13) }}</span>
+          <div class="text-muted" style="font-size:11.5px">
+            Tüm demo hesaplarının şifresi: <code class="mono">Vetcare123!</code><br>
+            Şifreler veritabanında <strong>hash</strong> olarak saklanır, düz metin yoktur.
           </div>
-          <div class="small text-muted mono">{{ email }}</div>
-          <div class="small text-muted">{{ note }}</div>
-        </button>
-      {% endfor %}
-      <div class="alert alert-light border small mb-0 mt-3">
-        Tüm demo hesaplarının şifresi: <code>Vetcare123!</code><br>
-        Şifreler veritabanında <strong>hash</strong> olarak saklanır, düz metin yoktur.
+        </div>
       </div>
     </div>
   </div>
