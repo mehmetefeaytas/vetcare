@@ -147,7 +147,9 @@ def dashboard():
              (SELECT COALESCE(SUM(total_kurus), 0) FROM sales
                WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now'))           AS month_revenue,
              (SELECT COALESCE(SUM(total_kurus), 0) FROM sales
-               WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now', '-1 month')) AS last_month_revenue,
+               WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now', '-1 month')
+                 AND CAST(strftime('%d', sale_date) AS INTEGER)
+                     <= CAST(strftime('%d', 'now') AS INTEGER))                        AS last_month_revenue,
              (SELECT COALESCE(AVG(total_kurus), 0) FROM sales
                WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now'))           AS avg_basket,
              (SELECT COUNT(*) FROM orders WHERE status = 'PENDING')                      AS pending_orders,
