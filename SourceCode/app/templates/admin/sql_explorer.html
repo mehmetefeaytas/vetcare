@@ -1,0 +1,106 @@
+{% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}SQL sorguları{% endblock %}
+{% block page_title %}SQL sorgulama paneli{% endblock %}
+{% block page_subtitle %}{{ total_all }} sorgu · {{ coverage.rows|selectattr('ok')|list|length }}/{{ coverage.rows|length }} teknik gereksinimi karşılandı{% endblock %}
+
+{% block content %}
+
+{# --------------------------------------------------- kapsama özeti #}
+<div class="card-vet mb-3">
+  <div class="card-header">
+    <span>{{ icon('shield', 14) }} Ödev teknik gereksinimleri</span>
+    <span class="ms-auto {{ 'status success' if coverage.all_ok else 'status danger' }}">
+      {{ 'tümü karşılandı' if coverage.all_ok else 'eksik var' }}
+    </span>
+  </div>
+  <div class="card-body">
+    <div class="row g-2">
+      {% for row in coverage.rows %}
+        <div class="col-6 col-md-4 col-xl-3">
+          <div class="d-flex justify-content-between align-items-center gap-2 py-1 px-2"
+               style="border:1px solid var(--border-soft);border-radius:6px;font-size:12px">
+            <span class="text-truncate {{ 'text-muted' if row.ok }}" title="{{ row.technique }}">
+              {{ row.technique }}
+            </span>
+            <span class="mono flex-shrink-0 {{ 'text-success' if row.ok else 'text-danger' }}"
+                  style="font-size:11px">{{ row.found }}/{{ row.required }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{# --------------------------------------------------- filtreler #}
+<div class="card-vet">
+  <div class="toolbar">
+    <form class="flex-grow-1" method="get">
+      <div class="position-relative">
+        <span class="position-absolute d-flex align-items-center" style="left:10px;top:50%;transform:translateY(-50%);color:var(--muted-2)">
+          {{ icon('search', 14) }}
+        </span>
+        <input class="form-control form-control-sm ps-4" type="search" name="q" value="{{ q }}"
+               placeholder="Sorgu adı, amaç veya teknik" style="width:280px" aria-label="Sorgu ara">
+      </div>
+      <select class="form-select form-select-sm" name="kategori" style="width:200px" aria-label="Kategori">
+        <option value="">Tüm teknikler</option>
+        {% for cat in categories %}
+          <option value="{{ cat }}" {{ 'selected' if category == cat }}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-sm btn-soft" type="submit">Filtrele</button>
+      {% if q or category %}
+        <a class="btn btn-sm btn-light border" href="{{ url_for('explorer.index') }}">Temizle</a>
+      {% endif %}
+    </form>
+    <span class="text-muted small">{{ items|length }} sorgu</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table-vet">
+      <thead>
+        <tr>
+          <th style="width:56px">No</th>
+          <th>Sorgu adı</th>
+          <th class="d-none d-lg-table-cell">SQL tekniği</th>
+          <th class="text-center">Tip</th>
+          <th class="text-end">İşlem</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td class="text-muted num">{{ item.id }}</td>
+            <td>
+              <a class="fw-semibold text-reset"
+                 href="{{ url_for('explorer.detail', query_id=item.id) }}">{{ item.title }}</a>
+              <div class="text-muted text-truncate" style="font-size:11.5px;max-width:520px">
+                {{ item.purpose }}
+              </div>
+            </td>
+            <td class="d-none d-lg-table-cell">
+              <span class="mono text-muted" style="font-size:11px">{{ item.technique }}</span>
+            </td>
+            <td class="text-center nowrap">
+              {% if item.runnable %}
+                <span class="status success">SELECT</span>
+              {% else %}
+                <span class="status warn">{{ item.kind }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end nowrap">
+              <a class="btn btn-sm btn-light border"
+                 href="{{ url_for('explorer.detail', query_id=item.id) }}">
+                {{ 'Kodu gör / Çalıştır' if item.runnable else 'Kodu gör' }}
+              </a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-4">Sorgu bulunamadı.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

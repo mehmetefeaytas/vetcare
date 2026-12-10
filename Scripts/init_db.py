@@ -1,11 +1,13 @@
 """
 Veritabanını sıfırdan oluşturur.
 
-    python scripts/init_db.py            # şema + katalog verisi
-    python scripts/init_db.py --schema   # yalnızca şema (boş veritabanı)
+    python Scripts/init_db.py            # şema + katalog verisi
+    python Scripts/init_db.py --schema   # yalnızca şema (boş veritabanı)
+    python Scripts/init_db.py --force    # onay sormadan üzerine yaz
 
-Tablolar elle değil, `sql/01_schema.sql` ve `sql/02_seed_reference.sql`
-dosyalarındaki DDL / INSERT komutlarıyla oluşturulur.
+Tablolar elle değil, `SourceCode/sql/01_schema.sql` ve
+`SourceCode/sql/02_seed_reference.sql` dosyalarındaki DDL / INSERT
+komutlarıyla oluşturulur.
 """
 from __future__ import annotations
 
@@ -13,13 +15,12 @@ import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import SQL_DIR, DB_PATH, bootstrap_path  # noqa: E402
 
-from app.config import DB_PATH  # noqa: E402
-from app.db import connect       # noqa: E402
+bootstrap_path()
 
-SQL_DIR = ROOT / "sql"
+from app.db import connect  # noqa: E402
 
 
 def run_script(conn, filename: str) -> None:
@@ -55,10 +56,14 @@ def main() -> None:
     finally:
         conn.close()
 
-    tables = _count_tables()
     print("\nOluşturulan tablolar:")
-    for name, count in tables:
+    for name, count in _count_tables():
         print(f"  {name:<22} {count:>6} satır")
+
+    if not args.schema:
+        print("\nSonraki adımlar:")
+        print("  python Scripts/load_breeds.py   # API'den gelen ırk kataloğu")
+        print("  python Scripts/seed.py          # işlem verisi")
 
 
 def _count_tables():
@@ -67,7 +72,8 @@ def _count_tables():
         names = [r[0] for r in conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table' "
             "AND name NOT LIKE 'sqlite_%' ORDER BY name")]
-        return [(n, conn.execute(f'SELECT COUNT(*) FROM "{n}"').fetchone()[0]) for n in names]
+        return [(n, conn.execute(f'SELECT COUNT(*) FROM "{n}"').fetchone()[0])
+                for n in names]
     finally:
         conn.close()
 

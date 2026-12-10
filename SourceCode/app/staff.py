@@ -175,13 +175,23 @@ def pos_checkout():
     total = subtotal - discount
 
     now = datetime.datetime.now()
+    # Fiş/sipariş numarası saniye hassasiyetinde olsaydı aynı saniyedeki iki
+    # satış UNIQUE kısıtını ihlal ederdi. Mikrosaniye + sıra eki kullanılır.
+    sale_seq = db.scalar("SELECT COALESCE(MAX(id), 0) + 1 FROM sales",
+                         page="staff.pos_sale_seq") or 1
+    order_seq = db.scalar("SELECT COALESCE(MAX(id), 0) + 1 FROM orders",
+                          page="staff.pos_order_seq") or 1
+    stamp = now.strftime("%Y%m%d%H%M%S") + f"{now.microsecond:06d}"
+    order_no = f"POS-{now:%Y%m%d}-{order_seq:05d}"
+    invoice_no = f"POSF-{stamp}-{sale_seq:04d}"
+
     try:
         with db.transaction():
             order_id = db.execute(
                 """INSERT INTO orders (order_no, customer_id, branch_id, cashier_id,
                                        channel, status, order_date)
                    VALUES (?, ?, ?, ?, 'POS', 'COMPLETED', ?)""",
-                (f"POS-{now:%Y%m%d-%H%M%S}", customer_id, cashier["branch_id"],
+                (order_no, customer_id, cashier["branch_id"],
                  cashier["id"], now.strftime("%Y-%m-%d %H:%M:%S")),
                 page="staff.pos_order",
             )
@@ -195,7 +205,7 @@ def pos_checkout():
                 """INSERT INTO sales (order_id, invoice_no, sale_date, subtotal_kurus,
                                       discount_kurus, total_kurus)
                    VALUES (?, ?, ?, ?, ?, ?)""",
-                (order_id, f"POSF-{now:%Y%m%d%H%M%S}", now.strftime("%Y-%m-%d %H:%M:%S"),
+                (order_id, invoice_no, now.strftime("%Y-%m-%d %H:%M:%S"),
                  subtotal, discount, total),
                 page="staff.pos_sale",
             )
@@ -210,7 +220,7 @@ def pos_checkout():
         return redirect(url_for("staff.pos"))
 
     session["pos_cart"] = {}
-    flash(f"Satış tamamlandı. Fiş: POSF-{now:%Y%m%d%H%M%S} — Tutar: {total / 100:.2f} TL",
+    flash(f"Satış tamamlandı. Fiş: {invoice_no} — Tutar: {total / 100:.2f} TL",
           "success")
     return redirect(url_for("staff.pos"))
 

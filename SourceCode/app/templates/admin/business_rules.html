@@ -1,0 +1,52 @@
+{% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}İş kuralları{% endblock %}
+{% block page_title %}İş kuralları ve sistem gereksinimleri{% endblock %}
+{% block page_subtitle %}{{ rules|length }} kural · her biri veritabanı kısıtı veya uygulama kontrolüyle uygulanır{% endblock %}
+
+{% block content %}
+<div class="card-vet mb-3">
+  <div class="card-body d-flex gap-2 align-items-start">
+    <span class="stat-icon flex-shrink-0">{{ icon('shield', 15) }}</span>
+    <div class="small text-muted mb-0">
+      Ödev şablonu 10. bölüm: "En az 10 iş kuralı belirlenmeli ve canlı olarak
+      gösterilmelidir." Aşağıdaki kuralların tamamı uygulamada gerçekten
+      uygulanır — bir kısmı veritabanı kısıtı (<code>CHECK</code>,
+      <code>UNIQUE</code>, <code>FK</code>, trigger), bir kısmı uygulama
+      doğrulamasıdır. "Nasıl gösterilir" sütunu canlı demo adımını verir.
+    </div>
+  </div>
+</div>
+
+<div class="card-vet">
+  <div class="table-wrap">
+    <table class="table-vet">
+      <thead>
+        <tr>
+          <th style="width:72px">Kod</th>
+          <th>Kural</th>
+          <th class="d-none d-lg-table-cell">Nerede uygulanır</th>
+          <th class="d-none d-xl-table-cell">Canlı demo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rule in rules %}
+          <tr>
+            <td><span class="badge badge-soft mono">{{ rule.id }}</span></td>
+            <td>
+              <div class="fw-semibold">{{ rule.title }}</div>
+              <div class="text-muted" style="font-size:12px">{{ rule.rule }}</div>
+            </td>
+            <td class="d-none d-lg-table-cell">
+              <code class="mono" style="font-size:11px">{{ rule.where }}</code>
+            </td>
+            <td class="d-none d-xl-table-cell text-muted" style="font-size:12px">
+              {{ rule.demo }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

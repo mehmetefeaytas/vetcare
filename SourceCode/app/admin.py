@@ -10,6 +10,7 @@ from flask import (Blueprint, Response, abort, flash, g, redirect,
 
 from . import db
 from .auth import role_required
+from .charts import build_chart
 from .reports import REPORTS, get_report
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
@@ -213,9 +214,81 @@ def dashboard():
         page="admin.dashboard_critical",
     )
 
+    # ---------------------------------------------------------------- grafikler
+    # Ödev 9.2: SQL sonuçlarından en az 5 farklı grafik tipi.
+    # Her grafik canlı sorgudan beslenir, sabit değer yok.
+    charts = {}
+
+    # 1) Çizgi/alan: son 14 günün günlük cirosu
+    daily14 = db.fetch_all(
+        """SELECT date(sale_date) AS gun, SUM(total_kurus) AS tutar
+             FROM sales
+            WHERE date(sale_date) >= date('now', '-13 days')
+            GROUP BY gun ORDER BY gun""",
+        page="admin.chart_daily14",
+    )
+    charts["trend"] = build_chart(
+        {"type": "area", "label": 0, "value": 1, "title": "Son 14 günün günlük cirosu"},
+        ["gun", "tutar_tl"],
+        [(r["gun"], (r["tutar"] or 0) / 100.0) for r in daily14])
+
+    # 2) Donut: ödeme yöntemi dağılımı
+    pay = db.fetch_all(
+        """SELECT CASE method WHEN 'CASH' THEN 'Nakit' WHEN 'CARD' THEN 'Kart'
+                             WHEN 'TRANSFER' THEN 'Havale' ELSE 'Online' END AS yontem,
+                  SUM(amount_kurus) AS tutar
+             FROM payments GROUP BY method ORDER BY tutar DESC""",
+        page="admin.chart_payments",
+    )
+    charts["payments"] = build_chart(
+        {"type": "donut", "label": 0, "value": 1, "title": "Ödeme yöntemi dağılımı (TL)"},
+        ["yontem", "tutar_tl"],
+        [(r["yontem"], (r["tutar"] or 0) / 100.0) for r in pay])
+
+    # 3) Yatay çubuk: en çok satan 8 ürün (bu ay)
+    best = db.fetch_all(
+        """SELECT p.name AS urun, SUM(oi.quantity) AS adet
+             FROM order_items oi
+             JOIN orders o ON o.id = oi.order_id
+             JOIN products p ON p.id = oi.product_id
+            WHERE o.status IN ('PAID','SHIPPED','COMPLETED')
+              AND strftime('%Y-%m', o.order_date) = strftime('%Y-%m','now')
+            GROUP BY p.id ORDER BY adet DESC LIMIT 8""",
+        page="admin.chart_best",
+    )
+    charts["best"] = build_chart(
+        {"type": "hbar", "label": 0, "value": 1, "title": "Bu ay en çok satılan ürünler (adet)"},
+        ["urun", "adet"], [tuple(r) for r in best])
+
+    # 4) Dikey çubuk: kategori bazında ciro
+    cat = db.fetch_all(
+        """SELECT c.name AS kategori,
+                  SUM(oi.quantity * oi.unit_price_kurus) / 100 AS ciro
+             FROM order_items oi
+             JOIN orders o ON o.id = oi.order_id
+             JOIN products p ON p.id = oi.product_id
+             JOIN categories c ON c.id = p.category_id
+            WHERE o.status IN ('PAID','SHIPPED','COMPLETED')
+            GROUP BY c.id ORDER BY ciro DESC LIMIT 8""",
+        page="admin.chart_category",
+    )
+    charts["category"] = build_chart(
+        {"type": "bar", "label": 0, "value": 1, "title": "Kategori bazında ciro (TL)"},
+        ["kategori", "ciro"], [tuple(r) for r in cat])
+
+    # 5) Histogram: sipariş tutarı dağılımı
+    baskets = db.fetch_all(
+        """SELECT total_kurus / 100.0 AS sepet FROM sales""",
+        page="admin.chart_baskets",
+    )
+    charts["basket"] = build_chart(
+        {"type": "histogram", "label": 0, "value": 0, "title": "Sepet tutarı dağılımı (TL)"},
+        ["sepet"], [tuple(r) for r in baskets])
+
     return render_template("admin/dashboard.html", kpi=kpi, daily=daily, chart=chart,
                            deltas=deltas, recent_orders=recent_orders[:4],
-                           top_products=top_products, critical_items=critical_items)
+                           top_products=top_products, critical_items=critical_items,
+                           charts=charts)
 
 
 # ---------------------------------------------------------------------------

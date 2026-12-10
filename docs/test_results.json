@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-12-10T22:24:29",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "no": 1,
+      "area": "CRUD",
+      "goal": "Yeni ürün ekleme",
+      "action": "Admin > Ürünler > Yeni ürün: benzersiz SKU ile kaydet",
+      "expected": "Ürün kaydedilir, her şubede stok satırı oluşur",
+      "check": "product_create",
+      "actual": "Ürün eklendi (id=58), 3/3 şubede stok satırı",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 2,
+      "area": "CRUD",
+      "goal": "Ürün güncelleme",
+      "action": "Mevcut ürünün fiyatını değiştirip kaydet",
+      "expected": "Fiyat güncellenir, eski siparişler etkilenmez",
+      "check": "product_update",
+      "actual": "Fiyat 44900 → 77777 kuruş olarak güncellendi",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 3,
+      "area": "CRUD",
+      "goal": "Ürün silme / pasife alma",
+      "action": "Siparişte kullanılmış ürünü silmeyi dene",
+      "expected": "Silinmez, is_active = 0 olur",
+      "check": "product_delete_restrict",
+      "actual": "Ürün silinmedi (satır duruyor), is_active 1 → 0",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 4,
+      "area": "Kısıt",
+      "goal": "Tekrarlanan e-posta",
+      "action": "Var olan e-posta ile yeni kayıt dene",
+      "expected": "Kayıt reddedilir, hata mesajı gösterilir",
+      "check": "duplicate_email",
+      "actual": "HTTP 400 — kayıt reddedildi",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 5,
+      "area": "Kısıt",
+      "goal": "Stok yetersizliği",
+      "action": "Stoktan fazla miktarda sipariş kalemi ekle",
+      "expected": "CHECK kısıtı işlemi reddeder, transaction geri alınır",
+      "check": "stock_negative_blocked",
+      "actual": "Reddedildi: CHECK constraint failed: quantity >= 0 · stok değişmedi (1)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 6,
+      "area": "Filtreleme",
+      "goal": "Kategori filtresi",
+      "action": "Mağazada 'Mama' kategorisini seç",
+      "expected": "Yalnızca mama ürünleri listelenir",
+      "check": "category_filter",
+      "actual": "Kategori filtreli vitrin 200, 15 ürün kartı",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 7,
+      "area": "Filtreleme",
+      "goal": "Tarih aralığı filtresi",
+      "action": "SQL paneli S59: tarih aralığı parametreleriyle çalıştır",
+      "expected": "Aralıktaki siparişler gelir",
+      "check": "date_range_filter",
+      "actual": "Tarih aralığı sorgusu 100 sipariş döndürdü",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 8,
+      "area": "Sorgulama",
+      "goal": "Korelasyonlu alt sorgu",
+      "action": "SQL paneli S41: her kategorinin en pahalı ürünü",
+      "expected": "Her kategori için tek ürün döner",
+      "check": "query_correlated",
+      "actual": "Korelasyonlu alt sorgu 12 kategori-ürün çifti döndürdü",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 9,
+      "area": "Sorgulama",
+      "goal": "Window function",
+      "action": "SQL paneli S51: her kategoride ilk 3 ürün",
+      "expected": "Kategori başına en fazla 3 satır",
+      "check": "query_window",
+      "actual": "36 satır, kategori başına en fazla 3",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 10,
+      "area": "Raporlama",
+      "goal": "Aylık satış raporu",
+      "action": "R03 bu ayın satış özeti",
+      "expected": "Satış adedi, ciro, ortalama sepet sayısal döner",
+      "check": "report_monthly",
+      "actual": "Bu ay 37 satış, 62159 TL ciro",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 11,
+      "area": "Güvenlik",
+      "goal": "Yetkisiz erişim",
+      "action": "Müşteri hesabıyla /admin/ adresini aç",
+      "expected": "Giriş sayfasına yönlendirilir",
+      "check": "authz_admin_blocked",
+      "actual": "HTTP 302 (yönlendirme)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 12,
+      "area": "Güvenlik",
+      "goal": "Başka müşterinin siparişi",
+      "action": "Müşteri, başka bir sipariş id'sini açmayı dene",
+      "expected": "404 döner, veri sızmaz",
+      "check": "authz_order_blocked",
+      "actual": "Başka müşterinin siparişi → HTTP 404",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 13,
+      "area": "Güvenlik",
+      "goal": "SQL injection",
+      "action": "Arama alanına ' OR '1'='1 gir",
+      "expected": "Sonuç dönmez, tablo silinmez",
+      "check": "injection_blocked",
+      "actual": "Arama 200, sonuç yok, users tablosu sağlam (29 satır)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 14,
+      "area": "Hatalı giriş",
+      "goal": "Boş sonuç",
+      "action": "Hiç sonuç getirmeyen arama yap",
+      "expected": "Boş durum mesajı gösterilir, hata değil",
+      "check": "empty_result",
+      "actual": "Boş durum mesajı gösterildi",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 15,
+      "area": "Hatalı giriş",
+      "goal": "Geçersiz fiyat",
+      "action": "Ürün formuna negatif fiyat gir",
+      "expected": "Doğrulama hatası, kayıt oluşmaz",
+      "check": "invalid_price",
+      "actual": "Negatif fiyatlı kayıt oluşmadı",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 16,
+      "area": "CRUD",
+      "goal": "Sipariş oluşturma (uçtan uca)",
+      "action": "Müşteri olarak sepete ekle ve siparişi onayla",
+      "expected": "orders + order_items + sales + payments yazılır, stok düşer",
+      "check": "checkout_flow",
+      "actual": "Sipariş sayısı 15 → 16 (HTTP 302)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 17,
+      "area": "CRUD",
+      "goal": "POS satışı",
+      "action": "Kasiyer olarak kasadan satış tamamla",
+      "expected": "POS kanallı sipariş ve fatura oluşur",
+      "check": "pos_sale",
+      "actual": "POS sipariş sayısı 193 → 194 (ürün 26)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 18,
+      "area": "Kısıt",
+      "goal": "Sipariş durumu güncelleme",
+      "action": "Admin sipariş durumunu COMPLETED yap",
+      "expected": "Durum güncellenir, SQL günlüğüne yazılır",
+      "check": "order_status_update",
+      "actual": "Durum SHIPPED → COMPLETED, UPDATE günlükte (1 kayıt)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 19,
+      "area": "Sorgulama",
+      "goal": "Boş veri kümesinde grafik",
+      "action": "Parametreyle sonuç dönmeyen sorgu çalıştır",
+      "expected": "Grafik üretilmez, 'kayıt bulunamadı' gösterilir",
+      "check": "chart_empty_safe",
+      "actual": "Boş veri kümesinde grafik üretilmedi (None)",
+      "ok": true,
+      "status": "BAŞARILI"
+    },
+    {
+      "no": 20,
+      "area": "Veri",
+      "goal": "Yabancı anahtar bütünlüğü",
+      "action": "Olmayan kategori id'siyle ürün ekle",
+      "expected": "FK kısıtı reddeder",
+      "check": "fk_integrity",
+      "actual": "Reddedildi: FOREIGN KEY constraint failed",
+      "ok": true,
+      "status": "BAŞARILI"
+    }
+  ]
+}

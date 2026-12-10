@@ -29,6 +29,10 @@ PRAGMA foreign_keys = OFF;
 -- Temiz kurulum: bağımlılık sırasının tersinden silinir
 -- -----------------------------------------------------------------------------
 DROP VIEW  IF EXISTS v_order_totals;
+DROP VIEW  IF EXISTS v_order_summary;
+DROP VIEW  IF EXISTS v_product_profitability;
+DROP VIEW  IF EXISTS v_customer_value;
+DROP VIEW  IF EXISTS v_low_stock;
 DROP TRIGGER IF EXISTS trg_order_items_stock;
 DROP TRIGGER IF EXISTS trg_order_items_stock_back;
 DROP TRIGGER IF EXISTS trg_inventory_touch;
@@ -42,6 +46,7 @@ DROP TABLE IF EXISTS prescription_items;
 DROP TABLE IF EXISTS prescriptions;
 DROP TABLE IF EXISTS appointments;
 DROP TABLE IF EXISTS pets;
+DROP TABLE IF EXISTS breeds;
 DROP TABLE IF EXISTS inventory;
 DROP TABLE IF EXISTS product_suppliers;
 DROP TABLE IF EXISTS products;
@@ -189,6 +194,25 @@ CREATE TABLE inventory (
 );
 
 -- -----------------------------------------------------------------------------
+-- 10b) breeds : ırk kataloğu
+--      Gerçek açık veri kaynağından (dog.ceo API) çekilen ırk listesi.
+--      Scripts/fetch_breeds.py -> Data/breeds.csv -> Scripts/load_breeds.py
+--      pets.breed_id ile 1-N ilişki kurar; pets.breed serbest metin alanı
+--      geriye dönük uyumluluk için korunur.
+-- -----------------------------------------------------------------------------
+CREATE TABLE breeds (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    breed_key  TEXT NOT NULL UNIQUE,     -- API anahtarı (ör. bulldog/english)
+    species    TEXT NOT NULL CHECK (species IN ('Köpek', 'Kedi', 'Kuş', 'Tavşan', 'Diğer')),
+    name       TEXT NOT NULL UNIQUE,
+    size_class TEXT CHECK (size_class IS NULL OR size_class IN ('kucuk', 'orta', 'buyuk')),
+    source     TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX idx_breeds_species ON breeds (species);
+
+-- -----------------------------------------------------------------------------
 -- 11) pets : hayvan kayıtları. Sahip (users) ile 1-N.
 -- -----------------------------------------------------------------------------
 CREATE TABLE pets (
@@ -197,6 +221,7 @@ CREATE TABLE pets (
     name         TEXT NOT NULL,
     species      TEXT NOT NULL CHECK (species IN ('Kedi', 'Köpek', 'Kuş', 'Tavşan', 'Diğer')),
     breed        TEXT,
+    breed_id     INTEGER REFERENCES breeds (id) ON DELETE SET NULL,
     birth_date   TEXT,
     weight_kg    REAL CHECK (weight_kg IS NULL OR weight_kg > 0),
     gender       TEXT CHECK (gender IS NULL OR gender IN ('E', 'D')),
@@ -362,6 +387,110 @@ SELECT
 FROM orders o
 LEFT JOIN order_items oi ON oi.order_id = o.id
 GROUP BY o.id;
+
+-- =============================================================================
+-- VIEW 2 : v_order_summary
+-- Sipariş başına müşteri, şube, kalem sayısı ve tutar. Raporlarda ve SQL
+-- sorgulama panelinde tekrar eden JOIN zincirini tek nesneye indirger.
+-- =============================================================================
+CREATE VIEW v_order_summary AS
+SELECT
+    o.id                                        AS order_id,
+    o.order_no,
+    o.order_date,
+    o.channel,
+    o.status,
+    u.id                                        AS customer_id,
+    u.full_name                                 AS musteri,
+    u.email                                     AS musteri_email,
+    b.name                                      AS sube,
+    cu.full_name                                AS kasiyer,
+    COUNT(oi.id)                                AS kalem_sayisi,
+    COALESCE(SUM(oi.quantity), 0)               AS urun_adedi,
+    COALESCE(SUM(oi.quantity * oi.unit_price_kurus), 0) / 100.0 AS toplam_tl
+FROM orders o
+JOIN users u        ON u.id = o.customer_id
+JOIN branches b     ON b.id = o.branch_id
+LEFT JOIN cashiers c ON c.id = o.cashier_id
+LEFT JOIN users cu   ON cu.id = c.user_id
+LEFT JOIN order_items oi ON oi.order_id = o.id
+GROUP BY o.id;
+
+-- =============================================================================
+-- VIEW 3 : v_product_profitability
+-- Ürün bazında fiyat, maliyet, marj ve toplam kâr. Kârlılık raporunun
+-- temelidir; aritmetik tek yerde tanımlıdır.
+-- =============================================================================
+CREATE VIEW v_product_profitability AS
+SELECT
+    p.id                                        AS product_id,
+    p.sku,
+    p.name                                      AS urun,
+    c.name                                      AS kategori,
+    p.price_kurus / 100.0                       AS fiyat_tl,
+    p.cost_kurus / 100.0                        AS maliyet_tl,
+    (p.price_kurus - p.cost_kurus) / 100.0      AS birim_kar_tl,
+    ROUND(100.0 * (p.price_kurus - p.cost_kurus)
+          / NULLIF(p.price_kurus, 0), 1)        AS marj_yuzde,
+    COALESCE(SUM(CASE WHEN o.status IN ('PAID','SHIPPED','COMPLETED')
+                      THEN oi.quantity END), 0) AS satilan_adet,
+    COALESCE(SUM(CASE WHEN o.status IN ('PAID','SHIPPED','COMPLETED')
+                      THEN oi.quantity * (oi.unit_price_kurus - p.cost_kurus) END), 0) / 100.0
+                                                AS toplam_kar_tl
+FROM products p
+JOIN categories c ON c.id = p.category_id
+LEFT JOIN order_items oi ON oi.product_id = p.id
+LEFT JOIN orders o ON o.id = oi.order_id
+GROUP BY p.id;
+
+-- =============================================================================
+-- VIEW 4 : v_customer_value
+-- Müşteri yaşam boyu değeri: sipariş sayısı, toplam harcama, ilk/son sipariş,
+-- ortalama sepet. Segmentasyon analizlerinin kaynağıdır.
+-- =============================================================================
+CREATE VIEW v_customer_value AS
+SELECT
+    u.id                                        AS customer_id,
+    u.full_name                                 AS musteri,
+    u.email,
+    u.city,
+    COUNT(DISTINCT o.id)                        AS siparis_sayisi,
+    COALESCE(SUM(s.total_kurus), 0) / 100.0      AS toplam_harcama_tl,
+    COALESCE(ROUND(AVG(s.total_kurus) / 100.0, 2), 0) AS ort_sepet_tl,
+    MIN(date(o.order_date))                     AS ilk_siparis,
+    MAX(date(o.order_date))                     AS son_siparis,
+    CAST(julianday(MAX(o.order_date)) - julianday(MIN(o.order_date)) AS INTEGER) AS musteri_omru_gun
+FROM users u
+JOIN user_roles ur ON ur.user_id = u.id
+JOIN roles r ON r.id = ur.role_id
+LEFT JOIN orders o ON o.customer_id = u.id
+LEFT JOIN sales s ON s.order_id = o.id
+WHERE r.code = 'customer'
+GROUP BY u.id;
+
+-- =============================================================================
+-- VIEW 5 : v_low_stock
+-- Kritik stok listesi: ürün, şube, tedarikçi ve eksik miktar.
+-- =============================================================================
+CREATE VIEW v_low_stock AS
+SELECT
+    p.id                                        AS product_id,
+    p.sku,
+    p.name                                      AS urun,
+    b.id                                        AS branch_id,
+    b.name                                      AS sube,
+    i.quantity                                  AS mevcut_stok,
+    i.reorder_level                             AS kritik_seviye,
+    (i.reorder_level - i.quantity)              AS eksik_miktar,
+    sup.name                                    AS tedarikci,
+    sup.phone                                   AS tedarikci_telefon,
+    i.updated_at
+FROM inventory i
+JOIN products p   ON p.id = i.product_id
+JOIN branches b   ON b.id = i.branch_id
+LEFT JOIN suppliers sup ON sup.id = p.supplier_id
+WHERE i.quantity <= i.reorder_level;
+
 
 -- =============================================================================
 -- TRIGGER : sipariş kalemi eklendiğinde / silindiğinde şube stoğunu güncelle.

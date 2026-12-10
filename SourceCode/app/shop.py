@@ -280,13 +280,19 @@ def checkout():
 
 
 def _next_order_no() -> str:
-    seq = db.scalar("SELECT COALESCE(MAX(id), 0) + 1 FROM orders", page="shop.next_order_no")
-    return f"SIP-{datetime.datetime.now():%Y%m%d}-{seq:05d}"
+    """Sipariş numarası: tarih + sıra + mikrosaniye eki (UNIQUE güvenli)."""
+    now = datetime.datetime.now()
+    seq = db.scalar("SELECT COALESCE(MAX(id), 0) + 1 FROM orders",
+                    page="shop.next_order_no")
+    return f"SIP-{now:%Y%m%d}-{seq:05d}-{now.microsecond:06d}"
 
 
 def _next_invoice_no() -> str:
-    seq = db.scalar("SELECT COALESCE(MAX(id), 0) + 1 FROM sales", page="shop.next_invoice_no")
-    return f"FTR-{datetime.datetime.now():%Y%m%d}-{seq:06d}"
+    """Fatura numarası: tarih + sıra + mikrosaniye eki (UNIQUE güvenli)."""
+    now = datetime.datetime.now()
+    seq = db.scalar("SELECT COALESCE(MAX(id), 0) + 1 FROM sales",
+                    page="shop.next_invoice_no")
+    return f"FTR-{now:%Y%m%d}-{seq:06d}-{now.microsecond:06d}"
 
 
 # ---------------------------------------------------------------------------

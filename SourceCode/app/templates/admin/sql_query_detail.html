@@ -1,0 +1,172 @@
+{% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}#{{ item.id }} · {{ item.title }}{% endblock %}
+{% block page_title %}#{{ item.id }} — {{ item.title }}{% endblock %}
+{% block page_subtitle %}{{ item.purpose }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <a class="btn btn-sm btn-light border" href="{{ url_for('explorer.index') }}">
+    {{ icon('arrow-left', 13) }} Tüm sorgular
+  </a>
+  <div class="d-flex gap-2 align-items-center">
+    <span class="badge badge-soft mono">{{ item.technique }}</span>
+    {% if item.runnable %}
+      <a class="btn btn-sm btn-light border" href="{{ url_for('explorer.export_csv', query_id=item.id) }}">
+        {{ icon('download', 13) }} CSV
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{# -------------------------------------------------- parametreler #}
+{% if item.params %}
+<div class="card-vet mb-3">
+  <div class="card-header">{{ icon('activity', 14) }} Parametreler (dinamik filtreleme)</div>
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-end">
+      {% for spec in item.params %}
+        <div class="col-md-3">
+          <label class="form-label" for="p_{{ spec.name }}">{{ spec.label }}</label>
+          {% if spec.type == 'select' %}
+            <select class="form-select form-select-sm" id="p_{{ spec.name }}" name="{{ spec.name }}">
+              {% for opt in spec.options %}
+                <option value="{{ opt }}" {{ 'selected' if params[loop.index0] == opt }}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          {% elif spec.type == 'date' %}
+            <input type="date" class="form-control form-control-sm" id="p_{{ spec.name }}"
+                   name="{{ spec.name }}" value="{{ params[loop.index0] }}">
+          {% elif spec.type == 'number' %}
+            <input type="number" step="any" class="form-control form-control-sm num"
+                   id="p_{{ spec.name }}" name="{{ spec.name }}" value="{{ params[loop.index0] }}">
+          {% else %}
+            <input type="text" class="form-control form-control-sm" id="p_{{ spec.name }}"
+                   name="{{ spec.name }}" value="{{ params[loop.index0] }}">
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div class="col-md-3">
+        <button class="btn btn-sm btn-brand" type="submit">
+          {{ icon('activity', 13) }} Çalıştır
+        </button>
+      </div>
+    </form>
+    <div class="mt-2 text-muted" style="font-size:11.5px">
+      Değerler <code>?</code> yer tutucularına parametre olarak bağlanır — SQL injection'a kapalıdır.
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{# -------------------------------------------------- SQL kodu #}
+<div class="card-vet mb-3">
+  <div class="card-header">
+    <span>{{ icon('database', 14) }} SQL kodu</span>
+    <div class="ms-auto d-flex gap-2 align-items-center">
+      {% if item.runnable %}
+        <span class="text-muted small">Çalıştır butonu aşağıda</span>
+      {% else %}
+        <span class="status warn">{{ item.kind }} · yalnızca kod</span>
+      {% endif %}
+      <button class="btn btn-sm btn-light border" type="button" onclick="copySql(this)">Kopyala</button>
+    </div>
+  </div>
+  <div class="p-3" style="background:#0c1626">
+    <pre class="sql-block" id="sqlText">{{ item.sql|sqlfmt }}</pre>
+  </div>
+  {% if not item.runnable %}
+    <div class="card-body d-flex gap-2 align-items-start" style="border-top:1px solid var(--border-soft)">
+      <span class="stat-icon flex-shrink-0">{{ icon('shield', 15) }}</span>
+      <div class="text-muted small mb-0">
+        Bu ifade <strong>{{ item.screen }}</strong> ekranında çalışır. Ödev şartı gereği
+        kontrolsüz SQL komutu çalıştırılmadığı için panelde yalnızca kodu gösterilir;
+        işlemi ilgili yönetim ekranından yapabilirsiniz.
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{# -------------------------------------------------- çalıştır + sonuç #}
+{% if item.runnable %}
+<div class="card-vet mb-3">
+  <div class="card-header">
+    <span>{{ icon('activity', 14) }} Sonuç</span>
+    <span class="ms-auto d-flex gap-2 align-items-center">
+      {% if not error %}
+        <span class="text-muted small">{{ rows|length }} kayıt</span>
+      {% endif %}
+      <a class="btn btn-sm btn-brand" href="{{ url_for('explorer.detail', query_id=item.id) }}">
+        Çalıştır
+      </a>
+    </span>
+  </div>
+
+  {% if error %}
+    <div class="card-body">
+      <div class="p-3 d-flex gap-2 align-items-start"
+           style="background:var(--danger-bg);border:1px solid #fecaca;border-radius:8px">
+        <span style="color:var(--danger);display:inline-flex">{{ icon('alert', 15) }}</span>
+        <div style="font-size:12.5px;color:var(--danger)">
+          <strong>Sorgu hatası:</strong> {{ error }}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <table class="table-vet">
+        <thead>
+          <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>{% for cell in row %}<td class="num">{{ cell if cell is not none else '—' }}</td>{% endfor %}</tr>
+          {% else %}
+            <tr><td colspan="{{ headers|length or 1 }}" class="text-center text-muted py-4">
+              Bu parametrelerle kayıt bulunamadı.
+            </td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+
+{# -------------------------------------------------- grafik #}
+{% if chart %}
+<div class="card-vet mb-3">
+  <div class="card-header">
+    <span>{{ icon('chart', 14) }} {{ chart.title }}</span>
+    <span class="ms-auto text-muted small">grafik tipi: {{ chart.type }}</span>
+  </div>
+  <div class="card-body">
+    <div class="chart-scroll">
+      {{ chart.svg|safe }}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endif %}
+
+<div class="card-vet">
+  <div class="card-body d-flex gap-2 align-items-start">
+    <span class="stat-icon flex-shrink-0">{{ icon('clock', 15) }}</span>
+    <div class="text-muted small mb-0">
+      Bu sorgunun çalışması <code>query_log</code> tablosuna yazılır —
+      <a href="{{ url_for('admin.sql_log', sayfa_adi='explorer') }}">SQL günlüğünde</a> filtreleyebilirsiniz.
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function copySql(btn) {
+    navigator.clipboard.writeText(document.getElementById('sqlText').innerText).then(function () {
+      var old = btn.innerText;
+      btn.innerText = 'Kopyalandı';
+      setTimeout(function () { btn.innerText = old; }, 1500);
+    });
+  }
+</script>
+{% endblock %}

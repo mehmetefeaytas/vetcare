@@ -1,0 +1,545 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1022" width="1800" height="1022" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif">
+<rect width="1800" height="1022" fill="#ffffff"/>
+<text x="40" y="26" font-size="17" font-weight="700" fill="#111827">VetCare — Varlık-İlişki (ER) Diyagramı</text>
+<text x="40" y="44" font-size="11" fill="#6b7280">20 tablo · 1-1, 1-N ve N-N ilişkiler · PK / FK / UNIQUE / CHECK kısıtları</text>
+<path d="M455,115 L455,238 L165,238 L165,362" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,355 L165,362 L169,355" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="459" y="170" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="473" y="179" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M455,115 L455,120 L165,120 L165,124" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,118 L165,124 L169,118" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="459" y="121" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="473" y="130" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M455,434 L455,398 L165,398 L165,362" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,355 L165,362 L169,355" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="459" y="409" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="473" y="418" font-size="8" fill="#475569" text-anchor="middle">1:1</text>
+<path d="M455,434 L455,353 L455,353 L455,273" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M451,266 L455,273 L459,266" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="459" y="386" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="473" y="396" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M745,134 L745,134 L745,134 L745,134" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,127 L745,134 L749,127" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="723" y="121" width="44" height="13" rx="3" fill="#ffffff"/>
+<text x="745" y="130" font-size="8.5" fill="#6b7280" text-anchor="middle">parent</text>
+<rect x="749" y="135" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="763" y="144" font-size="8" fill="#475569" text-anchor="middle">1:N</text>
+<path d="M745,502 L745,318 L745,318 L745,134" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,127 L745,134 L749,127" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="749" y="403" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="763" y="412" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M745,502 L745,403 L745,403 L745,304" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,296 L745,304 L749,296" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="749" y="445" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="763" y="455" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,134 L1055,318 L745,318 L745,502" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,495 L745,502 L749,495" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1059" y="219" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="228" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,134 L1055,219 L745,219 L745,304" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,296 L745,304 L749,296" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1059" y="169" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="179" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,274 L1055,388 L745,388 L745,502" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,495 L745,502 L749,495" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1059" y="324" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="334" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,274 L1055,274 L455,274 L455,273" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M451,266 L455,273 L459,266" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1059" y="274" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="284" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1325,172 L1325,267 L165,267 L165,362" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,355 L165,362 L169,355" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="723" y="254" width="44" height="13" rx="3" fill="#ffffff"/>
+<text x="745" y="263" font-size="8.5" fill="#6b7280" text-anchor="middle">sahip</text>
+<rect x="1329" y="212" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1343" y="222" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1325,172 L1325,303 L1055,303 L1055,434" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1051,426 L1055,434 L1059,426" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1329" y="230" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1343" y="240" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1325,422 L1325,297 L1325,297 L1325,172" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1321,165 L1325,172 L1329,165" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1329" y="352" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1343" y="362" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1325,422 L1325,392 L165,392 L165,362" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,355 L165,362 L169,355" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="723" y="379" width="44" height="13" rx="3" fill="#ffffff"/>
+<text x="745" y="388" font-size="8.5" fill="#6b7280" text-anchor="middle">vet</text>
+<rect x="1329" y="393" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1343" y="402" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1325,422 L1325,348 L455,348 L455,273" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M451,266 L455,273 L459,266" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1329" y="378" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1343" y="387" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1325,624 L1325,523 L1325,523 L1325,422" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1321,415 L1325,422 L1329,415" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1329" y="566" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1343" y="576" font-size="8" fill="#475569" text-anchor="middle">1:1</text>
+<path d="M1615,634 L1615,629 L1325,629 L1325,624" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1321,617 L1325,624 L1329,617" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1619" y="630" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1633" y="639" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1615,634 L1615,568 L745,568 L745,502" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,495 L745,502 L749,495" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1619" y="594" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1633" y="603" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,692 L1055,527 L165,527 L165,362" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,355 L165,362 L169,355" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="588" y="514" width="44" height="13" rx="3" fill="#ffffff"/>
+<text x="610" y="523" font-size="8.5" fill="#6b7280" text-anchor="middle">müşteri</text>
+<rect x="1059" y="602" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="612" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,692 L1055,482 L455,482 L455,273" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M451,266 L455,273 L459,266" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1059" y="580" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="590" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1055,692 L1055,563 L455,563 L455,434" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M451,426 L455,434 L459,426" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1059" y="620" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1073" y="630" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M745,804 L745,748 L1055,748 L1055,692" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1051,685 L1055,692 L1059,685" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="749" y="769" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="763" y="778" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M745,804 L745,653 L745,653 L745,502" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M741,495 L745,502 L749,495" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="749" y="721" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="763" y="731" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M455,813 L455,752 L1055,752 L1055,692" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1051,685 L1055,692 L1059,685" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="459" y="776" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="473" y="785" font-size="8" fill="#475569" text-anchor="middle">1:1</text>
+<path d="M165,804 L165,808 L455,808 L455,813" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M451,806 L455,813 L459,806" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="169" y="809" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="183" y="819" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<path d="M1615,162 L1615,262 L165,262 L165,362" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M161,355 L165,362 L169,355" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1619" y="205" width="28" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="1633" y="215" font-size="8" fill="#475569" text-anchor="middle">N:1</text>
+<g>
+<rect x="40" y="74" width="250" height="101" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M40,81 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="51" y="95" font-size="12" font-weight="700" fill="#ffffff">roles</text>
+<rect x="48" y="113" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="57.5" y="122" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="72" y="122" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="281" y="122" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="72" y="141" font-size="9.5" fill="#111827" font-weight="400">code</text>
+<text x="281" y="141" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="72" y="160" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="281" y="160" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="40" y="264" width="250" height="196" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M40,271 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="51" y="285" font-size="12" font-weight="700" fill="#ffffff">users</text>
+<rect x="48" y="303" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="57.5" y="312" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="72" y="312" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="281" y="312" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="72" y="331" font-size="9.5" fill="#111827" font-weight="400">email</text>
+<text x="281" y="331" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="72" y="350" font-size="9.5" fill="#111827" font-weight="400">password_hash</text>
+<text x="281" y="350" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="72" y="369" font-size="9.5" fill="#111827" font-weight="400">full_name</text>
+<text x="281" y="369" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="72" y="388" font-size="9.5" fill="#111827" font-weight="400">phone</text>
+<text x="281" y="388" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="72" y="407" font-size="9.5" fill="#111827" font-weight="400">city</text>
+<text x="281" y="407" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="72" y="426" font-size="9.5" fill="#111827" font-weight="400">is_active</text>
+<text x="281" y="426" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="72" y="445" font-size="9.5" fill="#111827" font-weight="400">created_at</text>
+<text x="281" y="445" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="330" y="74" width="250" height="82" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M330,81 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0ea5e9"/>
+<text x="341" y="95" font-size="12" font-weight="700" fill="#ffffff">user_roles</text>
+<rect x="338" y="113" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="347.5" y="122" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="362" y="122" font-size="9.5" fill="#111827" font-weight="600">user_id</text>
+<text x="571" y="122" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="338" y="132" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="347.5" y="141" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="362" y="141" font-size="9.5" fill="#111827" font-weight="600">role_id</text>
+<text x="571" y="141" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="330" y="194" width="250" height="158" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M330,201 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="341" y="215" font-size="12" font-weight="700" fill="#ffffff">branches</text>
+<rect x="338" y="233" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="347.5" y="242" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="362" y="242" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="571" y="242" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="362" y="261" font-size="9.5" fill="#111827" font-weight="400">code</text>
+<text x="571" y="261" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="362" y="280" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="571" y="280" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="362" y="299" font-size="9.5" fill="#111827" font-weight="400">city</text>
+<text x="571" y="299" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="362" y="318" font-size="9.5" fill="#111827" font-weight="400">district</text>
+<text x="571" y="318" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="362" y="337" font-size="9.5" fill="#111827" font-weight="400">phone</text>
+<text x="571" y="337" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="330" y="364" width="250" height="139" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M330,371 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0ea5e9"/>
+<text x="341" y="385" font-size="12" font-weight="700" fill="#ffffff">cashiers</text>
+<rect x="338" y="403" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="347.5" y="412" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="362" y="412" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="571" y="412" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="338" y="422" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="347.5" y="431" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="362" y="431" font-size="9.5" fill="#111827" font-weight="600">user_id</text>
+<text x="571" y="431" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER UNIQUE</text>
+<rect x="338" y="441" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="347.5" y="450" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="362" y="450" font-size="9.5" fill="#111827" font-weight="600">branch_id</text>
+<text x="571" y="450" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="362" y="469" font-size="9.5" fill="#111827" font-weight="400">employee_no</text>
+<text x="571" y="469" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="362" y="488" font-size="9.5" fill="#111827" font-weight="400">hired_at</text>
+<text x="571" y="488" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="620" y="74" width="250" height="120" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M620,81 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#8b5cf6"/>
+<text x="631" y="95" font-size="12" font-weight="700" fill="#ffffff">categories</text>
+<rect x="628" y="113" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="637.5" y="122" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="652" y="122" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="861" y="122" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="141" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="861" y="141" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<rect x="628" y="151" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="637.5" y="160" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="652" y="160" font-size="9.5" fill="#111827" font-weight="600">parent_id</text>
+<text x="861" y="160" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="179" font-size="9.5" fill="#111827" font-weight="400">description</text>
+<text x="861" y="179" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="620" y="234" width="250" height="139" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M620,241 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="631" y="255" font-size="12" font-weight="700" fill="#ffffff">suppliers</text>
+<rect x="628" y="273" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="637.5" y="282" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="652" y="282" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="861" y="282" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="301" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="861" y="301" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="652" y="320" font-size="9.5" fill="#111827" font-weight="400">contact_name</text>
+<text x="861" y="320" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="652" y="339" font-size="9.5" fill="#111827" font-weight="400">phone</text>
+<text x="861" y="339" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="652" y="358" font-size="9.5" fill="#111827" font-weight="400">city</text>
+<text x="861" y="358" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="620" y="404" width="250" height="196" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M620,411 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#8b5cf6"/>
+<text x="631" y="425" font-size="12" font-weight="700" fill="#ffffff">products</text>
+<rect x="628" y="443" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="637.5" y="452" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="652" y="452" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="861" y="452" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="471" font-size="9.5" fill="#111827" font-weight="400">sku</text>
+<text x="861" y="471" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="652" y="490" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="861" y="490" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<rect x="628" y="500" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="637.5" y="509" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="652" y="509" font-size="9.5" fill="#111827" font-weight="600">category_id</text>
+<text x="861" y="509" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="628" y="519" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="637.5" y="528" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="652" y="528" font-size="9.5" fill="#111827" font-weight="600">supplier_id</text>
+<text x="861" y="528" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="547" font-size="9.5" fill="#111827" font-weight="400">price_kurus</text>
+<text x="861" y="547" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="566" font-size="9.5" fill="#111827" font-weight="400">cost_kurus</text>
+<text x="861" y="566" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="585" font-size="9.5" fill="#111827" font-weight="400">requires_prescription</text>
+<text x="861" y="585" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="930" y="74" width="250" height="120" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M930,81 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0ea5e9"/>
+<text x="941" y="95" font-size="12" font-weight="700" fill="#ffffff">product_suppliers</text>
+<rect x="938" y="113" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="122" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="122" font-size="9.5" fill="#111827" font-weight="600">product_id</text>
+<text x="1171" y="122" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="938" y="132" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="141" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="141" font-size="9.5" fill="#111827" font-weight="600">supplier_id</text>
+<text x="1171" y="141" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="962" y="160" font-size="9.5" fill="#111827" font-weight="400">supply_price</text>
+<text x="1171" y="160" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="962" y="179" font-size="9.5" fill="#111827" font-weight="400">lead_time_days</text>
+<text x="1171" y="179" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="930" y="214" width="250" height="120" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M930,221 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0ea5e9"/>
+<text x="941" y="235" font-size="12" font-weight="700" fill="#ffffff">inventory</text>
+<rect x="938" y="253" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="262" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="262" font-size="9.5" fill="#111827" font-weight="600">product_id</text>
+<text x="1171" y="262" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="938" y="272" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="281" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="281" font-size="9.5" fill="#111827" font-weight="600">branch_id</text>
+<text x="1171" y="281" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="962" y="300" font-size="9.5" fill="#111827" font-weight="400">quantity</text>
+<text x="1171" y="300" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER CHECK>=0</text>
+<text x="962" y="319" font-size="9.5" fill="#111827" font-weight="400">reorder_level</text>
+<text x="1171" y="319" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="930" y="364" width="250" height="139" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M930,371 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#f59e0b"/>
+<text x="941" y="385" font-size="12" font-weight="700" fill="#ffffff">breeds</text>
+<rect x="938" y="403" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="947.5" y="412" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="962" y="412" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1171" y="412" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="962" y="431" font-size="9.5" fill="#111827" font-weight="400">breed_key</text>
+<text x="1171" y="431" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="962" y="450" font-size="9.5" fill="#111827" font-weight="400">species</text>
+<text x="1171" y="450" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="962" y="469" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="1171" y="469" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="962" y="488" font-size="9.5" fill="#111827" font-weight="400">size_class</text>
+<text x="1171" y="488" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="1200" y="74" width="250" height="196" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M1200,81 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#f59e0b"/>
+<text x="1211" y="95" font-size="12" font-weight="700" fill="#ffffff">pets</text>
+<rect x="1208" y="113" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="1217.5" y="122" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="1232" y="122" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1441" y="122" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1208" y="132" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1217.5" y="141" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1232" y="141" font-size="9.5" fill="#111827" font-weight="600">owner_id</text>
+<text x="1441" y="141" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="1232" y="160" font-size="9.5" fill="#111827" font-weight="400">name</text>
+<text x="1441" y="160" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1232" y="179" font-size="9.5" fill="#111827" font-weight="400">species</text>
+<text x="1441" y="179" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1232" y="198" font-size="9.5" fill="#111827" font-weight="400">breed</text>
+<text x="1441" y="198" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<rect x="1208" y="208" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1217.5" y="217" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1232" y="217" font-size="9.5" fill="#111827" font-weight="600">breed_id</text>
+<text x="1441" y="217" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="1232" y="236" font-size="9.5" fill="#111827" font-weight="400">weight_kg</text>
+<text x="1441" y="236" font-size="8" fill="#94a3b8" text-anchor="end">REAL</text>
+<text x="1232" y="255" font-size="9.5" fill="#111827" font-weight="400">microchip_no</text>
+<text x="1441" y="255" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+</g>
+<g>
+<rect x="1200" y="324" width="250" height="196" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M1200,331 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#f59e0b"/>
+<text x="1211" y="345" font-size="12" font-weight="700" fill="#ffffff">appointments</text>
+<rect x="1208" y="363" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="1217.5" y="372" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="1232" y="372" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1441" y="372" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1208" y="382" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1217.5" y="391" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1232" y="391" font-size="9.5" fill="#111827" font-weight="600">pet_id</text>
+<text x="1441" y="391" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1208" y="401" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1217.5" y="410" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1232" y="410" font-size="9.5" fill="#111827" font-weight="600">vet_id</text>
+<text x="1441" y="410" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1208" y="420" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1217.5" y="429" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1232" y="429" font-size="9.5" fill="#111827" font-weight="600">branch_id</text>
+<text x="1441" y="429" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="1232" y="448" font-size="9.5" fill="#111827" font-weight="400">scheduled_at</text>
+<text x="1441" y="448" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1232" y="467" font-size="9.5" fill="#111827" font-weight="400">status</text>
+<text x="1441" y="467" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1232" y="486" font-size="9.5" fill="#111827" font-weight="400">diagnosis</text>
+<text x="1441" y="486" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1232" y="505" font-size="9.5" fill="#111827" font-weight="400">fee_kurus</text>
+<text x="1441" y="505" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="1200" y="564" width="250" height="120" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M1200,571 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#f59e0b"/>
+<text x="1211" y="585" font-size="12" font-weight="700" fill="#ffffff">prescriptions</text>
+<rect x="1208" y="603" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="1217.5" y="612" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="1232" y="612" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1441" y="612" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1208" y="622" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1217.5" y="631" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1232" y="631" font-size="9.5" fill="#111827" font-weight="600">appointment_id</text>
+<text x="1441" y="631" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER UNIQUE</text>
+<text x="1232" y="650" font-size="9.5" fill="#111827" font-weight="400">issued_at</text>
+<text x="1441" y="650" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1232" y="669" font-size="9.5" fill="#111827" font-weight="400">notes</text>
+<text x="1441" y="669" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="1490" y="564" width="250" height="139" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M1490,571 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#f59e0b"/>
+<text x="1501" y="585" font-size="12" font-weight="700" fill="#ffffff">prescription_items</text>
+<rect x="1498" y="603" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="1507.5" y="612" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="1522" y="612" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1731" y="612" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1498" y="622" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1507.5" y="631" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1522" y="631" font-size="9.5" fill="#111827" font-weight="600">prescription_id</text>
+<text x="1731" y="631" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1498" y="641" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1507.5" y="650" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1522" y="650" font-size="9.5" fill="#111827" font-weight="600">product_id</text>
+<text x="1731" y="650" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="1522" y="669" font-size="9.5" fill="#111827" font-weight="400">dose</text>
+<text x="1731" y="669" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1522" y="688" font-size="9.5" fill="#111827" font-weight="400">quantity</text>
+<text x="1731" y="688" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="930" y="594" width="250" height="196" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M930,601 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="941" y="615" font-size="12" font-weight="700" fill="#ffffff">orders</text>
+<rect x="938" y="633" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="947.5" y="642" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="962" y="642" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1171" y="642" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="962" y="661" font-size="9.5" fill="#111827" font-weight="400">order_no</text>
+<text x="1171" y="661" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<rect x="938" y="671" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="680" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="680" font-size="9.5" fill="#111827" font-weight="600">customer_id</text>
+<text x="1171" y="680" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="938" y="690" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="699" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="699" font-size="9.5" fill="#111827" font-weight="600">branch_id</text>
+<text x="1171" y="699" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="938" y="709" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="947.5" y="718" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="962" y="718" font-size="9.5" fill="#111827" font-weight="600">cashier_id</text>
+<text x="1171" y="718" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="962" y="737" font-size="9.5" fill="#111827" font-weight="400">channel</text>
+<text x="1171" y="737" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="962" y="756" font-size="9.5" fill="#111827" font-weight="400">status</text>
+<text x="1171" y="756" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="962" y="775" font-size="9.5" fill="#111827" font-weight="400">order_date</text>
+<text x="1171" y="775" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="620" y="734" width="250" height="139" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M620,741 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="631" y="755" font-size="12" font-weight="700" fill="#ffffff">order_items</text>
+<rect x="628" y="773" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="637.5" y="782" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="652" y="782" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="861" y="782" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="628" y="792" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="637.5" y="801" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="652" y="801" font-size="9.5" fill="#111827" font-weight="600">order_id</text>
+<text x="861" y="801" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="628" y="811" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="637.5" y="820" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="652" y="820" font-size="9.5" fill="#111827" font-weight="600">product_id</text>
+<text x="861" y="820" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="839" font-size="9.5" fill="#111827" font-weight="400">quantity</text>
+<text x="861" y="839" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="652" y="858" font-size="9.5" fill="#111827" font-weight="400">unit_price_kurus</text>
+<text x="861" y="858" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="330" y="734" width="250" height="158" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M330,741 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="341" y="755" font-size="12" font-weight="700" fill="#ffffff">sales</text>
+<rect x="338" y="773" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="347.5" y="782" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="362" y="782" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="571" y="782" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="338" y="792" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="347.5" y="801" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="362" y="801" font-size="9.5" fill="#111827" font-weight="600">order_id</text>
+<text x="571" y="801" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER UNIQUE</text>
+<text x="362" y="820" font-size="9.5" fill="#111827" font-weight="400">invoice_no</text>
+<text x="571" y="820" font-size="8" fill="#94a3b8" text-anchor="end">TEXT UNIQUE</text>
+<text x="362" y="839" font-size="9.5" fill="#111827" font-weight="400">sale_date</text>
+<text x="571" y="839" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="362" y="858" font-size="9.5" fill="#111827" font-weight="400">subtotal_kurus</text>
+<text x="571" y="858" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="362" y="877" font-size="9.5" fill="#111827" font-weight="400">total_kurus</text>
+<text x="571" y="877" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+</g>
+<g>
+<rect x="40" y="734" width="250" height="139" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M40,741 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#0f766e"/>
+<text x="51" y="755" font-size="12" font-weight="700" fill="#ffffff">payments</text>
+<rect x="48" y="773" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="57.5" y="782" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="72" y="782" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="281" y="782" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="48" y="792" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="57.5" y="801" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="72" y="801" font-size="9.5" fill="#111827" font-weight="600">sale_id</text>
+<text x="281" y="801" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="72" y="820" font-size="9.5" fill="#111827" font-weight="400">method</text>
+<text x="281" y="820" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="72" y="839" font-size="9.5" fill="#111827" font-weight="400">amount_kurus</text>
+<text x="281" y="839" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="72" y="858" font-size="9.5" fill="#111827" font-weight="400">paid_at</text>
+<text x="281" y="858" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="1490" y="74" width="250" height="177" rx="7" fill="#ffffff" stroke="#dbe2e8" stroke-width="1.2"/>
+<path d="M1490,81 a7,7 0 0 1 7,-7 h236 a7,7 0 0 1 7,7 v27 h-250 z" fill="#6b7280"/>
+<text x="1501" y="95" font-size="12" font-weight="700" fill="#ffffff">query_log</text>
+<rect x="1498" y="113" width="19" height="12" rx="2" fill="#fef3c7"/>
+<text x="1507.5" y="122" font-size="7.5" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+<text x="1522" y="122" font-size="9.5" fill="#111827" font-weight="600">id</text>
+<text x="1731" y="122" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<rect x="1498" y="132" width="19" height="12" rx="2" fill="#e0f2fe"/>
+<text x="1507.5" y="141" font-size="7.5" font-weight="700" fill="#075985" text-anchor="middle">FK</text>
+<text x="1522" y="141" font-size="9.5" fill="#111827" font-weight="600">user_id</text>
+<text x="1731" y="141" font-size="8" fill="#94a3b8" text-anchor="end">INTEGER</text>
+<text x="1522" y="160" font-size="9.5" fill="#111827" font-weight="400">page</text>
+<text x="1731" y="160" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1522" y="179" font-size="9.5" fill="#111827" font-weight="400">statement_type</text>
+<text x="1731" y="179" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1522" y="198" font-size="9.5" fill="#111827" font-weight="400">sql_text</text>
+<text x="1731" y="198" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+<text x="1522" y="217" font-size="9.5" fill="#111827" font-weight="400">duration_ms</text>
+<text x="1731" y="217" font-size="8" fill="#94a3b8" text-anchor="end">REAL</text>
+<text x="1522" y="236" font-size="9.5" fill="#111827" font-weight="400">executed_at</text>
+<text x="1731" y="236" font-size="8" fill="#94a3b8" text-anchor="end">TEXT</text>
+</g>
+<g>
+<rect x="40" y="926" width="1720" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="60" y="942" width="12" height="12" rx="3" fill="#0f766e"/>
+<text x="79" y="951" font-size="10" font-weight="600" fill="#374151">Ticari süreç</text>
+<text x="79" y="963" font-size="8.5" fill="#9ca3af">users, branches, orders, sales, payments</text>
+<rect x="700" y="942" width="12" height="12" rx="3" fill="#8b5cf6"/>
+<text x="719" y="951" font-size="10" font-weight="600" fill="#374151">Katalog</text>
+<text x="719" y="963" font-size="8.5" fill="#9ca3af">categories, products</text>
+<rect x="60" y="968" width="12" height="12" rx="3" fill="#0ea5e9"/>
+<text x="79" y="977" font-size="10" font-weight="600" fill="#374151">İlişki / köprü tabloları</text>
+<text x="79" y="989" font-size="8.5" fill="#9ca3af">user_roles, cashiers, inventory, product_suppliers</text>
+<rect x="700" y="968" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text x="719" y="977" font-size="10" font-weight="600" fill="#374151">Klinik süreç</text>
+<text x="719" y="989" font-size="8.5" fill="#9ca3af">pets, breeds, appointments, prescriptions</text>
+<text x="1740" y="992" font-size="8.5" fill="#9ca3af" text-anchor="end">PK = birincil anahtar · FK = yabancı anahtar · kesikli çizgi = ilişki yönü</text>
+</g>
+</svg>

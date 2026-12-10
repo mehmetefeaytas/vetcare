@@ -73,55 +73,36 @@
   </div>
 </div>
 
-{# ------------------------------------------------------- grafik + siparişler #}
+{# ------------------------------------------------------- son siparişler #}
 <div class="row g-3 mb-3">
-  <div class="col-xl-8">
-    <div class="card-vet chart-card">
+  <div class="col-xl-4">
+    <div class="card-vet h-100">
       <div class="card-header">
-        <span>Son 7 günün cirosu</span>
-        <span class="chart-legend d-none d-sm-flex">
-          <span style="width:14px;height:2px;background:var(--accent);border-radius:2px"></span>
-          toplam {{ chart.total_fmt }} ₺
-        </span>
+        <span>Bu ayın en çok satanları</span>
+        <a class="ms-auto small d-inline-flex align-items-center gap-1"
+           href="{{ url_for('admin.report_detail', key='r01_en_cok_satan_urun') }}">
+          R01 raporu {{ icon('arrow-right', 12) }}
+        </a>
       </div>
       <div class="card-body">
-        <div class="chart-scroll">
-        <svg class="chart-svg" viewBox="0 0 {{ chart.width }} {{ chart.height }}"
-             role="img" aria-label="Son 7 günün günlük ciro grafiği">
-          <defs>
-            <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0f766e" stop-opacity=".16"/>
-              <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-
-          {# yatay kılavuz çizgileri + eksen etiketleri #}
-          {% for tick in chart.ticks %}
-            <line class="chart-grid" x1="{{ chart.pad_l }}" y1="{{ tick.y }}"
-                  x2="{{ chart.width - chart.pad_r }}" y2="{{ tick.y }}"/>
-            <text class="chart-axis" x="{{ chart.pad_l - 8 }}" y="{{ tick.y + 3 }}"
-                  text-anchor="end">{{ tick.label }}</text>
-          {% endfor %}
-
-          <path d="{{ chart.area }}" fill="url(#areaFill)"/>
-          <path class="chart-line" d="{{ chart.line }}" vector-effect="non-scaling-stroke"/>
-
-          {% for p in chart.points %}
-            <circle class="{{ 'chart-dot-last' if loop.last else 'chart-dot' }}"
-                    cx="{{ p.x }}" cy="{{ p.y }}" r="{{ 4 if loop.last else 3 }}"
-                    vector-effect="non-scaling-stroke">
-              <title>{{ p.label }} · {{ p.value_fmt }} ₺</title>
-            </circle>
-            <text class="chart-axis" x="{{ p.x }}" y="{{ chart.height - 8 }}"
-                  text-anchor="middle">{{ p.label }}</text>
-          {% endfor %}
-        </svg>
-        </div>
+        {% set peak = (top_products[0]['adet'] if top_products else 1) or 1 %}
+        {% for p in top_products %}
+          <div class="{{ 'mb-3' if not loop.last }}">
+            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-1">
+              <span class="text-truncate" style="font-size:13px">{{ p['name'] }}</span>
+              <span class="text-muted num nowrap" style="font-size:12px">{{ p['adet'] }} adet</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width:{{ (p['adet'] / peak * 100)|round|int }}%"></div>
+            </div>
+          </div>
+        {% else %}
+          <div class="text-muted small">Bu ay satış verisi yok.</div>
+        {% endfor %}
       </div>
     </div>
   </div>
-
-  <div class="col-xl-4">
+  <div class="col-xl-8">
     <div class="d-flex flex-column gap-3 h-100">
       <div class="card-vet">
         <div class="card-header">
@@ -157,44 +138,76 @@
   </div>
 </div>
 
-{# ------------------------------------------------------ en çok satanlar #}
-<div class="row g-3">
-  <div class="col-xl-8">
+{# ------------------------------------------------- GRAFİKSEL ANALİZ #}
+{# Ödev 9.2: 5 farklı grafik tipi — area, donut, hbar, bar, histogram #}
+<div class="row g-3 mb-3">
+  <div class="col-xl-7">
     <div class="card-vet h-100">
       <div class="card-header">
-        <span>Bu ayın en çok satanları</span>
-        <a class="ms-auto small d-inline-flex align-items-center gap-1"
-           href="{{ url_for('admin.report_detail', key='r01_en_cok_satan_urun') }}">
-          R01 raporu {{ icon('arrow-right', 12) }}
-        </a>
+        <span>Son 14 günün cirosu</span>
+        <span class="ms-auto text-muted small">alan grafiği · zaman serisi</span>
       </div>
       <div class="card-body">
-        {% set peak = (top_products[0]['adet'] if top_products else 1) or 1 %}
-        {% for p in top_products %}
-          <div class="{{ 'mb-3' if not loop.last }}">
-            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-1">
-              <span class="text-truncate" style="font-size:13px">{{ p['name'] }}</span>
-              <span class="text-muted num nowrap" style="font-size:12px">{{ p['adet'] }} adet</span>
-            </div>
-            <div class="progress">
-              <div class="progress-bar" style="width:{{ (p['adet'] / peak * 100)|round|int }}%"></div>
-            </div>
-          </div>
-        {% else %}
-          <div class="text-muted small">Bu ay satış verisi yok.</div>
-        {% endfor %}
+        <div class="chart-scroll">{{ charts.trend.svg|safe if charts.trend else '' }}</div>
       </div>
     </div>
   </div>
+  <div class="col-xl-5">
+    <div class="card-vet h-100">
+      <div class="card-header">
+        <span>Ödeme yöntemi dağılımı</span>
+        <span class="ms-auto text-muted small">halka grafik</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-scroll">{{ charts.payments.svg|safe if charts.payments else '' }}</div>
+      </div>
+    </div>
+  </div>
+</div>
 
+<div class="row g-3 mb-3">
+  <div class="col-xl-6">
+    <div class="card-vet h-100">
+      <div class="card-header">
+        <span>Bu ay en çok satılan ürünler</span>
+        <span class="ms-auto text-muted small">yatay çubuk</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-scroll">{{ charts.best.svg|safe if charts.best else '' }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card-vet h-100">
+      <div class="card-header">
+        <span>Kategori bazında ciro</span>
+        <span class="ms-auto text-muted small">dikey çubuk</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-scroll">{{ charts.category.svg|safe if charts.category else '' }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <div class="card-vet h-100">
+      <div class="card-header">
+        <span>Sepet tutarı dağılımı</span>
+        <span class="ms-auto text-muted small">histogram · {{ kpi['month_sales'] }} satış</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-scroll">{{ charts.basket.svg|safe if charts.basket else '' }}</div>
+      </div>
+    </div>
+  </div>
   <div class="col-xl-4">
     <div class="card-vet h-100">
       <div class="card-header">
         <span>Kritik stok uyarıları</span>
         <a class="ms-auto small d-inline-flex align-items-center gap-1"
-           href="{{ url_for('admin.inventory', dusuk=1) }}">
-          Tümü {{ icon('arrow-right', 12) }}
-        </a>
+           href="{{ url_for('admin.inventory', dusuk=1) }}">Tümü {{ icon('arrow-right', 12) }}</a>
       </div>
       <div class="table-wrap" style="max-height:none">
         <table class="table-vet compact">

@@ -1,7 +1,7 @@
 """
 Uçtan uca duman testi (smoke test).
 
-    python scripts/smoke_test.py
+    python Scripts/smoke_test.py
 
 Gerçek HTTP istekleri yerine Flask test istemcisini kullanır; her rol için
 giriş yapıp kritik sayfaları gezer, sipariş akışını ve yetki kontrollerini
@@ -12,12 +12,13 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import DB_PATH, bootstrap_path  # noqa: E402
+
+bootstrap_path()
 
 from app import create_app   # noqa: E402
 from app import db          # noqa: E402
-from app.config import DB_PATH  # noqa: E402
 
 PASS, FAIL = 0, 0
 

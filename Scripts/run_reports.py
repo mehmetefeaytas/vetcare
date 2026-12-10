@@ -1,9 +1,9 @@
 """
 Raporları terminalde, SQL'leriyle birlikte çalıştırır.
 
-    python scripts/run_reports.py            # 10 raporun tamamı
-    python scripts/run_reports.py R03 R07    # seçili raporlar
-    python scripts/run_reports.py --list     # rapor listesi
+    python Scripts/run_reports.py            # 10 raporun tamamı
+    python Scripts/run_reports.py R03 R07    # seçili raporlar
+    python Scripts/run_reports.py --list     # rapor listesi
 
 Canlı demoda "sorgular gerçekten veritabanından mı geliyor?" sorusunun
 terminaldeki kanıtıdır: ekranda gösterilen SQL burada birebir çalışır.
@@ -15,10 +15,11 @@ import sys
 import textwrap
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import DB_PATH, bootstrap_path  # noqa: E402
 
-from app.config import DB_PATH      # noqa: E402
+bootstrap_path()
+
 from app.db import connect          # noqa: E402
 from app.reports import REPORTS     # noqa: E402
 

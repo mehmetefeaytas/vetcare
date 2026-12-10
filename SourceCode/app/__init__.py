@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as _dt
 from decimal import Decimal
+from pathlib import Path
 
 from flask import Flask, g, render_template, session
 
@@ -97,13 +98,20 @@ def create_app() -> Flask:
         MAX_CONTENT_LENGTH=4 * 1024 * 1024,
     )
 
+    # Test senaryoları sonuç dosyası (Scripts/test_scenarios.py üretir)
+    app.config.setdefault(
+        "TEST_RESULTS_PATH",
+        str(Path(__file__).resolve().parent.parent.parent / "docs" / "test_results.json"))
+
     app.teardown_appcontext(db.close_db)
 
-    from . import admin, auth, shop, staff
+    from . import admin, auth, explorer, quality, shop, staff
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(shop.bp)
     app.register_blueprint(admin.bp)
+    app.register_blueprint(explorer.bp)
+    app.register_blueprint(quality.bp)
     app.register_blueprint(staff.bp)
     auth.init_app(app)
 

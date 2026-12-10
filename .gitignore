@@ -7,17 +7,19 @@ __pycache__/
 .venv.nosync/
 *.egg-info/
 
-# Veritabanı (örnek veriler script ile üretilir)
-data/
-data.nosync/
-*.db
-*.db-wal
-*.db-shm
+# Veritabanı dosyası (Scripts/init_db.py veya TumKodlar.sql ile yeniden üretilir)
+# DİKKAT: macOS dosya sistemi büyük/küçük harfe duyarsızdır; bu yüzden veri
+# setleri `Data/` klasöründe, veritabanı `db/` klasöründe tutulur. `data/` gibi
+# bir kural `Data/` klasörünü de yok sayacağı için veritabanı ayrı klasörde.
+db/*.db
+db/*.db-wal
+db/*.db-shm
 *.sqlite
+*.sqlite3
 
-# Rapor çıktıları
-exports/*.csv
-!exports/.gitkeep
+# Üretilen çıktılar (betiklerle yeniden üretilir)
+Project_Report.html
+ER_Diagram.html
 
 # OS
 .DS_Store
@@ -26,3 +28,8 @@ Thumbs.db
 # Editör
 .idea/
 .vscode/
+
+# Geçici
+*.png
+!Data/*.png
+exports/*.csv

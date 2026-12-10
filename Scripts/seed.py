@@ -1,7 +1,7 @@
 """
 Örnek (test) verisi üretir.
 
-    python scripts/seed.py
+    python Scripts/seed.py
 
 Üretilenler
     20 müşteri, 5 kasiyer, 3 veteriner, 1 admin  (toplam 29 kullanıcı)
@@ -20,17 +20,18 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import DB_PATH, bootstrap_path  # noqa: E402
+
+bootstrap_path()
 
 from werkzeug.security import generate_password_hash  # noqa: E402
 
-from app.config import DEMO_PASSWORD, DB_PATH  # noqa: E402
+from app.config import DEMO_PASSWORD  # noqa: E402
 from app.db import connect                      # noqa: E402
 
 random.seed(42)
 
-SQL_DIR = ROOT / "sql"
 PASSWORD_HASH = generate_password_hash(DEMO_PASSWORD)
 NOW = datetime.now()
 

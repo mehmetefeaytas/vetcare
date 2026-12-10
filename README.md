@@ -1,20 +1,37 @@
-# 🐾 VetCare — Veteriner Klinik & Pet Shop Yönetim Sistemi
+# VetCare — Veteriner Klinik & Pet Shop Yönetim Sistemi
 
-Veritabanı Yönetim Sistemleri dönem projesi. SQLite + Flask ile yazılmış,
-müşteri vitrini, kasiyer POS'u, veteriner muayene ekranı ve admin paneli olan
-tam işlevli satış/sipariş sistemi.
+Veritabanı Yönetim Sistemleri dönem projesi. İlişkisel veritabanı tasarımı,
+88 SQL sorgusu, çok katmanlı web uygulaması ve **canlı SQL sorgulama paneli**
+içeren uçtan uca bir sistem.
 
-**Öne çıkan özellik:** Uygulamanın çalıştırdığı **her SQL ifadesi** `query_log`
-tablosuna yazılır ve web arayüzünden görüntülenebilir → *Admin → SQL Günlüğü*.
-
-Bunun yanında her yönetici sayfasının altında **"Bu sayfada çalışan sorgular"**
-şeridi vardır: o sayfa yüklenirken veritabanına gönderilen tüm SQL ifadelerini,
-parametreleriyle ve süreleriyle gösterir. Rapor sayfalarında ise raporu üreten
-SQL paneli açık gelir.
+| | |
+|---|---|
+| **Proje adı** | VetCare — Veteriner Klinik & Pet Shop Satış ve Sipariş Yönetim Sistemi |
+| **DBMS** | SQLite 3 (standart SQL; PostgreSQL'e taşınabilir) |
+| **Backend** | Python 3.12 + Flask 3 |
+| **Frontend** | Jinja2 + Bootstrap 5 + sunucu tarafı SVG grafikler |
+| **Şema** | 20 tablo · 5 view · 3 trigger · 20+ indeks |
+| **SQL** | 73 SELECT + 15 INSERT/UPDATE/DELETE |
+| **Veri** | 2.894 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
 
 ---
 
-## Hızlı başlangıç
+## Teslim edilenler (ödev şablonu 13. bölüm)
+
+| Dosya / klasör | Açıklama | Durum |
+|---|---|---|
+| `README.md` | Açıklama, kurulum, kullanım | ✓ |
+| `Project_Report.pdf` | Proje raporu (18 sayfa, 11 bölüm) | ✓ |
+| `ER_Diagram.pdf` | ER diyagramı (20 tablo, 27 ilişki) | ✓ |
+| `TumKodlar.sql` | Şema + veri + 88 sorgu, tek dosya | ✓ |
+| `Database.bak` | Veritabanı yedeği (SQLite) | ✓ |
+| `SourceCode/` | Web uygulaması ve SQL betikleri | ✓ |
+| `Data/breeds.csv` | API'den çekilen veri seti (169 ırk) | ✓ |
+| `Scripts/` | Veri toplama, seed, test, doküman betikleri | ✓ |
+
+---
+
+## Kurulum ve çalıştırma
 
 ```bash
 # 1) Sanal ortam
@@ -22,16 +39,25 @@ uv venv .venv.nosync
 uv pip install --python .venv.nosync/bin/python flask
 
 # 2) Veritabanını oluştur (DDL + katalog verisi)
-.venv.nosync/bin/python scripts/init_db.py --force
+.venv.nosync/bin/python Scripts/init_db.py --force
 
-# 3) Örnek verileri üret (20 müşteri, 5 kasiyer, 320 sipariş)
-.venv.nosync/bin/python scripts/seed.py
+# 3) Açık veriyi API'den çek ve yükle (ırk kataloğu)
+.venv.nosync/bin/python Scripts/fetch_breeds.py
+.venv.nosync/bin/python Scripts/load_breeds.py
 
-# 4) Uygulamayı başlat
-.venv.nosync/bin/python run.py
+# 4) İşlem verisini üret (kullanıcı, hayvan, sipariş, satış, ödeme)
+.venv.nosync/bin/python Scripts/seed.py
+
+# 5) Uygulamayı başlat
+.venv.nosync/bin/python SourceCode/run.py
 ```
 
 → http://127.0.0.1:5001
+
+> **Tek komut alternatifi:** veritabanını `TumKodlar.sql` ile de kurabilirsiniz:
+> ```bash
+> sqlite3 data/vetcare.db < TumKodlar.sql
+> ```
 
 ---
 
@@ -41,7 +67,7 @@ Tüm hesapların şifresi: **`Vetcare123!`**
 
 | Rol | E-posta | Nereye gider |
 |---|---|---|
-| Yönetici | `admin@vetcare.com` | Ürün/stok yönetimi, 10 rapor, SQL günlüğü |
+| Yönetici | `admin@vetcare.com` | Ürün/stok yönetimi, 88 SQL sorgusu, raporlar, test sonuçları |
 | Kasiyer | `kasiyer1@vetcare.com` | POS satış ekranı |
 | Veteriner | `vet1@vetcare.com` | Randevu ve reçete |
 | Müşteri | `ayse.yilmaz@ornek.com` | Sipariş verme, hayvan kaydı |
@@ -50,70 +76,71 @@ Giriş sayfasındaki kartlara tıklayınca form otomatik dolar.
 
 ---
 
-## Raporları terminalde çalıştırma
+## Öne çıkan özellik: SQL sorgulama paneli
 
-```bash
-.venv.nosync/bin/python scripts/run_reports.py          # 10 rapor, SQL'iyle
-.venv.nosync/bin/python scripts/run_reports.py R05 R10  # seçili raporlar
-.venv.nosync/bin/python scripts/run_reports.py --list   # liste
-```
+**Admin → SQL sorguları** (ödev 9.3). Her sorgu için:
 
-Bu çıktı, web arayüzündeki raporların **aynı sorgulardan** üretildiğinin kanıtı.
+- numara, ad, amaç, SQL tekniği
+- tam SQL kodu (kopyalanabilir)
+- **Çalıştır** butonu ve canlı sonuç tablosu
+- varsa **parametre girişleri** (tarih aralığı, fiyat aralığı, kategori, müşteri adı, durum+kanal)
+- kayıt sayısı, CSV dışa aktarma
+- sonuç kümesine göre otomatik **grafik** (çubuk / yatay çubuk / halka / alan / histogram)
+
+Üstte **21 teknik için kapsama tablosu** vardır — ödev şablonunun 6. bölümündeki
+her minimum sayı karşılanır ve bu otomatik denetlenir.
+
+INSERT / UPDATE / DELETE komutları **yalnızca kod olarak** gösterilir; bunlar
+yönetim ekranlarında çalışır (ödev: "kontrolsüz SQL komutları çalıştırılmamalıdır").
+
+### SQL günlüğü
+
+Uygulamanın çalıştırdığı **her** SQL ifadesi `query_log` tablosuna yazılır:
+kullanıcı, rol, sayfa etiketi, ifade tipi, etkilenen satır, süre, tam SQL ve
+bağlanan parametreler. **Admin → SQL günlüğü** ekranından filtrelenebilir.
+Ayrıca her yönetici sayfasının altında "Bu sayfada çalışan sorgular" şeridi vardır.
+
+---
+
+## Betikler
+
+| Betik | Görev |
+|---|---|
+| `Scripts/fetch_breeds.py` | dog.ceo API'sinden ırk verisi çeker, temizler, `Data/breeds.csv` yazar |
+| `Scripts/load_breeds.py` | CSV'yi doğrular, `breeds` tablosuna yükler |
+| `Scripts/init_db.py` | Şemayı DDL ile kurar, katalog verisini ekler |
+| `Scripts/seed.py` | Kullanıcı, hayvan, sipariş, satış, ödeme üretir (sabit tohum) |
+| `Scripts/build_tumkodlar.py` | `TumKodlar.sql` üretir |
+| `Scripts/build_er_diagram.py` | `ER_Diagram.svg` / `.html` üretir |
+| `Scripts/build_report.py` | `Project_Report.html` üretir (canlı veriden) |
+| `Scripts/run_reports.py` | 10 raporu SQL'iyle terminalde çalıştırır |
+| `Scripts/test_scenarios.py` | 20 test senaryosunu çalıştırır → `docs/test_results.json` |
+| `Scripts/smoke_test.py` | 70 kontrollük uçtan uca test |
+| `Scripts/verify.py` | 41 kontrollük gereksinim + bütünlük denetimi |
 
 ---
 
 ## Test
 
 ```bash
-# Uygulama akışı ve yetki kontrolleri (70 kontrol)
-.venv.nosync/bin/python scripts/smoke_test.py
-# → Sonuç: 70 geçti, 0 başarısız
-
 # Ödev gereksinimleri + veritabanı bütünlüğü (41 kontrol)
-.venv.nosync/bin/python scripts/verify.py
-# → Sonuç: 41 geçti, 0 başarısız
+.venv.nosync/bin/python Scripts/verify.py
+
+# Uygulama akışı ve yetki kontrolleri (70 kontrol)
+.venv.nosync/bin/python Scripts/smoke_test.py
+
+# Ödev test senaryoları (20 senaryo, arayüzde görünür)
+.venv.nosync/bin/python Scripts/test_scenarios.py
 ```
 
-`verify.py` ödevde istenen minimumları tek tek doğrular: 50+ ürün, 20 müşteri,
-5 kasiyer, yüzlerce sipariş, 1-1 / 1-N / N-N ilişkilerin kurulu olması, FK ihlali
-olmaması, negatif stok olmaması, fatura matematiğinin tutarlılığı, şifrelerin
-hash'lenmiş olması ve 10 raporun tamamının çalışması.
+Test sonuçları **Admin → Test senaryoları** ekranında beklenen/gerçekleşen
+sütunlarıyla listelenir.
 
 ---
 
-## Yapı
+## Veritabanı tasarımı
 
-```
-sql/
-  01_schema.sql          DDL: 19 tablo, 1 view, 3 trigger, indeksler
-  02_seed_reference.sql  Katalog: 57 ürün, 16 kategori, 6 tedarikçi, stoklar
-  03_reports.sql         10 raporlama sorgusu (yorumlu)
-scripts/
-  init_db.py             Veritabanını sıfırdan kurar
-  seed.py                Kullanıcı/hayvan/sipariş verisi üretir
-  run_reports.py         Raporları SQL'iyle terminalde gösterir
-  smoke_test.py          Uçtan uca test (70 kontrol)
-  verify.py              Ödev gereksinimleri + bütünlük doğrulaması (41 kontrol)
-app/
-  db.py                  Tek SQL erişim kapısı + query_log denetimi
-  auth.py                Giriş, kayıt, rol dekoratörleri
-  shop.py                Vitrin, sepet, sipariş, hayvan kayıtları
-  admin.py               Ürün, stok, sipariş, kullanıcı, rapor, SQL günlüğü
-  staff.py               Kasiyer POS + veteriner muayene
-  reports.py             10 rapor tanımı (SQL + başlık)
-  templates/             36 Jinja2 şablonu
-  static/                Bootstrap 5 + özel CSS
-docs/
-  ER.md                  ER diyagramı (Mermaid) ve tasarım dokümanı
-  RAPOR.md               Tasarım kararları, sorunlar ve çözümler
-data/vetcare.db          Üretilen veritabanı (git'e girmez)
-```
-
----
-
-## Veritabanı özeti
-
-**19 tablo · 1 view · 3 trigger · 5 N-N köprü tablosu**
+**20 tablo · 5 view · 3 trigger**
 
 | İlişki tipi | Nerede |
 |---|---|
@@ -121,49 +148,52 @@ data/vetcare.db          Üretilen veritabanı (git'e girmez)
 | **1-N** | `categories→products`, `users→pets`, `orders→order_items`, `sales→payments`, `branches→cashiers` … |
 | **N-N** | `users↔roles`, `orders↔products`, `products↔suppliers`, `products↔branches`, `prescriptions↔products` |
 
-Detaylı ER diyagramı: [docs/ER.md](docs/ER.md)
+Detaylı ER diyagramı: `ER_Diagram.pdf` · tasarım dokümanı: `docs/ER.md`
+
+### Para birimi
+
+Tüm parasal alanlar kuruş cinsinden `INTEGER` (44900 = 449,00 TL). `REAL` ile
+`0.1 + 0.2 = 0.30000000000000004` sorunu rapor toplamlarında kuruş farkına yol
+açar; tam sayı aritmetiği bunu ortadan kaldırır.
+
+### Stok tutarlılığı
+
+`order_items`'a her INSERT `trg_order_items_stock` trigger'ı ile şube stoğundan
+düşer; `inventory.quantity CHECK (quantity >= 0)` stok eksiye inerse işlemi
+reddeder. Yani "stoktan fazla satış" veritabanı düzeyinde imkânsızdır.
 
 ---
 
 ## 10 dakikalık demo akışı
 
-**1. Müşteri tarafı (2 dk)**
-`ayse.yilmaz@ornek.com` ile giriş → katalogda ara → sepete ekle →
-*Siparişi tamamla* → `/siparislerim` → kendi siparişleri.
-*"Başka müşterinin sipariş URL'sini elle girmeyi deneyin"* → 404.
-
-**2. Admin: ürün ve stok (2 dk)**
-`admin@vetcare.com` → *Ürünler* → yeni ürün ekle → fiyatı düzenle →
-*Stok* → kritik seviye filtresi → miktar güncelle (trigger ile `updated_at`).
-
-**3. Raporlar (3 dk)**
-*Raporlar* → R01 "Bu ay en çok satılan ürün" → **"Sorguyu göster"** panelini aç →
-SQL'i göster → R05 kategori raporu → R07 kritik stok → CSV indir.
-
-**4. SQL Günlüğü (2 dk) ← hocanın asıl istediği**
-*SQL Günlüğü* → az önce yapılan `INSERT`, `UPDATE`, `SELECT` kayıtları:
-kullanıcı, rol, sayfa etiketi, süre, etkilenen satır, **tam SQL + parametreler**.
-Filtre: tip = INSERT → ürün ekleme kaydını göster.
-
-> Demo ipucu: yönetici sayfalarının en altındaki **"Bu sayfada çalışan sorgular"**
-> düğmesine basın. O sayfa yüklenirken çalışan tüm SQL ifadeleri orada.
-> Rapor sayfalarında SQL paneli zaten açık gelir.
-
-**5. Terminal kanıtı (1 dk)**
-```bash
-python scripts/run_reports.py R01
-```
-Ekranda gördüğümüz rakamların aynı SQL'den geldiğini terminalde göster.
+1. **Müşteri (2 dk)** — Giriş → katalog → sepete ekle → siparişi tamamla →
+   `/siparislerim`. Başka müşterinin sipariş URL'sini deneyin → 404.
+2. **Admin ürün/stok (2 dk)** — Yeni ürün ekle (her şubede stok satırı oluşur) →
+   stok güncelle → kritik seviye filtresi.
+3. **SQL sorguları (2 dk)** — SQL sorguları → kapsama tablosu → S64 çalıştır
+   (sonuç + grafik) → S59 parametreli sorgu.
+4. **SQL günlüğü (2 dk)** — Yeni ürün ekleme kaydını INSERT filtresiyle göster:
+   kim, hangi sayfadan, ne kadar sürede, hangi parametrelerle.
+5. **Kalite (2 dk)** — İş kuralları tablosu → test senaryoları (20/20) →
+   `python Scripts/run_reports.py R01` ile terminal kanıtı.
 
 ---
 
-## Güvenlik kontrol listesi
+## Güvenlik
 
-- [x] Tüm sorgular parametreli (`?`), string birleştirme yok
-- [x] Şifreler scrypt hash (`generate_password_hash`)
-- [x] Rol bazlı yetkilendirme (`@role_required`)
-- [x] Sahiplik kontrolü (müşteri yalnızca kendi siparişini görür)
-- [x] Brute-force kilidi (5 deneme / 30 saniye)
-- [x] Şifre parametreleri SQL günlüğünde maskeli (`***`)
-- [x] XSS'e karşı Jinja2 autoescape
-- [ ] CSRF token (Flask-WTF ile eklenebilir — üretim için gerekli)
+- Tüm sorgular parametreli (`?`) — string birleştirme yok, `db.py` tek kapı
+- Şifreler scrypt hash, düz metin yok
+- Rol bazlı yetkilendirme (`@role_required`) ve sahiplik filtresi
+- 5 hatalı girişte 30 saniye kilit
+- SQL günlüğünde şifre parametreleri `***` maskeli
+- Jinja2 otomatik kaçış (XSS)
+- SQL injection ve yetki ihlali testleri otomatik (senaryo 11–14)
+
+---
+
+## Lisans ve kaynaklar
+
+- Kod: proje teslimi için yazıldı, MIT benzeri serbest kullanım
+- Irk verisi: [Dog CEO API](https://dog.ceo/dog-api/) — açık veri
+- İkonlar: Lucide (MIT)
+- Bootstrap 5 (MIT)

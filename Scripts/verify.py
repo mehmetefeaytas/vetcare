@@ -1,7 +1,7 @@
 """
 Veri ve şema doğrulama betiği.
 
-    python scripts/verify.py
+    python Scripts/verify.py
 
 Ödev gereksinimlerini tek tek kontrol eder ve raporlar:
   - minimum veri sayıları (50 ürün, 20 müşteri, 5 kasiyer, yüzlerce sipariş)
@@ -9,7 +9,7 @@ Veri ve şema doğrulama betiği.
   - veritabanı bütünlüğü (FK ihlali, negatif stok, tutarsız fatura)
   - şema nesneleri (tablo/view/trigger/indeks sayıları)
 
-Çıkış kodu 0 ise tüm kontroller geçti. `scripts/run_reports.py` gibi sunum
+Çıkış kodu 0 ise tüm kontroller geçti. `Scripts/run_reports.py` gibi sunum
 sırasında çalıştırılabilir.
 """
 from __future__ import annotations
@@ -17,10 +17,11 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import DB_PATH, bootstrap_path  # noqa: E402
 
-from app.config import DB_PATH      # noqa: E402
+bootstrap_path()
+
 from app.db import connect          # noqa: E402
 
 PASS, FAIL = 0, 0

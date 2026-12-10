@@ -1,0 +1,170 @@
+breed_key,species,name,size_class,source
+affenpinscher,Köpek,Affenpinscher,orta,dog.ceo API
+african/wild,Köpek,Wild African Wild Dog,orta,dog.ceo API
+airedale,Köpek,Airedale Terrier,orta,dog.ceo API
+akita,Köpek,Akita,buyuk,dog.ceo API
+appenzeller,Köpek,Appenzeller,orta,dog.ceo API
+australian/kelpie,Köpek,Kelpie Australian,orta,dog.ceo API
+australian/shepherd,Köpek,Shepherd Australian,orta,dog.ceo API
+bakharwal/indian,Köpek,Indian Bakharwal,orta,dog.ceo API
+basenji,Köpek,Basenji,orta,dog.ceo API
+beagle,Köpek,Beagle,orta,dog.ceo API
+bluetick,Köpek,Bluetick Coonhound,orta,dog.ceo API
+bolognese,Köpek,Bolognese,kucuk,dog.ceo API
+borzoi,Köpek,Borzoi,orta,dog.ceo API
+bouvier,Köpek,Bouvier des Flandres,orta,dog.ceo API
+boxer,Köpek,Boxer,orta,dog.ceo API
+brabancon,Köpek,Brabançon,orta,dog.ceo API
+briard,Köpek,Briard,orta,dog.ceo API
+buhund/norwegian,Köpek,Norwegian Buhund,orta,dog.ceo API
+bulldog/boston,Köpek,Boston Bulldog,orta,dog.ceo API
+bulldog/english,Köpek,English Bulldog,orta,dog.ceo API
+bulldog/french,Köpek,French Bulldog,orta,dog.ceo API
+bullterrier/staffordshire,Köpek,Staffordshire Bull Terrier,orta,dog.ceo API
+cattledog/australian,Köpek,Australian Cattle Dog,orta,dog.ceo API
+cavapoo,Köpek,Cavapoo,orta,dog.ceo API
+chihuahua,Köpek,Chihuahua,kucuk,dog.ceo API
+chinook,Köpek,Chinook,orta,dog.ceo API
+chippiparai/indian,Köpek,Indian Chippiparai,orta,dog.ceo API
+chow,Köpek,Chow Chow,orta,dog.ceo API
+clumber,Köpek,Clumber Spaniel,orta,dog.ceo API
+cockapoo,Köpek,Cockapoo,orta,dog.ceo API
+collie/border,Köpek,Border Collie,orta,dog.ceo API
+coonhound,Köpek,Coonhound,orta,dog.ceo API
+corgi/cardigan,Köpek,Cardigan Corgi,orta,dog.ceo API
+cotondetulear,Köpek,Coton de Tulear,orta,dog.ceo API
+dachshund,Köpek,Dachshund,kucuk,dog.ceo API
+dalmatian,Köpek,Dalmatian,orta,dog.ceo API
+dane/great,Köpek,Great Great Dane,buyuk,dog.ceo API
+danishswedish/farmdog,Köpek,Farmdog Danishswedish,orta,dog.ceo API
+deerhound/scottish,Köpek,Scottish Deerhound,orta,dog.ceo API
+dhole,Köpek,Dhole,orta,dog.ceo API
+dingo,Köpek,Dingo,orta,dog.ceo API
+doberman,Köpek,Doberman,buyuk,dog.ceo API
+elkhound/norwegian,Köpek,Norwegian Elkhound,orta,dog.ceo API
+entlebucher,Köpek,Entlebucher,orta,dog.ceo API
+eskimo,Köpek,American Eskimo,orta,dog.ceo API
+finnish/lapphund,Köpek,Lapphund Finnish,orta,dog.ceo API
+frise/bichon,Köpek,Bichon Frise,orta,dog.ceo API
+gaddi/indian,Köpek,Indian Gaddi,orta,dog.ceo API
+german/shepherd,Köpek,Shepherd German,orta,dog.ceo API
+greyhound/indian,Köpek,Indian Greyhound,orta,dog.ceo API
+greyhound/italian,Köpek,Italian Greyhound,orta,dog.ceo API
+groenendael,Köpek,Groenendael,orta,dog.ceo API
+havanese,Köpek,Havanese,kucuk,dog.ceo API
+hound/afghan,Köpek,Afghan Hound,orta,dog.ceo API
+hound/basset,Köpek,Basset Hound,orta,dog.ceo API
+hound/blood,Köpek,Blood Hound,orta,dog.ceo API
+hound/english,Köpek,English Hound,orta,dog.ceo API
+hound/ibizan,Köpek,Ibizan Hound,orta,dog.ceo API
+hound/plott,Köpek,Plott Hound,orta,dog.ceo API
+hound/walker,Köpek,Walker Hound,orta,dog.ceo API
+husky,Köpek,Husky,orta,dog.ceo API
+keeshond,Köpek,Keeshond,orta,dog.ceo API
+kelpie,Köpek,Kelpie,orta,dog.ceo API
+kombai,Köpek,Kombai,orta,dog.ceo API
+komondor,Köpek,Komondor,orta,dog.ceo API
+kuvasz,Köpek,Kuvasz,orta,dog.ceo API
+labradoodle,Köpek,Labradoodle,orta,dog.ceo API
+labrador,Köpek,Labrador Retriever,buyuk,dog.ceo API
+leonberg,Köpek,Leonberger,buyuk,dog.ceo API
+lhasa,Köpek,Lhasa Apso,orta,dog.ceo API
+lundehund/norwegian,Köpek,Norwegian Lundehund,orta,dog.ceo API
+malamute,Köpek,Alaskan Malamute,buyuk,dog.ceo API
+malinois,Köpek,Belgian Malinois,orta,dog.ceo API
+maltese,Köpek,Maltese,kucuk,dog.ceo API
+mastiff/bull,Köpek,Bull Mastiff,buyuk,dog.ceo API
+mastiff/english,Köpek,English Mastiff,buyuk,dog.ceo API
+mastiff/indian,Köpek,Indian Mastiff,buyuk,dog.ceo API
+mastiff/tibetan,Köpek,Tibetan Mastiff,buyuk,dog.ceo API
+mexicanhairless,Köpek,Mexican Hairless,orta,dog.ceo API
+mix,Köpek,Mixed Breed,orta,dog.ceo API
+mountain/bernese,Köpek,Bernese Mountain Dog,orta,dog.ceo API
+mountain/swiss,Köpek,Swiss Mountain Dog,orta,dog.ceo API
+mudhol/indian,Köpek,Indian Mudhol,orta,dog.ceo API
+mudi,Köpek,Mudi,orta,dog.ceo API
+newfoundland,Köpek,Newfoundland,buyuk,dog.ceo API
+otterhound,Köpek,Otterhound,orta,dog.ceo API
+ovcharka/caucasian,Köpek,Caucasian Ovcharka,orta,dog.ceo API
+papillon,Köpek,Papillon,kucuk,dog.ceo API
+pariah/indian,Köpek,Indian Pariah,orta,dog.ceo API
+pekinese,Köpek,Pekingese,kucuk,dog.ceo API
+pembroke,Köpek,Pembroke Welsh Corgi,orta,dog.ceo API
+pinscher/miniature,Köpek,Miniature Pinscher,orta,dog.ceo API
+pitbull,Köpek,Pit Bull,orta,dog.ceo API
+pointer/german,Köpek,German Pointer,orta,dog.ceo API
+pointer/germanlonghair,Köpek,Germanlonghair Pointer,orta,dog.ceo API
+pomeranian,Köpek,Pomeranian,kucuk,dog.ceo API
+poodle/medium,Köpek,Medium Poodle,orta,dog.ceo API
+poodle/miniature,Köpek,Miniature Poodle,orta,dog.ceo API
+poodle/standard,Köpek,Standard Poodle,orta,dog.ceo API
+poodle/toy,Köpek,Toy Poodle,orta,dog.ceo API
+pug,Köpek,Pug,kucuk,dog.ceo API
+puggle,Köpek,Puggle,orta,dog.ceo API
+pyrenees,Köpek,Pyrenean,buyuk,dog.ceo API
+rajapalayam/indian,Köpek,Indian Rajapalayam,orta,dog.ceo API
+redbone,Köpek,Redbone Coonhound,orta,dog.ceo API
+retriever/chesapeake,Köpek,Chesapeake Retriever,buyuk,dog.ceo API
+retriever/curly,Köpek,Curly Retriever,buyuk,dog.ceo API
+retriever/flatcoated,Köpek,Flatcoated Retriever,buyuk,dog.ceo API
+retriever/golden,Köpek,Golden Retriever,buyuk,dog.ceo API
+ridgeback/rhodesian,Köpek,Rhodesian Ridgeback,orta,dog.ceo API
+rottweiler,Köpek,Rottweiler,buyuk,dog.ceo API
+rough/collie,Köpek,Collie Rough,orta,dog.ceo API
+saluki,Köpek,Saluki,orta,dog.ceo API
+samoyed,Köpek,Samoyed,orta,dog.ceo API
+schipperke,Köpek,Schipperke,orta,dog.ceo API
+schnauzer/giant,Köpek,Giant Schnauzer,orta,dog.ceo API
+schnauzer/miniature,Köpek,Miniature Schnauzer,orta,dog.ceo API
+segugio/italian,Köpek,Italian Segugio,orta,dog.ceo API
+setter/english,Köpek,English Setter,orta,dog.ceo API
+setter/gordon,Köpek,Gordon Setter,orta,dog.ceo API
+setter/irish,Köpek,Irish Setter,orta,dog.ceo API
+sharpei,Köpek,Shar Pei,kucuk,dog.ceo API
+sheepdog/english,Köpek,English Sheepdog,orta,dog.ceo API
+sheepdog/indian,Köpek,Indian Sheepdog,orta,dog.ceo API
+sheepdog/shetland,Köpek,Shetland Sheepdog,orta,dog.ceo API
+shiba,Köpek,Shiba Inu,orta,dog.ceo API
+shihtzu,Köpek,Shih Tzu,orta,dog.ceo API
+spaniel/blenheim,Köpek,Blenheim Spaniel,orta,dog.ceo API
+spaniel/brittany,Köpek,Brittany Spaniel,orta,dog.ceo API
+spaniel/cocker,Köpek,Cocker Spaniel,orta,dog.ceo API
+spaniel/irish,Köpek,Irish Spaniel,orta,dog.ceo API
+spaniel/japanese,Köpek,Japanese Spaniel,orta,dog.ceo API
+spaniel/sussex,Köpek,Sussex Spaniel,orta,dog.ceo API
+spaniel/welsh,Köpek,Welsh Spaniel,orta,dog.ceo API
+spitz/indian,Köpek,Indian Spitz,orta,dog.ceo API
+spitz/japanese,Köpek,Japanese Spitz,orta,dog.ceo API
+springer/english,Köpek,English Springer,orta,dog.ceo API
+stbernard,Köpek,St. Bernard,buyuk,dog.ceo API
+terrier/american,Köpek,American Terrier,orta,dog.ceo API
+terrier/andalusian,Köpek,Andalusian Terrier,orta,dog.ceo API
+terrier/australian,Köpek,Australian Terrier,orta,dog.ceo API
+terrier/bedlington,Köpek,Bedlington Terrier,orta,dog.ceo API
+terrier/border,Köpek,Border Terrier,orta,dog.ceo API
+terrier/boston,Köpek,Boston Terrier,orta,dog.ceo API
+terrier/cairn,Köpek,Cairn Terrier,orta,dog.ceo API
+terrier/dandie,Köpek,Dandie Terrier,orta,dog.ceo API
+terrier/fox,Köpek,Fox Terrier,orta,dog.ceo API
+terrier/irish,Köpek,Irish Terrier,orta,dog.ceo API
+terrier/kerryblue,Köpek,Kerryblue Terrier,orta,dog.ceo API
+terrier/lakeland,Köpek,Lakeland Terrier,orta,dog.ceo API
+terrier/norfolk,Köpek,Norfolk Terrier,orta,dog.ceo API
+terrier/norwich,Köpek,Norwich Terrier,orta,dog.ceo API
+terrier/patterdale,Köpek,Patterdale Terrier,orta,dog.ceo API
+terrier/russell,Köpek,Russell Terrier,orta,dog.ceo API
+terrier/scottish,Köpek,Scottish Terrier,orta,dog.ceo API
+terrier/sealyham,Köpek,Sealyham Terrier,orta,dog.ceo API
+terrier/silky,Köpek,Silky Terrier,orta,dog.ceo API
+terrier/tibetan,Köpek,Tibetan Terrier,orta,dog.ceo API
+terrier/toy,Köpek,Toy Terrier,orta,dog.ceo API
+terrier/welsh,Köpek,Welsh Terrier,orta,dog.ceo API
+terrier/westhighland,Köpek,Westhighland Terrier,orta,dog.ceo API
+terrier/wheaten,Köpek,Wheaten Terrier,orta,dog.ceo API
+terrier/yorkshire,Köpek,Yorkshire Terrier,orta,dog.ceo API
+tervuren,Köpek,Tervuren,orta,dog.ceo API
+vizsla,Köpek,Vizsla,orta,dog.ceo API
+waterdog/spanish,Köpek,Spanish Water Dog,orta,dog.ceo API
+weimaraner,Köpek,Weimaraner,orta,dog.ceo API
+whippet,Köpek,Whippet,orta,dog.ceo API
+wolfhound/irish,Köpek,Irish Wolfhound,orta,dog.ceo API
