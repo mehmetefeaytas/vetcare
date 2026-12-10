@@ -24,7 +24,8 @@
               {{ row.technique }}
             </span>
             <span class="mono flex-shrink-0 {{ 'text-success' if row.ok else 'text-danger' }}"
-                  style="font-size:11px">{{ row.found }}/{{ row.required }}</span>
+                  style="font-size:11px;font-variant-numeric:tabular-nums">
+              {{ '%2d'|format(row.found) }}/{{ row.required }}</span>
           </div>
         </div>
       {% endfor %}
