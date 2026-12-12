@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:35:11",
+  "generated_at": "2026-12-12T13:27:28",
   "total": 20,
   "passed": 20,
   "failed": 0,
@@ -11,7 +11,7 @@
       "action": "Admin > Ürünler > Yeni ürün: benzersiz SKU ile kaydet",
       "expected": "Ürün kaydedilir, her şubede stok satırı oluşur",
       "check": "product_create",
-      "actual": "Ürün eklendi (id=60), 3/3 şubede stok satırı",
+      "actual": "Ürün eklendi (id=62), 3/3 şubede stok satırı",
       "ok": true,
       "status": "BAŞARILI"
     },
@@ -110,7 +110,7 @@
       "action": "R03 bu ayın satış özeti",
       "expected": "Satış adedi, ciro, ortalama sepet sayısal döner",
       "check": "report_monthly",
-      "actual": "Bu ay 41 satış, 64669 TL ciro",
+      "actual": "Bu ay 45 satış, 67009 TL ciro",
       "ok": true,
       "status": "BAŞARILI"
     },
@@ -176,7 +176,7 @@
       "action": "Müşteri olarak sepete ekle ve siparişi onayla",
       "expected": "orders + order_items + sales + payments yazılır, stok düşer",
       "check": "checkout_flow",
-      "actual": "Sipariş sayısı 18 → 19 (HTTP 302)",
+      "actual": "Sipariş sayısı 21 → 22 (HTTP 302)",
       "ok": true,
       "status": "BAŞARILI"
     },
@@ -187,7 +187,7 @@
       "action": "Kasiyer olarak kasadan satış tamamla",
       "expected": "POS kanallı sipariş ve fatura oluşur",
       "check": "pos_sale",
-      "actual": "POS sipariş sayısı 195 → 196 (ürün 19)",
+      "actual": "POS sipariş sayısı 197 → 198 (ürün 26)",
       "ok": true,
       "status": "BAŞARILI"
     },
@@ -198,7 +198,7 @@
       "action": "Admin sipariş durumunu COMPLETED yap",
       "expected": "Durum güncellenir, SQL günlüğüne yazılır",
       "check": "order_status_update",
-      "actual": "Durum COMPLETED → COMPLETED, UPDATE günlükte (2 kayıt)",
+      "actual": "Durum COMPLETED → COMPLETED, UPDATE günlükte (3 kayıt)",
       "ok": true,
       "status": "BAŞARILI"
     },

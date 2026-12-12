@@ -31,6 +31,7 @@ bootstrap_path()
 from app.business_rules import BUSINESS_RULES, TEST_SCENARIOS  # noqa: E402
 from app.db import connect                                      # noqa: E402
 from app.sql_queries import QUERIES, stats                      # noqa: E402
+import project_meta as meta                                      # noqa: E402
 
 OUTPUT = ROOT / "Project_Report.html"
 TEST_RESULTS = ROOT / "docs" / "test_results.json"
@@ -196,23 +197,30 @@ def build() -> None:
     sections: list[str] = []
 
     # ------------------------------------------------------------------ kapak
+    members_html = "<br>".join(esc(line) for line in meta.member_lines())
     sections.append(f"""
 <section class="cover">
   <div class="cover-band"></div>
   <div class="cover-body">
-    <div class="cover-eyebrow">Veritabanı Yönetim Sistemleri · Dönem Projesi</div>
-    <h1>VetCare</h1>
-    <h2>Veteriner Klinik &amp; Pet Shop<br>Satış ve Sipariş Yönetim Sistemi</h2>
+    <div class="cover-eyebrow">{meta.COURSE} · Dönem Projesi</div>
+    <h1>{meta.PROJECT_TITLE}</h1>
+    <h2>{meta.PROJECT_SUBTITLE}</h2>
     <p class="cover-lead">
       İlişkisel veritabanı tasarımı, {select_count + dml_count} SQL sorgusu,
       çok katmanlı web uygulaması ve canlı SQL sorgulama paneli içeren uçtan uca
       bir sistem.
     </p>
     <dl class="cover-meta">
+      <div style="grid-column: span 2">
+        <dt>Grup üyeleri</dt>
+        <dd>{members_html}</dd>
+      </div>
+      <div><dt>Ders</dt><dd>{meta.COURSE} · {meta.TERM}</dd></div>
+      <div><dt>Tarih</dt><dd>{now:%d.%m.%Y}</dd></div>
       <div><dt>DBMS</dt><dd>SQLite 3 (standart SQL)</dd></div>
       <div><dt>Backend</dt><dd>Python 3.12 + Flask 3</dd></div>
-      <div><dt>Frontend</dt><dd>Jinja2 + Bootstrap 5 + sunucu tarafı SVG</dd></div>
-      <div><dt>Tarih</dt><dd>{now:%d.%m.%Y}</dd></div>
+      <div style="grid-column: span 2"><dt>GitHub</dt>
+        <dd class="mono" style="font-size:9pt">{meta.GITHUB_URL}</dd></div>
     </dl>
     <div class="cover-stats">
       <div><span>{len(table_counts)}</span><small>tablo</small></div>
@@ -789,10 +797,17 @@ ORDER BY adet DESC;</pre>
         <code>datetime('now')</code> → <code>now()</code>.</li>
   </ul>
 
-  <h3>9.3 Görev dağılımı</h3>
+  <h3>9.3 Grup üyeleri ve görev dağılımı</h3>
+  <p>
+    Proje iki kişilik grup halinde yürütüldü. Aşağıdaki tablo, her üyenin
+    üstlendiği sorumlulukları gösterir; her iki üye de veritabanı tasarımına,
+    SQL sorgularına ve uygulamaya hâkimdir.
+  </p>
   <table class="data">
     <thead><tr><th>Alan</th><th>Sorumluluk</th></tr></thead>
     <tbody>
+      <tr><td><strong>Grup üyeleri</strong></td>
+          <td>{members_html}</td></tr>
       <tr><td>Veritabanı tasarımı</td>
           <td>İhtiyaç analizi, ER diyagramı, 20 tablonun DDL'i, kısıtlar,
               normalizasyon, indeksleme</td></tr>
