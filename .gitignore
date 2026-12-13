@@ -34,5 +34,6 @@ Thumbs.db
 # Geçici
 *.png
 !Data/*.png
+!docs/screenshots/*.png
 exports/*.csv
 .vercel
