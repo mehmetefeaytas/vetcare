@@ -14,6 +14,8 @@ __pycache__/
 db/*.db
 db/*.db-wal
 db/*.db-shm
+# Vercel'in git'ten deploy edilebilmesi için tohum veritabanı repoda tutulur
+!db/vetcare.db
 *.sqlite
 *.sqlite3
 
