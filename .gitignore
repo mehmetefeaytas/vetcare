@@ -33,3 +33,4 @@ Thumbs.db
 *.png
 !Data/*.png
 exports/*.csv
+.vercel

@@ -28,7 +28,7 @@ GROUP_BLOCK = """## Grup üyeleri
 
 **Ders:** {course} · {term}
 **GitHub:** {github}
-**Canlı uygulama:** http://127.0.0.1:5001 (yerel demo)
+**Canlı uygulama:** {live}
 """
 
 
@@ -47,6 +47,7 @@ def build_block() -> str:
         course=meta.COURSE,
         term=meta.TERM,
         github=meta.GITHUB_URL,
+        live=getattr(meta, "LIVE_URL", "—"),
     )
 
 

@@ -255,6 +255,8 @@ def build() -> None:
       <div><dt>Backend</dt><dd>Python 3.12 + Flask 3</dd></div>
       <div style="grid-column: span 2"><dt>GitHub</dt>
         <dd class="mono" style="font-size:9pt">{meta.GITHUB_URL}</dd></div>
+      <div style="grid-column: span 2"><dt>Canlı uygulama</dt>
+        <dd class="mono" style="font-size:9pt">{getattr(meta, "LIVE_URL", "—")}</dd></div>
     </dl>
     <div class="cover-stats">
       <div><span>{len(table_counts)}</span><small>tablo</small></div>
@@ -944,6 +946,8 @@ ORDER BY adet DESC;</pre>
       <tr><td class="mono">Scripts/</td>
           <td>Veri toplama, seed, test, doküman üretim betikleri</td></tr>
       <tr><td class="mono">Database.bak</td><td>Veritabanı yedeği (SQLite)</td></tr>
+      <tr><td class="mono">Canlı uygulama</td>
+          <td class="mono">{getattr(meta, "LIVE_URL", "—")}</td></tr>
     </tbody>
   </table>
   <p class="muted">

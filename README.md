@@ -12,7 +12,7 @@ içeren uçtan uca bir sistem.
 
 **Ders:** Veritabanı Yönetim Sistemleri · 2026 Güz
 **GitHub:** https://github.com/mehmetefeaytas/vetcare
-**Canlı uygulama:** http://127.0.0.1:5001 (yerel demo)
+**Canlı uygulama:** https://vetcare-delta-lemon.vercel.app
 
 > Yukarıdaki grup üyeleri ve GitHub adresi `Scripts/project_meta.py` dosyasından
 > gelir; oradan güncelleyip `Scripts/build_report.py` ile raporu yeniden üretin.

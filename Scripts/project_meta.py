@@ -26,6 +26,9 @@ GROUP_MEMBERS = [
 #: GitHub repository bağlantısı (teslimde doldurulmalı)
 GITHUB_URL = "https://github.com/mehmetefeaytas/vetcare"
 
+#: Canlı uygulama adresi (Vercel dağıtımı)
+LIVE_URL = "https://vetcare-delta-lemon.vercel.app"
+
 #: Öğretim elemanı (kapakta gösterilir, isteğe bağlı)
 INSTRUCTOR = "—"
 
