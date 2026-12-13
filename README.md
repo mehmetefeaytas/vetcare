@@ -106,6 +106,29 @@ Tüm görüntüler `docs/screenshots/` altındadır ve çalışan uygulamadan al
 
 ---
 
+## Dağıtım (Vercel)
+
+Canlı adres: **https://vetcare-delta-lemon.vercel.app**
+
+```bash
+vercel --prod --name vetcare
+```
+
+**Nasıl çalışıyor:** `api/index.py` WSGI giriş noktasıdır. Vercel'de dosya
+sistemi salt-okunur olduğu için paketlenmiş `db/vetcare.db` ilk çalıştırmada
+`/tmp`'ye kopyalanır (`vercel.json` → `includeFiles`).
+
+> ⚠️ **Demo sınırı:** `/tmp` her sunucu örneğine özeldir; yeni bir örnek
+> (cold start) başladığında veritabanı tohum verisiyle sıfırlanır. Yani canlıda
+> yapılan ekleme/güncellemeler kalıcı değildir. Bu, ders demosu için kabul
+> edilebilir; kalıcı veri gerekiyorsa yönetilen PostgreSQL'e geçilmelidir.
+
+**Kalıcı veri istenirse:** Render'da ücretli plan + persistent disk, ya da
+Vercel Marketplace üzerinden Neon Postgres. PostgreSQL'e geçişte değişecek
+SQL yerleri `docs/ER.md` §10'da listelenmiştir.
+
+---
+
 ## Demo hesapları
 
 Tüm hesapların şifresi: **`Vetcare123!`**
