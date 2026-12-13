@@ -1174,11 +1174,13 @@ DELETE FROM order_items WHERE id = ?;
 -- trg_order_items_stock_back trigger'ı stoğu geri ekler
 """, kind="DML", screen="Yönetim > Sipariş detayı"),
 
-    q(87, "DELETE — sepet satırını çıkarma",
-      "Sepetten ürün çıkarıldığında oturum sepeti güncellenir.",
-      "DELETE (oturum verisi)", "DELETE", """
-DELETE FROM cart_items WHERE session_id = ? AND product_id = ?
-""", kind="DML", screen="Mağaza > Sepet"),
+    q(87, "DELETE — ürünü bir şubeden çıkarma",
+      "Şube stok listesinden bir ürünün kaydı kaldırılır (şube kapanışı / "
+      "ürün çıkarma). orders/order_items geçmişi etkilenmez (ON DELETE CASCADE "
+      "yalnızca bu köprü satırını siler).",
+      "DELETE, WHERE", "DELETE", """
+DELETE FROM inventory WHERE product_id = ? AND branch_id = ?
+""", kind="DML", screen="Yönetim > Stok (ürün çıkarma)"),
 
     q(88, "DELETE — süresi geçmiş SQL günlüğü",
       "query_log arşivleme: 90 günden eski denetim kayıtları temizlenir.",

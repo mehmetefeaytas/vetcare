@@ -4,6 +4,20 @@ Veritabanı Yönetim Sistemleri dönem projesi. İlişkisel veritabanı tasarım
 88 SQL sorgusu, çok katmanlı web uygulaması ve **canlı SQL sorgulama paneli**
 içeren uçtan uca bir sistem.
 
+## Grup üyeleri
+
+| Üye | Öğrenci no |
+|---|---|
+| Ad Soyad 1 | — |
+| Ad Soyad 2 | — |
+
+**Ders:** Veritabanı Yönetim Sistemleri · 2026 Güz
+**GitHub:** https://github.com/kullanici/vetcare
+**Canlı uygulama:** http://127.0.0.1:5001 (yerel demo)
+
+> Yukarıdaki grup üyeleri ve GitHub adresi `Scripts/project_meta.py` dosyasından
+> gelir; oradan güncelleyip `Scripts/build_report.py` ile raporu yeniden üretin.
+
 | | |
 |---|---|
 | **Proje adı** | VetCare — Veteriner Klinik & Pet Shop Satış ve Sipariş Yönetim Sistemi |
@@ -12,7 +26,7 @@ içeren uçtan uca bir sistem.
 | **Frontend** | Jinja2 + Bootstrap 5 + sunucu tarafı SVG grafikler |
 | **Şema** | 20 tablo · 5 view · 3 trigger · 20+ indeks |
 | **SQL** | 73 SELECT + 15 INSERT/UPDATE/DELETE |
-| **Veri** | 2.894 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
+| **Veri** | 2.742 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
 
 ---
 
@@ -56,8 +70,40 @@ uv pip install --python .venv.nosync/bin/python flask
 
 > **Tek komut alternatifi:** veritabanını `TumKodlar.sql` ile de kurabilirsiniz:
 > ```bash
-> sqlite3 data/vetcare.db < TumKodlar.sql
+> sqlite3 db/vetcare.db < TumKodlar.sql
 > ```
+
+---
+
+---
+
+## Ekran görüntüleri
+
+| Yönetim paneli | SQL sorgulama paneli |
+|---|---|
+| ![Panel](docs/screenshots/01-dashboard.png) | ![SQL paneli](docs/screenshots/02-sql-panel.png) |
+
+| Sorgu detayı + grafik | SQL günlüğü |
+|---|---|
+| ![Sorgu detayı](docs/screenshots/03-sql-query-detail.png) | ![SQL günlüğü](docs/screenshots/07-sql-log.png) |
+
+| Ürünler | Stok |
+|---|---|
+| ![Ürünler](docs/screenshots/04-products.png) | ![Stok](docs/screenshots/05-inventory.png) |
+
+| Siparişler | İş kuralları |
+|---|---|
+| ![Siparişler](docs/screenshots/06-orders.png) | ![İş kuralları](docs/screenshots/08-business-rules.png) |
+
+| Test senaryoları | Mağaza |
+|---|---|
+| ![Testler](docs/screenshots/09-tests.png) | ![Mağaza](docs/screenshots/10-storefront.png) |
+
+| Ürün detayı | Giriş |
+|---|---|
+| ![Ürün detayı](docs/screenshots/11-product-detail.png) | ![Giriş](docs/screenshots/13-login.png) |
+
+Tüm görüntüler `docs/screenshots/` altındadır ve çalışan uygulamadan alınmıştır.
 
 ---
 

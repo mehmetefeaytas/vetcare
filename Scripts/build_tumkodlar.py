@@ -248,7 +248,11 @@ def build() -> None:
 --  Teknik  : {item['technique']}
 --  Ekran   : {item['screen']}
 -- -----------------------------------------------------------------------------""")
-        parts.append(item["sql"] + ";")
+        # DML şablonları parametre (?) içerir; dosya doğrudan çalıştırıldığında
+        # hata vermemeleri için yorum içine alınır. Gerçek çalıştırma ilgili
+        # yönetim ekranından yapılır (parametreler uygulama tarafından bağlanır).
+        for line in item["sql"].splitlines():
+            parts.append(f"--   {line}")
         parts.append("")
 
     parts.append("""

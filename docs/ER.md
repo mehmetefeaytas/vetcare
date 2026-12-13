@@ -226,7 +226,7 @@ erDiagram
 
 ## 3. Tablolar ve ilişki tipleri
 
-**Toplam 19 tablo + 1 view + 3 trigger.** (Ödevde istenen alt sınır 6–8.)
+**Toplam 20 tablo + 5 view + 3 trigger.** (Ödevde istenen alt sınır 10 tablo.)
 
 ### 3.1 1-1 ilişkiler
 

@@ -152,7 +152,41 @@ CSS = """
   ol.refs { font-size: 9pt; color: #4b5563; }
   ol.refs li { margin-bottom: 5pt; }
   .muted { color: #9ca3af; font-size: 8.5pt; }
+  figure {
+    margin: 0 0 12pt; page-break-inside: avoid;
+  }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid #e2e8f0; border-radius: 6pt;
+    box-shadow: 0 1pt 4pt rgba(16,24,40,.06);
+  }
+  figcaption {
+    font-size: 8.5pt; color: #6b7280; margin-top: 4pt; text-align: center;
+  }
+  .img-missing {
+    padding: 20pt; text-align: center; color: #9ca3af; font-size: 9pt;
+    border: 1px dashed #e2e8f0; border-radius: 6pt;
+  }
+  .screen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
 """
+
+
+
+def _img_tag(filename: str, caption: str, width: str = "100%") -> str:
+    """docs/screenshots altındaki PNG'yi base64 data-URI olarak gömer.
+
+    Rapor tek dosya (PDF) kalsın diye görseller base64 olarak çevrilir;
+    harici dosya bağımlılığı olmaz.
+    """
+    import base64 as _b64
+    path = ROOT / "docs" / "screenshots" / filename
+    if not path.exists():
+        return (f'<figure><div class="img-missing">Ekran görüntüsü '
+                f'bulunamadı: {filename}</div></figure>')
+    data = _b64.b64encode(path.read_bytes()).decode("ascii")
+    return (f'<figure><img src="data:image/png;base64,{data}" '
+            f'style="width:{width}" alt="{esc(caption)}">'
+            f'<figcaption>{esc(caption)}</figcaption></figure>')
 
 
 def build() -> None:
@@ -631,7 +665,7 @@ ORDER BY adet DESC;</pre>
 """)
 
     # ------------------------------------------- 7. web uygulaması
-    sections.append("""
+    sections.append(f"""
 <section>
   <h2><span class="num">7</span> Web uygulaması ve görselleştirme</h2>
 
@@ -664,7 +698,59 @@ ORDER BY adet DESC;</pre>
     </tbody>
   </table>
 
-  <h3>7.2 Dashboard: KPI ve grafikler</h3>
+  <h3>7.2 Ekran görüntüleri</h3>
+  <p>
+    Aşağıdaki görüntüler çalışan uygulamadan alınmıştır; tüm veriler canlı
+    veritabanından gelir.
+  </p>
+  <figure>
+    {_img_tag("01-dashboard.png", "Yönetim paneli — 5 KPI, 5 grafik tipi, son siparişler, kritik stok")}
+    <figcaption>Şekil 1. Yönetim paneli: KPI kartları, alan grafiği (son 14 gün),
+    halka grafik (ödeme dağılımı), yatay/dikey çubuk, histogram.</figcaption>
+  </figure>
+  <figure>
+    {_img_tag("02-sql-panel.png", "SQL sorgulama paneli — 88 sorgu ve teknik kapsama tablosu")}
+    <figcaption>Şekil 2. SQL sorgulama paneli: 21 teknik için istenen/bulunan sayı,
+    numaralı sorgu listesi, her satırda "Kodu gör / Çalıştır".</figcaption>
+  </figure>
+  <figure>
+    {_img_tag("03-sql-query-detail.png", "Sorgu detayı — kod, sonuç tablosu ve otomatik grafik")}
+    <figcaption>Şekil 3. Sorgu detayı (S64): SQL kodu, sonuç tablosu, kayıt sayısı
+    ve sonuçtan üretilen yatay çubuk grafik.</figcaption>
+  </figure>
+  <div class="screen-grid">
+    <figure>{_img_tag("04-products.png", "Ürün yönetimi")}
+      <figcaption>Şekil 4. Ürün listesi ve CRUD işlemleri.</figcaption></figure>
+    <figure>{_img_tag("05-inventory.png", "Stok yönetimi")}
+      <figcaption>Şekil 5. Şube bazlı stok ve kritik seviye.</figcaption></figure>
+  </div>
+  <figure>
+    {_img_tag("06-orders.png", "Siparişler — filtreleme ve durum")}
+    <figcaption>Şekil 6. Sipariş listesi: durum/kanal/arama filtresi, sayfalama.</figcaption>
+  </figure>
+  <figure>
+    {_img_tag("07-sql-log.png", "SQL günlüğü — çalışan her ifadenin denetim kaydı")}
+    <figcaption>Şekil 7. SQL günlüğü: kullanıcı, rol, sayfa, süre, tam SQL ve
+    bağlanan parametreler.</figcaption>
+  </figure>
+  <div class="screen-grid">
+    <figure>{_img_tag("08-business-rules.png", "İş kuralları")}
+      <figcaption>Şekil 8. 15 iş kuralı ve uygulandığı yer.</figcaption></figure>
+    <figure>{_img_tag("09-tests.png", "Test senaryoları")}
+      <figcaption>Şekil 9. 20 test senaryosu, beklenen/gerçekleşen/sonuç.</figcaption></figure>
+  </div>
+  <figure>
+    {_img_tag("10-storefront.png", "Müşteri mağazası — katalog ve kategori filtresi")}
+    <figcaption>Şekil 10. Müşteri vitrini: arama, kategori filtreleri, ürün kartları.</figcaption>
+  </figure>
+  <div class="screen-grid">
+    <figure>{_img_tag("11-product-detail.png", "Ürün detayı")}
+      <figcaption>Şekil 11. Ürün detayı ve şube stoğu.</figcaption></figure>
+    <figure>{_img_tag("13-login.png", "Giriş ekranı")}
+      <figcaption>Şekil 12. Giriş ekranı ve demo hesapları.</figcaption></figure>
+  </div>
+
+  <h3>7.3 Dashboard: KPI ve grafikler</h3>
   <p>
     Panelde <strong>5 KPI</strong> (bugünkü ciro, aylık ciro, aylık satış adedi,
     kritik stok, bekleyen sipariş) ve <strong>5 farklı grafik tipi</strong>
@@ -692,7 +778,7 @@ ORDER BY adet DESC;</pre>
     ayın yalnızca bugüne kadarki günlerini toplar.
   </div>
 
-  <h3>7.3 SQL sorgulama paneli</h3>
+  <h3>7.4 SQL sorgulama paneli</h3>
   <p>
     Ödev 9.3'ün istediği ekran: her sorgu için numara, ad, amaç, SQL tekniği,
     kod, çalıştırma butonu, parametre girişleri, sonuç tablosu ve kayıt sayısı.
@@ -709,7 +795,7 @@ ORDER BY adet DESC;</pre>
         gösterilir, panelden çalıştırılamaz.</li>
   </ul>
 
-  <h3>7.4 Dinamik filtreleme</h3>
+  <h3>7.5 Dinamik filtreleme</h3>
   <p>
     Tarih aralığı, fiyat aralığı, kategori, müşteri adı, sipariş durumu ve kanal
     filtreleri hem mağazada hem SQL panelinde kullanılabilir. Tüm kullanıcı

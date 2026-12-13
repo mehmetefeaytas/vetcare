@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:36:56",
+  "generated_at": "2026-12-13T21:07:52",
   "total": 20,
   "passed": 20,
   "failed": 0,
@@ -110,7 +110,7 @@
       "action": "R03 bu ayın satış özeti",
       "expected": "Satış adedi, ciro, ortalama sepet sayısal döner",
       "check": "report_monthly",
-      "actual": "Bu ay 39 satış, 64965 TL ciro",
+      "actual": "Bu ay 42 satış, 73672 TL ciro",
       "ok": true,
       "status": "BAŞARILI"
     },
