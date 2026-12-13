@@ -20,12 +20,11 @@ PROJECT_SUBTITLE = "Veteriner Klinik & Pet Shop<br>Satış ve Sipariş Yönetim 
 #: Grup üyeleri — ödev 2 kişilik grup istiyor.
 #: Her üye: ad soyad ve (varsa) öğrenci numarası.
 GROUP_MEMBERS = [
-    {"name": "Ad Soyad 1", "student_no": "—"},
-    {"name": "Ad Soyad 2", "student_no": "—"},
+    {"name": "Mehmet Efe Aytaş", "student_no": "—"},
 ]
 
 #: GitHub repository bağlantısı (teslimde doldurulmalı)
-GITHUB_URL = "https://github.com/kullanici/vetcare"
+GITHUB_URL = "https://github.com/mehmetefeaytas/vetcare"
 
 #: Öğretim elemanı (kapakta gösterilir, isteğe bağlı)
 INSTRUCTOR = "—"

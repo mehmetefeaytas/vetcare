@@ -8,11 +8,10 @@ içeren uçtan uca bir sistem.
 
 | Üye | Öğrenci no |
 |---|---|
-| Ad Soyad 1 | — |
-| Ad Soyad 2 | — |
+| Mehmet Efe Aytaş | — |
 
 **Ders:** Veritabanı Yönetim Sistemleri · 2026 Güz
-**GitHub:** https://github.com/kullanici/vetcare
+**GitHub:** https://github.com/mehmetefeaytas/vetcare
 **Canlı uygulama:** http://127.0.0.1:5001 (yerel demo)
 
 > Yukarıdaki grup üyeleri ve GitHub adresi `Scripts/project_meta.py` dosyasından

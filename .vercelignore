@@ -1,0 +1,25 @@
+# Sanal ortam ve önbellek (deploy'a girmemeli)
+.venv.nosync/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Üretilen rapor/diyagram kaynakları (uygulama bunları çalıştırmaz)
+Project_Report.html
+Project_Report.pdf
+ER_Diagram.html
+ER_Diagram.svg
+ER_Diagram.pdf
+docs/screenshots/
+docs/test_results.json
+
+# Veritabanı: db/vetcare.db includeFiles ile açıkça ekleniyor, diğerleri hariç
+Database.bak
+db/*.db-wal
+db/*.db-shm
+
+# Yerel geçici dosyalar
+*.png
+!docs/screenshots/*.png
+.DS_Store
