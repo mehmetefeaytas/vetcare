@@ -25,7 +25,7 @@ içeren uçtan uca bir sistem.
 | **Frontend** | Jinja2 + Bootstrap 5 + sunucu tarafı SVG grafikler |
 | **Şema** | 20 tablo · 5 view · 3 trigger · 20+ indeks |
 | **SQL** | 73 SELECT + 15 INSERT/UPDATE/DELETE |
-| **Veri** | 2.742 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
+| **Veri** | 2.726 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
 
 ---
 
