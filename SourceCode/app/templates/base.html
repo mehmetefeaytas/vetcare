@@ -22,6 +22,8 @@
   </footer>
 {% endblock %}
 
+{% block floating %}{% endblock %}
+
 <div class="flash-area">
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}

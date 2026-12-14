@@ -1,84 +1,118 @@
 {% extends 'base.html' %}
 {% from 'partials/icons.html' import icon %}
 {% from 'partials/macros.html' import category_icon %}
-{% block title %}Mağaza{% endblock %}
+{% block title %}VetCare{% endblock %}
 
 {% block content %}
 
-{# ------------------------------------------------------------------ HERO #}
+{# --------------------------------------------------------------- HERO #}
 <section class="hero mb-4">
   <div class="row align-items-center g-4">
     <div class="col-lg-7">
-      <span class="hero-eyebrow">
-        {{ icon('stethoscope', 13) }} Klinik + pet shop, tek platformda
-      </span>
-      <h1 class="hero-title">Dostunuzun sağlığı ve<br>alışverişi bir arada.</h1>
+      <span class="hero-eyebrow">{{ icon('stethoscope', 13) }} Klinik &amp; Pet Shop tek çatı altında</span>
+      <h1 class="hero-title">
+        Dostunuzun sağlığı<br>ve alışverişi <em>bir arada</em>.
+      </h1>
       <p class="hero-text">
-        57 ürünlük katalog, şube bazlı canlı stok, reçeteli ilaç takibi ve aşı
-        geçmişi. Siparişinizi verin, aynı gün hazırlayalım.
+        Muayeneden mamaya, aşıdan oyuncağa: 57 ürünlük katalog, şube bazlı canlı
+        stok, reçeteli ilaç takibi ve aşı geçmişi tek panelde.
+        Veteriner hekimlerimiz ve mağaza ekibimiz yanınızda.
       </p>
       <div class="d-flex flex-wrap gap-2">
-        <a href="#urunler" class="btn btn-brand">Ürünlere göz at {{ icon('arrow-right', 14) }}</a>
+        <a href="#urunler" class="btn btn-light">
+          Ürünlere göz at {{ icon('arrow-right', 14) }}
+        </a>
         {% if not current_user %}
-          <a href="{{ url_for('auth.login') }}" class="btn btn-light border">Müşteri girişi</a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-ghost">Müşteri girişi</a>
         {% else %}
-          <a href="{{ url_for('shop.my_orders') }}" class="btn btn-light border">Siparişlerim</a>
+          <a href="{{ url_for('shop.my_orders') }}" class="btn btn-ghost">Siparişlerim</a>
         {% endif %}
       </div>
 
-      <div class="d-flex flex-wrap gap-4 mt-4 pt-1">
-        {% for value, label in [('57', 'ürün'), ('3', 'şube'), ('%100', 'orijinal ürün')] %}
-          <div>
-            <div class="fw-semibold num" style="font-size:18px;letter-spacing:-.02em">{{ value }}</div>
-            <div class="text-muted" style="font-size:12px">{{ label }}</div>
+      <div class="hero-stats">
+        <div>
+          <div class="hs-value">57</div>
+          <div class="hs-label">ürün çeşidi</div>
+        </div>
+        <div>
+          <div class="hs-value">3</div>
+          <div class="hs-label">şube</div>
+        </div>
+        <div>
+          <div class="hs-value">%100</div>
+          <div class="hs-label">orijinal ürün</div>
+        </div>
+        <div>
+          <div class="hs-value">4</div>
+          <div class="hs-label">veteriner hekim</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5 d-none d-lg-block">
+      {# Atakent tarzı: sağda "kart" yığını — hizmet kutucukları #}
+      <div class="hero-cards">
+        {% for ic, title, text in [
+            ('stethoscope', 'Muayene & aşı', 'Randevulu, aynı gün'),
+            ('pill', 'Reçeteli ilaç', 'Hekim kontrolünde'),
+            ('calendar', 'Aşı hatırlatma', 'Takvim takibi')
+        ] %}
+          <div class="hero-card">
+            <span class="hc-icon">{{ icon(ic, 18) }}</span>
+            <div>
+              <div class="hc-title">{{ title }}</div>
+              <div class="hc-text">{{ text }}</div>
+            </div>
           </div>
         {% endfor %}
       </div>
     </div>
-    <div class="col-lg-5 d-none d-lg-flex justify-content-end align-items-center gap-4">
-      {% for ic, sz in [('paw', 88), ('bone', 58), ('bird', 42)] %}
-        <span style="color:var(--accent);opacity:{{ '0.26' if not loop.first else '0.18' }}">{{ icon(ic, sz) }}</span>
-      {% endfor %}
+  </div>
+</section>
+
+{# ---------------------------------------------------------- KATEGORİLER #}
+<section class="mb-4">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Kategoriler</h2>
+      <p class="section-sub">İhtiyacınıza göre hızlıca daraltın</p>
     </div>
+    <a class="small d-none d-md-inline-flex align-items-center gap-1"
+       href="{{ url_for('shop.index') }}">Tümü {{ icon('arrow-right', 12) }}</a>
+  </div>
+
+  <div class="row g-2 g-md-3">
+    {% for c in categories if not c['parent_id'] %}
+      <div class="col-4 col-md-3 col-xl-2">
+        <a class="category-tile" href="{{ url_for('shop.index', kategori=c['id'], q=q) }}">
+          <span class="ct-icon">{{ category_icon(c['name'], 22) }}</span>
+          <span class="ct-name">{{ c['name'] }}</span>
+          <span class="ct-count">{{ c['product_count'] }} ürün</span>
+        </a>
+      </div>
+    {% endfor %}
   </div>
 </section>
 
 {# ------------------------------------------------------------- KATALOG #}
 <section id="urunler">
-  <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+  <div class="section-head">
     <div>
-      <h2 class="mb-1" style="font-size:17px;font-weight:650">Ürün kataloğu</h2>
-      <div class="text-muted" style="font-size:12.5px">
-        {{ total }} ürün{% if q %} · “{{ q }}” için sonuçlar{% endif %}
-      </div>
+      <h2 class="section-title">{{ 'Arama sonuçları' if q else 'Öne çıkan ürünler' }}</h2>
+      <p class="section-sub">
+        {{ total }} ürün{% if q %} · “{{ q }}”{% endif %}
+        {% if category_id %} · seçili kategori{% endif %}
+      </p>
     </div>
-
-    <form class="d-flex gap-2" method="get" action="{{ url_for('shop.index') }}" role="search">
+    <form class="d-none d-lg-flex gap-2" method="get" action="{{ url_for('shop.index') }}" role="search">
       {% if category_id %}<input type="hidden" name="kategori" value="{{ category_id }}">{% endif %}
-      <div class="position-relative">
-        <span class="position-absolute d-flex align-items-center" style="left:10px;top:50%;transform:translateY(-50%);color:var(--muted-2)">
-          {{ icon('search', 14) }}
-        </span>
-        <input type="search" class="form-control ps-4" name="q" value="{{ q }}"
-               placeholder="Ürün adı veya stok kodu" style="min-width:240px" aria-label="Ürün ara">
-      </div>
+      <input class="form-control" name="q" value="{{ q }}" placeholder="Ürün adı veya stok kodu"
+             style="min-width:220px;border-radius:999px" aria-label="Ürün ara">
       <button class="btn btn-brand" type="submit">Ara</button>
       {% if q or category_id %}
-        <a class="btn btn-light border" href="{{ url_for('shop.index') }}">Temizle</a>
+        <a class="btn btn-soft" href="{{ url_for('shop.index') }}">Temizle</a>
       {% endif %}
     </form>
-  </div>
-
-  <div class="chip-row mb-3">
-    <a class="chip {{ 'active' if not category_id }}" href="{{ url_for('shop.index', q=q) }}">
-      Tümü <span class="n">{{ all_count }}</span>
-    </a>
-    {% for c in categories if not c['parent_id'] %}
-      <a class="chip {{ 'active' if category_id == c['id'] }}"
-         href="{{ url_for('shop.index', kategori=c['id'], q=q) }}">
-        {{ c['name'] }} <span class="n">{{ c['product_count'] }}</span>
-      </a>
-    {% endfor %}
   </div>
 
   {% if products %}
@@ -87,8 +121,8 @@
         <div class="col-6 col-md-4 col-xl-3">
           <div class="product-card">
             <a href="{{ url_for('shop.product_detail', product_id=p['id']) }}"
-               class="product-thumb text-decoration-none" style="color:var(--accent)">
-              {{ category_icon(p['category_name'], 28) }}
+               class="product-thumb text-decoration-none">
+              {{ category_icon(p['category_name'], 34) }}
             </a>
             <div class="product-body">
               <div class="d-flex justify-content-between align-items-start gap-2">
@@ -98,14 +132,12 @@
                   <span class="badge badge-rx flex-shrink-0">Rx</span>
                 {% endif %}
               </div>
-              <div class="product-meta">
-                {{ p['category_name'] }} · <span class="mono">{{ p['sku'] }}</span>
-              </div>
+              <div class="product-meta">{{ p['category_name'] }} · <span class="mono">{{ p['sku'] }}</span></div>
               <div class="product-meta">
                 {% if p['stock'] > 0 %}
-                  <span style="color:var(--ok)">{{ p['stock'] }} stokta</span>
+                  <span style="color:var(--ok)">● {{ p['stock'] }} stokta</span>
                 {% else %}
-                  <span style="color:var(--danger)">tükendi</span>
+                  <span style="color:var(--danger)">● tükendi</span>
                 {% endif %}
               </div>
 
@@ -119,11 +151,11 @@
                     <input type="hidden" name="product_id" value="{{ p['id'] }}">
                     <input type="hidden" name="next" value="{{ request.full_path }}">
                     <button class="btn btn-sm btn-brand" type="submit" aria-label="Sepete ekle">
-                      {{ icon('plus', 14) }}
+                      {{ icon('cart', 14) }}
                     </button>
                   </form>
                 {% else %}
-                  <button class="btn btn-sm btn-light border" disabled>Tükendi</button>
+                  <button class="btn btn-sm btn-soft" disabled>Tükendi</button>
                 {% endif %}
               </div>
             </div>
@@ -136,31 +168,29 @@
       <span class="icon-empty">{{ icon('search', 18) }}</span>
       <div class="fw-semibold" style="color:var(--ink-2)">Aramanıza uygun ürün bulunamadı</div>
       <div style="font-size:12.5px">Farklı bir kelime deneyin veya filtreleri temizleyin.</div>
-      <a class="btn btn-sm btn-light border mt-3" href="{{ url_for('shop.index') }}">Filtreleri temizle</a>
+      <a class="btn btn-sm btn-soft mt-3" href="{{ url_for('shop.index') }}">Filtreleri temizle</a>
     </div>
   {% endif %}
 </section>
 
 {% include 'partials/pagination.html' %}
 
-{# ------------------------------------------------------------ GÜVEN ŞERİDİ #}
-<section class="row g-3 mt-2">
-  {% for ic, title, text in [
-      ('shield', 'Orijinal ürün', 'Tüm ürünler yetkili tedarikçilerden temin edilir.'),
-      ('stethoscope', 'Veteriner desteği', 'Reçeteli ilaçlar hekim kontrolünden geçer.'),
-      ('truck', 'Mağazadan teslim', 'Siparişiniz seçtiğiniz şubede hazırlanır.')
-  ] %}
-    <div class="col-md-4">
-      <div class="card-vet h-100">
-        <div class="card-body d-flex gap-3">
-          <span class="stat-icon flex-shrink-0">{{ icon(ic, 15) }}</span>
-          <div>
-            <div class="fw-semibold" style="font-size:13px">{{ title }}</div>
-            <div class="text-muted" style="font-size:12px">{{ text }}</div>
-          </div>
+{# --------------------------------------------------------- GÜVEN ŞERİDİ #}
+<section class="mt-4">
+  <div class="trust-strip">
+    {% for ic, title, text in [
+        ('shield', 'Orijinal ürün garantisi', 'Tüm ürünler yetkili tedarikçilerden temin edilir.'),
+        ('stethoscope', 'Veteriner hekim desteği', 'Reçeteli ilaçlar hekim kontrolünden geçer.'),
+        ('store', 'Mağazadan hızlı teslim', 'Siparişiniz seçtiğiniz şubede hazırlanır.')
+    ] %}
+      <div class="trust-item">
+        <span class="ti-icon">{{ icon(ic, 18) }}</span>
+        <div>
+          <div class="fw-semibold" style="font-size:13.5px">{{ title }}</div>
+          <div class="text-muted" style="font-size:12px">{{ text }}</div>
         </div>
       </div>
-    </div>
-  {% endfor %}
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}

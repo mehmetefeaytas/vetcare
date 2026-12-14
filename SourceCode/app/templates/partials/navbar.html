@@ -1,34 +1,39 @@
 {% from 'partials/icons.html' import icon %}
-<nav class="navbar-vet">
-  <div class="container d-flex align-items-center gap-1">
 
-    <a class="brand me-3" href="{{ url_for('shop.index') }}">
-      <span class="brand-mark">{{ icon('paw', 17) }}</span>
-      <span>VetCare</span>
+{#- Üst şerit: Atakent tarzı iletişim/randevu bilgisi -#}
+<div class="utility-bar d-none d-md-block">
+  <div class="container">
+    <span class="u-item">{{ icon('clock', 13) }} Hafta içi 09:00–20:00 · Cumartesi 10:00–18:00</span>
+    <span class="sep"></span>
+    <a class="u-item" href="tel:+902163451201">{{ icon('stethoscope', 13) }} 0216 345 12 01</a>
+    <span class="sep"></span>
+    <span class="u-item">Şube: Kadıköy · Beşiktaş · Ataşehir</span>
+    <span class="ms-auto u-item" style="color:#a1a1aa">
+      {{ icon('shield', 13) }} 256-bit SSL ile güvenli ödeme
+    </span>
+  </div>
+</div>
+
+<nav class="navbar-vet">
+  <div class="container nav-inner">
+
+    <a class="brand" href="{{ url_for('shop.index') }}">
+      <span class="brand-mark">{{ icon('paw', 19) }}</span>
+      <span>VetCare<small>Veteriner &amp; Pet Shop</small></span>
     </a>
 
-    <div class="d-none d-lg-flex align-items-center gap-1">
-      <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.index' }}" href="{{ url_for('shop.index') }}">Mağaza</a>
-      {% if current_user and 'customer' in current_roles %}
-        <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.my_orders' }}" href="{{ url_for('shop.my_orders') }}">Siparişlerim</a>
-        <a class="nav-link-vet {{ 'active' if request.endpoint == 'shop.my_pets' }}" href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a>
-      {% endif %}
-      {% if current_user and 'admin' in current_roles %}
-        <a class="nav-link-vet" href="{{ url_for('admin.dashboard') }}">Yönetim</a>
-      {% endif %}
-      {% if current_user and 'cashier' in current_roles %}
-        <a class="nav-link-vet" href="{{ url_for('staff.pos') }}">Kasa</a>
-      {% endif %}
-      {% if current_user and 'vet' in current_roles %}
-        <a class="nav-link-vet" href="{{ url_for('staff.vet_appointments') }}">Randevular</a>
-      {% endif %}
-    </div>
+    <form class="nav-search d-none d-lg-block" method="get" action="{{ url_for('shop.index') }}" role="search">
+      <input type="search" name="q" value="{{ request.args.get('q', '') }}"
+             placeholder="Ürün, marka veya kategori ara…" aria-label="Ürün ara">
+      <button type="submit" aria-label="Ara">{{ icon('search', 15) }}</button>
+    </form>
 
-    <div class="ms-auto d-flex align-items-center gap-2">
-      <a class="btn btn-sm btn-soft" href="{{ url_for('shop.cart') }}">
+    <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
+      <a class="btn btn-sm btn-soft position-relative" href="{{ url_for('shop.cart') }}">
         {{ icon('cart', 15) }}
-        <span class="d-none d-sm-inline">Sepet</span>
-        {% if cart_count %}<span class="badge badge-soft ms-1">{{ cart_count }}</span>{% endif %}
+        <span class="d-none d-sm-inline">Sepetim</span>
+        {% if cart_count %}<span class="badge rounded-pill ms-1"
+          style="background:var(--accent);color:#fff;font-size:10.5px">{{ cart_count }}</span>{% endif %}
       </a>
 
       {% if current_user %}
@@ -66,9 +71,47 @@
           </ul>
         </div>
       {% else %}
-        <a class="btn btn-sm btn-soft" href="{{ url_for('auth.login') }}">Giriş</a>
-        <a class="btn btn-sm btn-brand" href="{{ url_for('auth.register') }}">Kayıt ol</a>
+        <a class="btn btn-sm btn-soft d-none d-sm-inline-flex" href="{{ url_for('auth.login') }}">
+          {{ icon('user', 14) }} Giriş
+        </a>
+        <a class="btn btn-sm btn-brand" href="{{ url_for('auth.register') }}">Üye ol</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {#- Ana menü şeridi -#}
+  <div class="subnav d-none d-lg-block">
+    <div class="container">
+      <a class="{{ 'active' if request.endpoint == 'shop.index' and not request.args.get('kategori') }}"
+         href="{{ url_for('shop.index') }}">Tüm ürünler</a>
+      {% if categories is defined %}
+        {% for c in categories if not c['parent_id'] %}
+          <a class="{{ 'active' if request.args.get('kategori')|int == c['id'] }}"
+             href="{{ url_for('shop.index', kategori=c['id']) }}">{{ c['name'] }}</a>
+        {% endfor %}
+      {% endif %}
+      {% if current_user and 'customer' in current_roles %}
+        <a href="{{ url_for('shop.my_orders') }}">Siparişlerim</a>
+        <a href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a>
+      {% endif %}
+      {% if current_user and 'admin' in current_roles %}
+        <a href="{{ url_for('admin.dashboard') }}">Yönetim paneli</a>
+      {% endif %}
+      {% if current_user and 'cashier' in current_roles %}
+        <a href="{{ url_for('staff.pos') }}">Kasa</a>
+      {% endif %}
+      {% if current_user and 'vet' in current_roles %}
+        <a href="{{ url_for('staff.vet_appointments') }}">Randevular</a>
       {% endif %}
     </div>
   </div>
 </nav>
+
+{#- Mobil arama (menü şeridinde yer yok) -#}
+<div class="container d-lg-none py-2">
+  <form class="nav-search" method="get" action="{{ url_for('shop.index') }}" role="search" style="max-width:none">
+    <input type="search" name="q" value="{{ request.args.get('q', '') }}"
+           placeholder="Ürün ara…" aria-label="Ürün ara">
+    <button type="submit" aria-label="Ara">{{ icon('search', 15) }}</button>
+  </form>
+</div>

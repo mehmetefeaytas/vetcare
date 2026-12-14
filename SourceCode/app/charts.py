@@ -38,8 +38,8 @@ CHART_SPECS: dict[int, dict] = {
     70: {"type": "histogram", "label": 3, "value": None, "title": "Eksik stok miktarı dağılımı"},
 }
 
-PALETTE = ["#0f766e", "#0ea5e9", "#8b5cf6", "#f59e0b", "#ef4444",
-           "#10b981", "#6366f1", "#ec4899", "#14b8a6", "#f97316"]
+PALETTE = ["#e01e2b", "#52525b", "#f97316", "#a1a1aa", "#fb7185",
+           "#3f3f46", "#f59e0b", "#71717a", "#fca5a5", "#27272a"]
 
 
 def _fmt(value) -> str:
@@ -113,8 +113,8 @@ def _line_chart(pairs, *, area: bool, width=680, height=260) -> str:
 
     parts = [f'<svg viewBox="0 0 {width} {height}" class="chart-svg" role="img">',
              '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">'
-             '<stop offset="0%" stop-color="#0f766e" stop-opacity=".18"/>'
-             '<stop offset="100%" stop-color="#0f766e" stop-opacity="0"/></linearGradient></defs>']
+             '<stop offset="0%" stop-color="#e01e2b" stop-opacity=".18"/>'
+             '<stop offset="100%" stop-color="#e01e2b" stop-opacity="0"/></linearGradient></defs>']
 
     for frac in (0, 0.5, 1):
         y = pad_t + plot_h * (1 - frac)
@@ -125,14 +125,14 @@ def _line_chart(pairs, *, area: bool, width=680, height=260) -> str:
 
     if area:
         parts.append(f'<path d="{area_path}" fill="url(#ag)"/>')
-    parts.append(f'<path d="{path}" fill="none" stroke="#0f766e" stroke-width="2" '
+    parts.append(f'<path d="{path}" fill="none" stroke="#e01e2b" stroke-width="2" '
                  f'stroke-linejoin="round"/>')
 
     for i, (x, y, label, value) in enumerate(pts):
         r = 4 if i == len(pts) - 1 else 3
-        fill = "#0f766e" if i == len(pts) - 1 else "#fff"
+        fill = "#e01e2b" if i == len(pts) - 1 else "#fff"
         parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" '
-                     f'stroke="#0f766e" stroke-width="2"><title>{label}: {_fmt(value)}</title></circle>')
+                     f'stroke="#e01e2b" stroke-width="2"><title>{label}: {_fmt(value)}</title></circle>')
         if len(pts) <= 12:
             parts.append(f'<text x="{x:.1f}" y="{height - 10}" text-anchor="middle" '
                          f'fill="#9ca3af" font-size="10">{label[:8]}</text>')
@@ -166,7 +166,7 @@ def _bar_chart(pairs, *, width=680, height=260) -> str:
         x = pad_l + slot * i + (slot - bar_w) / 2
         y = pad_t + plot_h - h
         parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{max(h, 2):.1f}" '
-                     f'rx="3" fill="#0f766e"><title>{label}: {_fmt(value)}</title></rect>')
+                     f'rx="3" fill="#e01e2b"><title>{label}: {_fmt(value)}</title></rect>')
         parts.append(f'<text x="{x + bar_w / 2:.1f}" y="{y - 5:.1f}" text-anchor="middle" '
                      f'fill="#6b7280" font-size="9.5">{_fmt(value)}</text>')
         short = label[:10] + "…" if len(label) > 11 else label
@@ -198,9 +198,9 @@ def _hbar_chart(pairs, *, width=680) -> str:
         parts.append(f'<rect x="{label_w}" y="{y}" width="{bar_area}" height="{row_h}" '
                      f'rx="4" fill="#f3f6f6"/>')
         parts.append(f'<rect x="{label_w}" y="{y}" width="{w:.1f}" height="{row_h}" rx="4" '
-                     f'fill="#0f766e"><title>{label}: {_fmt(value)}</title></rect>')
+                     f'fill="#e01e2b"><title>{label}: {_fmt(value)}</title></rect>')
         parts.append(f'<text x="{label_w + bar_area + 8}" y="{y + row_h / 2 + 4:.1f}" '
-                     f'fill="#0f766e" font-size="11" font-weight="600">{_fmt(value)}</text>')
+                     f'fill="#e01e2b" font-size="11" font-weight="600">{_fmt(value)}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -291,7 +291,7 @@ def _histogram_chart(pairs, *, width=680, height=260, bins=8) -> str:
         x = pad_l + slot * i + (slot - bar_w) / 2
         y = pad_t + plot_h - h
         parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{max(h, 1):.1f}" '
-                     f'rx="2" fill="#0ea5e9"><title>{count} kayıt</title></rect>')
+                     f'rx="2" fill="#e01e2b" opacity=".85"><title>{count} kayıt</title></rect>')
         lo_edge = lo + step * i
         parts.append(f'<text x="{x + bar_w / 2:.1f}" y="{height - 24}" text-anchor="middle" '
                      f'fill="#9ca3af" font-size="9">{_fmt(lo_edge)}</text>')

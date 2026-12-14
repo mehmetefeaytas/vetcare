@@ -129,7 +129,16 @@ def create_app() -> Flask:
     @app.context_processor
     def inject_globals():
         cart = session.get("cart") or {}
+        # Üst menüdeki kategori şeridi tüm sayfalarda görünsün (16 satır, ucuz).
+        try:
+            nav_categories = db.fetch_all(
+                """SELECT id, name FROM categories
+                    WHERE parent_id IS NULL ORDER BY id""",
+                page="nav.categories")
+        except Exception:
+            nav_categories = []
         return {
+            "categories": nav_categories,
             "current_user": g.get("user"),
             "current_roles": g.get("roles", []),
             "cart_count": sum(int(q) for q in cart.values()),  # toplam ürün adedi
