@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}Randevu al{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <h1 class="mb-1" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Randevu al</h1>
+  <div class="text-muted" style="font-size:12.5px">
+    Muayene için şube, hekim ve saat seçin. Kayıt
+    <code class="mono" style="font-size:11px">appointments</code> tablosuna yazılır.
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="post" class="card-vet">
+      <div class="card-header">{{ icon('stethoscope', 14) }} Randevu bilgileri</div>
+      <div class="card-body">
+        {% if not pets %}
+          <div class="alert alert-warning mb-3" style="font-size:12.5px">
+            Randevu alabilmek için önce bir hayvan kaydı oluşturmalısınız.
+          </div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="pet_id">Hayvan</label>
+            <select class="form-select" id="pet_id" name="pet_id" required>
+              {% for p in pets %}
+                <option value="{{ p['id'] }}">{{ p['name'] }} — {{ p['species'] }}{% if p['breed'] %} ({{ p['breed'] }}){% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="branch_id">Şube</label>
+            <select class="form-select" id="branch_id" name="branch_id" required>
+              {% for b in branches %}
+                <option value="{{ b['id'] }}">{{ b['name'] }}{% if b['district'] %} — {{ b['district'] }}{% endif %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="vet_id">Veteriner</label>
+            <select class="form-select" id="vet_id" name="vet_id" required>
+              {% for v in vets %}
+                <option value="{{ v['id'] }}">{{ v['full_name'] }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="reason">Muayene nedeni</label>
+            <input class="form-control" id="reason" name="reason" required
+                   minlength="5" maxlength="120" placeholder="Örn. yıllık aşı kontrolü">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="date">Tarih</label>
+            <input type="date" class="form-control" id="date" name="date" required
+                   min="{{ today }}" max="{{ max_date }}" value="{{ today }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="time">Saat</label>
+            <select class="form-select" id="time" name="time" required>
+              {% for h in range(9, 20) %}
+                {% for m in [0, 30] %}
+                  <option value="{{ '%02d:%02d'|format(h, m) }}">{{ '%02d:%02d'|format(h, m) }}</option>
+                {% endfor %}
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-brand w-100 mt-3" type="submit"
+                {% if not pets %}disabled{% endif %}>
+          {{ icon('check', 14) }} Randevuyu oluştur
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-vet mb-3">
+      <div class="card-header">{{ icon('clock', 14) }} Çalışma saatleri</div>
+      <div class="card-body">
+        <dl class="row small mb-0">
+          <dt class="col-5 text-muted fw-normal">Pazartesi–Cuma</dt>
+          <dd class="col-7">09:00 – 20:00</dd>
+          <dt class="col-5 text-muted fw-normal">Cumartesi</dt>
+          <dd class="col-7">10:00 – 18:00</dd>
+          <dt class="col-5 text-muted fw-normal">Pazar</dt>
+          <dd class="col-7 text-danger">Kapalı</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card-vet">
+      <div class="card-header">{{ icon('shield', 14) }} Randevu kuralları</div>
+      <div class="card-body">
+        <ul class="small text-muted mb-0 ps-3" style="line-height:1.7">
+          <li>Geçmiş tarihe randevu alınamaz.</li>
+          <li>Aynı hekim aynı saatte iki randevu alamaz.</li>
+          <li>Yalnızca kendi hayvanınız adına randevu alabilirsiniz.</li>
+          <li>Planlanmış randevu iptal edilebilir veya ertelenebilir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

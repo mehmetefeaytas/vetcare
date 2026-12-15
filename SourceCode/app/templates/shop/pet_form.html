@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}{{ pet['name'] }} — düzenle{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <h1 class="mb-1" style="font-size:19px;font-weight:660;letter-spacing:-.02em">{{ pet['name'] }} — kaydı düzenle</h1>
+  <div class="text-muted" style="font-size:12.5px">
+    Değişiklikler <code class="mono" style="font-size:11px">pets</code> tablosuna
+    <code class="mono" style="font-size:11px">UPDATE</code> ile yazılır.
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="post" class="card-vet">
+      <div class="card-header">{{ icon('pencil', 14) }} Hayvan bilgileri</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="name">Ad</label>
+            <input class="form-control" id="name" name="name" required maxlength="60"
+                   value="{{ pet['name'] }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="species">Tür</label>
+            <select class="form-select" id="species" name="species">
+              {% for s in ['Kedi', 'Köpek', 'Kuş', 'Tavşan', 'Diğer'] %}
+                <option value="{{ s }}" {{ 'selected' if pet['species'] == s }}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="breed">Irk</label>
+            <input class="form-control" id="breed" name="breed" maxlength="60"
+                   value="{{ pet['breed'] or '' }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="microchip_no">Mikroçip no</label>
+            <input class="form-control mono" id="microchip_no" name="microchip_no"
+                   maxlength="20" value="{{ pet['microchip_no'] or '' }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="birth_date">Doğum tarihi</label>
+            <input type="date" class="form-control" id="birth_date" name="birth_date"
+                   value="{{ pet['birth_date'] or '' }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="weight_kg">Kilo (kg)</label>
+            <input type="number" step="0.1" min="0.1" class="form-control num"
+                   id="weight_kg" name="weight_kg" value="{{ pet['weight_kg'] or '' }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="gender">Cinsiyet</label>
+            <select class="form-select" id="gender" name="gender">
+              <option value="" {{ 'selected' if not pet['gender'] }}>Belirtilmedi</option>
+              <option value="E" {{ 'selected' if pet['gender'] == 'E' }}>Erkek</option>
+              <option value="D" {{ 'selected' if pet['gender'] == 'D' }}>Dişi</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="notes">Not</label>
+            <textarea class="form-control" id="notes" name="notes" rows="3">{{ pet['notes'] or '' }}</textarea>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-brand" type="submit">{{ icon('check', 14) }} Güncelle</button>
+          <a class="btn btn-soft" href="{{ url_for('shop.my_pets') }}">Vazgeç</a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-vet">
+      <div class="card-header">{{ icon('calendar', 14) }} Randevu</div>
+      <div class="card-body">
+        <div class="text-muted small mb-3">
+          Muayene randevusunu ayrı ekrandan oluşturursunuz; buradaki kayıt
+          randevu formunda seçilebilir olur.
+        </div>
+        <a class="btn btn-soft w-100" href="{{ url_for('shop.appointment_new') }}">
+          {{ icon('plus', 14) }} Randevu al
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1007,7 +1007,7 @@ INSERT INTO "pets" ("id", "owner_id", "name", "species", "breed", "breed_id", "b
 INSERT INTO "pets" ("id", "owner_id", "name", "species", "breed", "breed_id", "birth_date", "weight_kg", "gender", "microchip_no", "notes", "created_at") VALUES (24, 13, 'Tosun', 'Köpek', 'Husky', NULL, '2024-04-09', 19.0, 'D', '900297018781', NULL, '2026-12-14 05:39:38');
 INSERT INTO "pets" ("id", "owner_id", "name", "species", "breed", "breed_id", "birth_date", "weight_kg", "gender", "microchip_no", "notes", "created_at") VALUES (25, 14, 'Maviş', 'Kuş', 'Muhabbet Kuşu', NULL, '2021-03-21', 36.8, 'E', '900575808013', NULL, '2026-12-14 05:39:38');
 
--- appointments: 86 satır
+-- appointments: 87 satır
 INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (1, 1, 4, 3, '2026-10-05 08:39:38', 'COMPLETED', 'Yıllık genel kontrol', 'Sağlıklı, aşı takvimi güncellendi', NULL, 35000);
 INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (2, 1, 3, 2, '2026-11-23 02:39:38', 'COMPLETED', 'Kulak enfeksiyonu şüphesi', 'Gastroenterit', NULL, 75000);
 INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (3, 1, 2, 1, '2025-11-07 03:39:38', 'COMPLETED', 'Diş taşı temizliği', 'Hafif üst solunum yolu enfeksiyonu', NULL, 75000);
@@ -1094,6 +1094,7 @@ INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at
 INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (84, 24, 3, 1, '2026-06-09 08:39:38', 'COMPLETED', 'Aşı uygulaması', 'Aşı takvimi uygulandı', NULL, 45000);
 INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (85, 24, 3, 2, '2026-12-25 09:39:38', 'SCHEDULED', 'Kusma ve ishal', NULL, NULL, 0);
 INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (86, 25, 4, 2, '2026-08-14 06:39:38', 'COMPLETED', 'Kısırlaştırma öncesi muayene', 'Hafif üst solunum yolu enfeksiyonu', NULL, 45000);
+INSERT INTO "appointments" ("id", "pet_id", "vet_id", "branch_id", "scheduled_at", "status", "reason", "diagnosis", "notes", "fee_kurus") VALUES (87, 1, 2, 1, '2027-01-25 15:30:00', 'SCHEDULED', 'Yıllık aşı kontrolü', NULL, NULL, 0);
 
 -- prescriptions: 62 satır
 INSERT INTO "prescriptions" ("id", "appointment_id", "issued_at", "notes") VALUES (1, 1, '2026-10-05 08:39:38', 'Reçete e-reçete sistemine işlendi');
@@ -1247,7 +1248,7 @@ INSERT INTO "prescription_items" ("id", "prescription_id", "product_id", "dose",
 INSERT INTO "prescription_items" ("id", "prescription_id", "product_id", "dose", "quantity") VALUES (85, 61, 26, 'Günde 2 kez', 1);
 INSERT INTO "prescription_items" ("id", "prescription_id", "product_id", "dose", "quantity") VALUES (86, 62, 31, 'Tek doz', 1);
 
--- orders: 322 satır
+-- orders: 336 satır
 INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (1, 'SIP-20261115-0001', 20, 2, NULL, 'ONLINE', 'COMPLETED', '2026-11-15 16:13:38', NULL);
 INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (2, 'SIP-20261206-0002', 13, 2, 5, 'POS', 'COMPLETED', '2026-12-06 19:11:38', NULL);
 INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (3, 'SIP-20260708-0003', 24, 3, NULL, 'ONLINE', 'PENDING', '2026-07-08 01:06:38', NULL);
@@ -1570,8 +1571,22 @@ INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id"
 INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (320, 'SIP-20261212-0320', 14, 3, NULL, 'ONLINE', 'COMPLETED', '2026-12-12 02:50:38', NULL);
 INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (321, 'SIP-20261214-00321-436378', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-14 05:39:53', NULL);
 INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (322, 'POS-20261214-00322', 10, 1, 1, 'POS', 'COMPLETED', '2026-12-14 08:39:53', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (323, 'SIP-20261214-00323-918720', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-14 05:43:34', 'demo sipariş');
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (324, 'POS-20261214-00324', 11, 1, 1, 'POS', 'COMPLETED', '2026-12-14 08:43:35', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (325, 'SIP-20261214-00325-694373', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-14 19:21:55', 'demo sipariş');
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (326, 'POS-20261214-00326', 11, 1, 1, 'POS', 'COMPLETED', '2026-12-14 22:22:11', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (327, 'SIP-20261214-00327-840334', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-14 19:22:16', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (328, 'POS-20261214-00328', 10, 1, 1, 'POS', 'COMPLETED', '2026-12-14 22:22:16', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (329, 'SIP-20261215-00329-429923', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-15 12:05:40', 'demo sipariş');
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (330, 'POS-20261215-00330', 11, 1, 1, 'POS', 'COMPLETED', '2026-12-15 15:05:40', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (331, 'SIP-20261215-00331-398338', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-15 12:05:42', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (332, 'POS-20261215-00332', 10, 1, 1, 'POS', 'COMPLETED', '2026-12-15 15:05:42', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (333, 'SIP-20261215-00333-906105', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-15 20:38:29', 'demo sipariş');
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (334, 'POS-20261215-00334', 11, 1, 1, 'POS', 'COMPLETED', '2026-12-15 23:38:43', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (335, 'SIP-20261215-00335-686618', 10, 1, NULL, 'ONLINE', 'PAID', '2026-12-15 20:38:46', NULL);
+INSERT INTO "orders" ("id", "order_no", "customer_id", "branch_id", "cashier_id", "channel", "status", "order_date", "notes") VALUES (336, 'POS-20261215-00336', 10, 1, 1, 'POS', 'COMPLETED', '2026-12-15 23:38:46', NULL);
 
--- order_items: 965 satır
+-- order_items: 979 satır
 INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (1, 1, 5, 3, 39900);
 INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (2, 1, 10, 3, 45900);
 INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (3, 1, 49, 3, 15900);
@@ -2537,8 +2552,22 @@ INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_pri
 INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (963, 320, 50, 1, 24900);
 INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (964, 321, 1, 1, 44900);
 INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (965, 322, 26, 1, 31900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (966, 323, 1, 1, 44900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (967, 324, 2, 2, 64900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (968, 325, 1, 1, 44900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (969, 326, 2, 2, 64900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (970, 327, 1, 1, 44900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (971, 328, 19, 1, 14900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (972, 329, 1, 1, 24500);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (973, 330, 2, 2, 64900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (974, 331, 1, 1, 24500);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (975, 332, 26, 1, 31900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (976, 333, 1, 1, 24500);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (977, 334, 2, 2, 64900);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (978, 335, 1, 1, 24500);
+INSERT INTO "order_items" ("id", "order_id", "product_id", "quantity", "unit_price_kurus") VALUES (979, 336, 12, 1, 61900);
 
--- sales: 281 satır
+-- sales: 295 satır
 INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (1, 1, 'FTR-2026-000001', '2026-11-15 16:13:38', 370900, 0, 370900);
 INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (2, 2, 'FTR-2026-000002', '2026-12-06 19:11:38', 124500, 0, 124500);
 INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (3, 4, 'FTR-2026-000003', '2026-11-07 15:51:38', 211100, 0, 211100);
@@ -2820,8 +2849,22 @@ INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kuru
 INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (279, 320, 'FTR-2026-000279', '2026-12-12 02:50:38', 210600, 0, 210600);
 INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (280, 321, 'FTR-20261214-000280-436685', '2026-12-14 05:39:53', 44900, 0, 44900);
 INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (281, 322, 'POSF-20261214083953487181-0281', '2026-12-14 08:39:53', 31900, 0, 31900);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (282, 323, 'FTR-20261214-000282-919029', '2026-12-14 05:43:34', 44900, 0, 44900);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (283, 324, 'POSF-20261214084335206095-0283', '2026-12-14 08:43:35', 129800, 500, 129300);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (284, 325, 'FTR-20261214-000284-695135', '2026-12-14 19:21:55', 44900, 0, 44900);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (285, 326, 'POSF-20261214222211861204-0285', '2026-12-14 22:22:11', 129800, 500, 129300);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (286, 327, 'FTR-20261214-000286-840676', '2026-12-14 19:22:16', 44900, 0, 44900);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (287, 328, 'POSF-20261214222216892894-0287', '2026-12-14 22:22:16', 14900, 0, 14900);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (288, 329, 'FTR-20261215-000288-430915', '2026-12-15 12:05:40', 24500, 0, 24500);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (289, 330, 'POSF-20261215150540737548-0289', '2026-12-15 15:05:40', 129800, 500, 129300);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (290, 331, 'FTR-20261215-000290-398657', '2026-12-15 12:05:42', 24500, 0, 24500);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (291, 332, 'POSF-20261215150542448155-0291', '2026-12-15 15:05:42', 31900, 0, 31900);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (292, 333, 'FTR-20261215-000292-907352', '2026-12-15 20:38:29', 24500, 0, 24500);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (293, 334, 'POSF-20261215233843165654-0293', '2026-12-15 23:38:43', 129800, 500, 129300);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (294, 335, 'FTR-20261215-000294-686908', '2026-12-15 20:38:46', 24500, 0, 24500);
+INSERT INTO "sales" ("id", "order_id", "invoice_no", "sale_date", "subtotal_kurus", "discount_kurus", "total_kurus") VALUES (295, 336, 'POSF-20261215233846734859-0295', '2026-12-15 23:38:46', 61900, 0, 61900);
 
--- payments: 339 satır
+-- payments: 353 satır
 INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (1, 1, 'CARD', 370900, '2026-11-15 16:13:38', 'TEK');
 INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (2, 2, 'CARD', 124500, '2026-12-06 19:11:38', 'TEK');
 INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (3, 3, 'CASH', 211100, '2026-11-07 15:51:38', 'TEK');
@@ -3161,6 +3204,20 @@ INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "r
 INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (337, 279, 'CARD', 210600, '2026-12-12 02:50:38', 'TEK');
 INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (338, 280, 'CARD', 44900, '2026-12-14 05:39:53', 'ONLINE-ODEME');
 INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (339, 281, 'CASH', 31900, '2026-12-14 05:39:53', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (340, 282, 'CARD', 44900, '2026-12-14 05:43:34', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (341, 283, 'CASH', 129300, '2026-12-14 05:43:35', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (342, 284, 'CARD', 44900, '2026-12-14 19:21:55', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (343, 285, 'CASH', 129300, '2026-12-14 19:22:11', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (344, 286, 'CARD', 44900, '2026-12-14 19:22:16', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (345, 287, 'CASH', 14900, '2026-12-14 19:22:16', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (346, 288, 'CARD', 24500, '2026-12-15 12:05:40', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (347, 289, 'CASH', 129300, '2026-12-15 12:05:40', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (348, 290, 'CARD', 24500, '2026-12-15 12:05:42', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (349, 291, 'CASH', 31900, '2026-12-15 12:05:42', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (350, 292, 'CARD', 24500, '2026-12-15 20:38:29', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (351, 293, 'CASH', 129300, '2026-12-15 20:38:43', 'KASA-KS-1000');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (352, 294, 'CARD', 24500, '2026-12-15 20:38:46', 'ONLINE-ODEME');
+INSERT INTO "payments" ("id", "sale_id", "method", "amount_kurus", "paid_at", "reference") VALUES (353, 295, 'CASH', 61900, '2026-12-15 20:38:46', 'KASA-KS-1000');
 
 -- Trigger'ları geri yükle (uygulama çalışırken stok düşürecek)
 CREATE TRIGGER trg_order_items_stock
@@ -3188,12 +3245,12 @@ END;
 UPDATE sqlite_sequence SET seq = 29 WHERE name = 'users';
 UPDATE sqlite_sequence SET seq = 5 WHERE name = 'cashiers';
 UPDATE sqlite_sequence SET seq = 25 WHERE name = 'pets';
-UPDATE sqlite_sequence SET seq = 86 WHERE name = 'appointments';
+UPDATE sqlite_sequence SET seq = 87 WHERE name = 'appointments';
 UPDATE sqlite_sequence SET seq = 62 WHERE name = 'prescriptions';
-UPDATE sqlite_sequence SET seq = 322 WHERE name = 'orders';
-UPDATE sqlite_sequence SET seq = 965 WHERE name = 'order_items';
-UPDATE sqlite_sequence SET seq = 281 WHERE name = 'sales';
-UPDATE sqlite_sequence SET seq = 339 WHERE name = 'payments';
+UPDATE sqlite_sequence SET seq = 336 WHERE name = 'orders';
+UPDATE sqlite_sequence SET seq = 979 WHERE name = 'order_items';
+UPDATE sqlite_sequence SET seq = 295 WHERE name = 'sales';
+UPDATE sqlite_sequence SET seq = 353 WHERE name = 'payments';
 
 
 
@@ -3216,12 +3273,24 @@ UPDATE sqlite_sequence SET seq = 339 WHERE name = 'payments';
 --  Amaç    : Satışta olan ürünleri kategorisi ve fiyatıyla listeler.
 --  Teknik  : WHERE, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 1 · Aktif ürünlerin listesi
+-- ==========================================================================
+-- Amaç    : Satışta olan ürünleri kategorisi ve fiyatıyla listeler.
+-- Teknik  : WHERE, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.sku, p.name, c.name AS kategori, p.price_kurus / 100 AS fiyat_tl,
        p.requires_prescription AS receteli
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE p.is_active = 1
+-- ↓ sıralama
 ORDER BY p.name
+-- ↓ satır sınırı
 LIMIT 25;
 
 
@@ -3230,12 +3299,24 @@ LIMIT 25;
 --  Amaç    : Stoğu kritik seviyenin altına düşmüş reçeteli ilaç ve aşıları bulur.
 --  Teknik  : WHERE, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 2 · Kritik stoktaki ilaçlar
+-- ==========================================================================
+-- Amaç    : Stoğu kritik seviyenin altına düşmüş reçeteli ilaç ve aşıları bulur.
+-- Teknik  : WHERE, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name AS urun, b.name AS sube, i.quantity AS stok, i.reorder_level AS kritik
+-- ↓ ana tablo
 FROM inventory i
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = i.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = i.branch_id
+-- ↓ filtre koşulu
 WHERE p.requires_prescription = 1
   AND i.quantity <= i.reorder_level
+-- ↓ sıralama
 ORDER BY i.quantity ASC;
 
 
@@ -3244,11 +3325,22 @@ ORDER BY i.quantity ASC;
 --  Amaç    : Bugün girilen siparişleri müşteri ve durum bilgisiyle listeler.
 --  Teknik  : WHERE, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 3 · Bugün oluşturulan siparişler
+-- ==========================================================================
+-- Amaç    : Bugün girilen siparişleri müşteri ve durum bilgisiyle listeler.
+-- Teknik  : WHERE, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, o.order_date, u.full_name AS musteri,
        o.channel AS kanal, o.status AS durum
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ filtre koşulu
 WHERE date(o.order_date) = date('now')
+-- ↓ sıralama
 ORDER BY o.order_date DESC;
 
 
@@ -3257,13 +3349,26 @@ ORDER BY o.order_date DESC;
 --  Amaç    : İptal durumundaki siparişleri ve müşterilerini gösterir.
 --  Teknik  : WHERE, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 4 · İptal edilen siparişler
+-- ==========================================================================
+-- Amaç    : İptal durumundaki siparişleri ve müşterilerini gösterir.
+-- Teknik  : WHERE, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, o.order_date, u.full_name AS musteri,
        b.name AS sube, o.notes
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = o.branch_id
+-- ↓ filtre koşulu
 WHERE o.status = 'CANCELLED'
+-- ↓ sıralama
 ORDER BY o.order_date DESC
+-- ↓ satır sınırı
 LIMIT 50;
 
 
@@ -3272,12 +3377,22 @@ LIMIT 50;
 --  Amaç    : Satış fiyatına göre kâr marjı yüksek ürünleri bulur (fiyatlandırma kontrolü).
 --  Teknik  : WHERE, aritmetik ifade
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 5 · Kâr marjı %30 üzerindeki ürünler
+-- ==========================================================================
+-- Amaç    : Satış fiyatına göre kâr marjı yüksek ürünleri bulur (fiyatlandırma kontrolü).
+-- Teknik  : WHERE, aritmetik ifade
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.sku, p.name, p.price_kurus / 100 AS fiyat,
        p.cost_kurus / 100 AS maliyet,
        ROUND(100.0 * (p.price_kurus - p.cost_kurus) / p.price_kurus, 1) AS marj_yuzde
+-- ↓ ana tablo
 FROM products p
+-- ↓ filtre koşulu
 WHERE p.price_kurus > 0
   AND 100.0 * (p.price_kurus - p.cost_kurus) / p.price_kurus >= 30
+-- ↓ sıralama
 ORDER BY marj_yuzde DESC;
 
 
@@ -3291,10 +3406,21 @@ ORDER BY marj_yuzde DESC;
 --  Amaç    : Katalogdaki en yüksek fiyatlı ürünleri sıralar.
 --  Teknik  : ORDER BY, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 6 · En pahalı 10 ürün
+-- ==========================================================================
+-- Amaç    : Katalogdaki en yüksek fiyatlı ürünleri sıralar.
+-- Teknik  : ORDER BY, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name, c.name AS kategori, p.price_kurus / 100 AS fiyat_tl
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ sıralama
 ORDER BY p.price_kurus DESC
+-- ↓ satır sınırı
 LIMIT 10;
 
 
@@ -3303,12 +3429,25 @@ LIMIT 10;
 --  Amaç    : Kayıt tarihine göre en eski müşterileri listeler.
 --  Teknik  : ORDER BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 7 · En uzun süredir kayıtlı müşteriler
+-- ==========================================================================
+-- Amaç    : Kayıt tarihine göre en eski müşterileri listeler.
+-- Teknik  : ORDER BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT full_name, email, city, date(created_at) AS kayit_tarihi
+-- ↓ ana tablo
 FROM users u
+-- ↓ ilişkili tabloyu bağla
 JOIN user_roles ur ON ur.user_id = u.id
+-- ↓ ilişkili tabloyu bağla
 JOIN roles r ON r.id = ur.role_id
+-- ↓ filtre koşulu
 WHERE r.code = 'customer'
+-- ↓ sıralama
 ORDER BY u.created_at ASC
+-- ↓ satır sınırı
 LIMIT 10;
 
 
@@ -3317,8 +3456,17 @@ LIMIT 10;
 --  Amaç    : Şubeleri açılış tarihine göre sıralar.
 --  Teknik  : ORDER BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 8 · Şubelerin açılış sırası
+-- ==========================================================================
+-- Amaç    : Şubeleri açılış tarihine göre sıralar.
+-- Teknik  : ORDER BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT code, name, city, district, opened_at
+-- ↓ ana tablo
 FROM branches
+-- ↓ sıralama
 ORDER BY opened_at ASC;
 
 
@@ -3332,11 +3480,23 @@ ORDER BY opened_at ASC;
 --  Amaç    : Müşterilerin kayıtlı olduğu şehirleri tekrarsız listeler.
 --  Teknik  : DISTINCT
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 9 · Farklı şehirlerdeki müşteriler
+-- ==========================================================================
+-- Amaç    : Müşterilerin kayıtlı olduğu şehirleri tekrarsız listeler.
+-- Teknik  : DISTINCT
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT DISTINCT city
+-- ↓ ana tablo
 FROM users u
+-- ↓ ilişkili tabloyu bağla
 JOIN user_roles ur ON ur.user_id = u.id
+-- ↓ ilişkili tabloyu bağla
 JOIN roles r ON r.id = ur.role_id
+-- ↓ filtre koşulu
 WHERE r.code = 'customer' AND city IS NOT NULL
+-- ↓ sıralama
 ORDER BY city;
 
 
@@ -3345,8 +3505,16 @@ ORDER BY city;
 --  Amaç    : Sipariş geçmişi olan benzersiz müşterileri sayar.
 --  Teknik  : DISTINCT, COUNT
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 10 · Sipariş veren farklı müşteri sayısı
+-- ==========================================================================
+-- Amaç    : Sipariş geçmişi olan benzersiz müşterileri sayar.
+-- Teknik  : DISTINCT, COUNT
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT COUNT(DISTINCT customer_id) AS farkli_musteri,
        COUNT(*) AS toplam_siparis
+-- ↓ ana tablo
 FROM orders;
 
 
@@ -3355,12 +3523,25 @@ FROM orders;
 --  Amaç    : Ürünlerin kaç ayrı şubede satıldığını gösterir (dağıtım analizi).
 --  Teknik  : DISTINCT, COUNT, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 11 · Her ürünün satıldığı farklı şube sayısı
+-- ==========================================================================
+-- Amaç    : Ürünlerin kaç ayrı şubede satıldığını gösterir (dağıtım analizi).
+-- Teknik  : DISTINCT, COUNT, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name AS urun, COUNT(DISTINCT o.branch_id) AS sube_sayisi
+-- ↓ ana tablo
 FROM order_items oi
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = oi.order_id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = oi.product_id
+-- ↓ gruplama
 GROUP BY p.id
+-- ↓ sıralama
 ORDER BY sube_sayisi DESC, urun
+-- ↓ satır sınırı
 LIMIT 20;
 
 
@@ -3374,9 +3555,19 @@ LIMIT 20;
 --  Amaç    : Marka bazlı arama örneği (LIKE).
 --  Teknik  : LIKE
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 12 · Adında 'Royal' geçen ürünler
+-- ==========================================================================
+-- Amaç    : Marka bazlı arama örneği (LIKE).
+-- Teknik  : LIKE
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT sku, name, price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products
+-- ↓ filtre koşulu
 WHERE name LIKE '%Royal%'
+-- ↓ sıralama
 ORDER BY name;
 
 
@@ -3385,10 +3576,21 @@ ORDER BY name;
 --  Amaç    : IN ile çoklu kategori filtresi.
 --  Teknik  : IN, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 13 · Aşı ve parazit kategorilerindeki ürünler
+-- ==========================================================================
+-- Amaç    : IN ile çoklu kategori filtresi.
+-- Teknik  : IN, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name, c.name AS kategori, p.price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE c.id IN (7, 8)
+-- ↓ sıralama
 ORDER BY c.name, p.name;
 
 
@@ -3397,9 +3599,19 @@ ORDER BY c.name, p.name;
 --  Amaç    : Fiyat aralığı filtresi (BETWEEN, kuruş cinsinden).
 --  Teknik  : BETWEEN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 14 · 250–600 TL arası ürünler
+-- ==========================================================================
+-- Amaç    : Fiyat aralığı filtresi (BETWEEN, kuruş cinsinden).
+-- Teknik  : BETWEEN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT name, price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products
+-- ↓ filtre koşulu
 WHERE price_kurus BETWEEN 25000 AND 60000
+-- ↓ sıralama
 ORDER BY price_kurus;
 
 
@@ -3408,8 +3620,17 @@ ORDER BY price_kurus;
 --  Amaç    : LIKE ile başlangıç eşleşmesi.
 --  Teknik  : LIKE
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 15 · Telefonu 0216 ile başlayan şubeler
+-- ==========================================================================
+-- Amaç    : LIKE ile başlangıç eşleşmesi.
+-- Teknik  : LIKE
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT code, name, phone
+-- ↓ ana tablo
 FROM branches
+-- ↓ filtre koşulu
 WHERE phone LIKE '0216%';
 
 
@@ -3418,11 +3639,23 @@ WHERE phone LIKE '0216%';
 --  Amaç    : Son 30 günün siparişleri (BETWEEN ile tarih aralığı).
 --  Teknik  : BETWEEN, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 16 · Belirli tarih aralığındaki siparişler
+-- ==========================================================================
+-- Amaç    : Son 30 günün siparişleri (BETWEEN ile tarih aralığı).
+-- Teknik  : BETWEEN, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, date(o.order_date) AS tarih, u.full_name AS musteri
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ filtre koşulu
 WHERE date(o.order_date) BETWEEN date('now', '-30 days') AND date('now')
+-- ↓ sıralama
 ORDER BY o.order_date DESC
+-- ↓ satır sınırı
 LIMIT 40;
 
 
@@ -3436,12 +3669,24 @@ LIMIT 40;
 --  Amaç    : Sipariş kalemlerini ürün adıyla birleştirir.
 --  Teknik  : INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 17 · Sipariş kalemleri ve ürün bilgisi
+-- ==========================================================================
+-- Amaç    : Sipariş kalemlerini ürün adıyla birleştirir.
+-- Teknik  : INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, p.name AS urun, oi.quantity AS adet,
        oi.unit_price_kurus / 100 AS birim_fiyat
+-- ↓ ana tablo
 FROM order_items oi
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = oi.order_id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = oi.product_id
+-- ↓ sıralama
 ORDER BY o.order_date DESC
+-- ↓ satır sınırı
 LIMIT 30;
 
 
@@ -3450,10 +3695,21 @@ LIMIT 30;
 --  Amaç    : Kasiyerleri bağlı oldukları şube ile listeler.
 --  Teknik  : INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 18 · Kasiyer ve şube eşleşmesi
+-- ==========================================================================
+-- Amaç    : Kasiyerleri bağlı oldukları şube ile listeler.
+-- Teknik  : INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.employee_no, u.full_name AS kasiyer, b.name AS sube, c.hired_at
+-- ↓ ana tablo
 FROM cashiers c
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = c.user_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = c.branch_id
+-- ↓ sıralama
 ORDER BY b.name, u.full_name;
 
 
@@ -3462,10 +3718,20 @@ ORDER BY b.name, u.full_name;
 --  Amaç    : Kayıtlı hayvanları sahipleriyle eşleştirir.
 --  Teknik  : INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 19 · Hayvan ve sahip bilgisi
+-- ==========================================================================
+-- Amaç    : Kayıtlı hayvanları sahipleriyle eşleştirir.
+-- Teknik  : INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT pet.name AS hayvan, pet.species AS tur, pet.breed AS irk,
        u.full_name AS sahip, pet.weight_kg AS kilo
+-- ↓ ana tablo
 FROM pets pet
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = pet.owner_id
+-- ↓ sıralama
 ORDER BY u.full_name, pet.name;
 
 
@@ -3474,11 +3740,22 @@ ORDER BY u.full_name, pet.name;
 --  Amaç    : Ödemeleri ilgili fatura numarasıyla listeler.
 --  Teknik  : INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 20 · Ödeme ve satış eşleşmesi
+-- ==========================================================================
+-- Amaç    : Ödemeleri ilgili fatura numarasıyla listeler.
+-- Teknik  : INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT s.invoice_no, pm.method AS yontem,
        pm.amount_kurus / 100 AS tutar, date(pm.paid_at) AS tarih
+-- ↓ ana tablo
 FROM payments pm
+-- ↓ ilişkili tabloyu bağla
 JOIN sales s ON s.id = pm.sale_id
+-- ↓ sıralama
 ORDER BY pm.paid_at DESC
+-- ↓ satır sınırı
 LIMIT 30;
 
 
@@ -3487,12 +3764,24 @@ LIMIT 30;
 --  Amaç    : Reçetelere yazılan ilaçları muayene bilgisiyle gösterir.
 --  Teknik  : INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 21 · Reçete kalemleri ve ilaçlar
+-- ==========================================================================
+-- Amaç    : Reçetelere yazılan ilaçları muayene bilgisiyle gösterir.
+-- Teknik  : INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT pr.id AS recete_no, p.name AS ilac, pi.dose AS doz,
        pi.quantity AS adet, date(pr.issued_at) AS tarih
+-- ↓ ana tablo
 FROM prescription_items pi
+-- ↓ ilişkili tabloyu bağla
 JOIN prescriptions pr ON pr.id = pi.prescription_id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = pi.product_id
+-- ↓ sıralama
 ORDER BY pr.issued_at DESC
+-- ↓ satır sınırı
 LIMIT 30;
 
 
@@ -3506,12 +3795,25 @@ LIMIT 30;
 --  Amaç    : Kayıtlı olup hiç sipariş vermemiş müşterileri bulur (pazarlama hedefi).
 --  Teknik  : LEFT JOIN, WHERE NULL
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 22 · Hiç sipariş vermeyen müşteriler
+-- ==========================================================================
+-- Amaç    : Kayıtlı olup hiç sipariş vermemiş müşterileri bulur (pazarlama hedefi).
+-- Teknik  : LEFT JOIN, WHERE NULL
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS musteri, u.email, u.city, date(u.created_at) AS kayit
+-- ↓ ana tablo
 FROM users u
+-- ↓ ilişkili tabloyu bağla
 JOIN user_roles ur ON ur.user_id = u.id
+-- ↓ ilişkili tabloyu bağla
 JOIN roles r ON r.id = ur.role_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN orders o ON o.customer_id = u.id
+-- ↓ filtre koşulu
 WHERE r.code = 'customer' AND o.id IS NULL
+-- ↓ sıralama
 ORDER BY u.full_name;
 
 
@@ -3520,11 +3822,23 @@ ORDER BY u.full_name;
 --  Amaç    : Katalogda olup hiç sipariş almamış ürünler.
 --  Teknik  : LEFT JOIN, WHERE NULL
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 23 · Hiç satılmayan ürünler
+-- ==========================================================================
+-- Amaç    : Katalogda olup hiç sipariş almamış ürünler.
+-- Teknik  : LEFT JOIN, WHERE NULL
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.sku, p.name, c.name AS kategori, p.price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN order_items oi ON oi.product_id = p.id
+-- ↓ filtre koşulu
 WHERE oi.id IS NULL
+-- ↓ sıralama
 ORDER BY p.name;
 
 
@@ -3533,11 +3847,23 @@ ORDER BY p.name;
 --  Amaç    : Kayıtlı olup hiç muayeneye gelmemiş hayvanlar.
 --  Teknik  : LEFT JOIN, WHERE NULL
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 24 · Muayenesi olmayan hayvanlar
+-- ==========================================================================
+-- Amaç    : Kayıtlı olup hiç muayeneye gelmemiş hayvanlar.
+-- Teknik  : LEFT JOIN, WHERE NULL
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT pet.name AS hayvan, pet.species AS tur, u.full_name AS sahip
+-- ↓ ana tablo
 FROM pets pet
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = pet.owner_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN appointments a ON a.pet_id = pet.id
+-- ↓ filtre koşulu
 WHERE a.id IS NULL
+-- ↓ sıralama
 ORDER BY sahip, hayvan;
 
 
@@ -3551,17 +3877,33 @@ ORDER BY sahip, hayvan;
 --  Amaç    : Dört tabloyu birleştirerek sipariş bazlı kategori cirosu üretir.
 --  Teknik  : INNER JOIN (4 tablo), GROUP BY, SUM
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 25 · Sipariş–ürün–kategori–şube zinciri
+-- ==========================================================================
+-- Amaç    : Dört tabloyu birleştirerek sipariş bazlı kategori cirosu üretir.
+-- Teknik  : INNER JOIN (4 tablo), GROUP BY, SUM
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube, c.name AS kategori,
        COUNT(DISTINCT o.id) AS siparis,
        SUM(oi.quantity * oi.unit_price_kurus) / 100 AS ciro_tl
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN order_items oi ON oi.order_id = o.id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = oi.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = o.branch_id
+-- ↓ filtre koşulu
 WHERE o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
+-- ↓ gruplama
 GROUP BY b.id, c.id
+-- ↓ sıralama
 ORDER BY ciro_tl DESC
+-- ↓ satır sınırı
 LIMIT 25;
 
 
@@ -3570,15 +3912,29 @@ LIMIT 25;
 --  Amaç    : Kasiyerin hangi şubede ne kadar sattığını üç tablodan üretir.
 --  Teknik  : INNER JOIN (4 tablo), GROUP BY, SUM
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 26 · Kasiyer–şube–satış üçlüsü
+-- ==========================================================================
+-- Amaç    : Kasiyerin hangi şubede ne kadar sattığını üç tablodan üretir.
+-- Teknik  : INNER JOIN (4 tablo), GROUP BY, SUM
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS kasiyer, b.name AS sube,
        COUNT(s.id) AS satis_adedi,
        SUM(s.total_kurus) / 100 AS ciro_tl
+-- ↓ ana tablo
 FROM cashiers c
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = c.user_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = c.branch_id
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.cashier_id = c.id
+-- ↓ ilişkili tabloyu bağla
 JOIN sales s ON s.order_id = o.id
+-- ↓ gruplama
 GROUP BY c.id
+-- ↓ sıralama
 ORDER BY ciro_tl DESC;
 
 
@@ -3587,16 +3943,31 @@ ORDER BY ciro_tl DESC;
 --  Amaç    : Bir hayvanın muayene ve reçete geçmişini ilaç adlarıyla çıkarır.
 --  Teknik  : INNER JOIN (4 tablo)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 27 · Hayvan–muayene–reçete–ilaç zinciri
+-- ==========================================================================
+-- Amaç    : Bir hayvanın muayene ve reçete geçmişini ilaç adlarıyla çıkarır.
+-- Teknik  : INNER JOIN (4 tablo)
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT pet.name AS hayvan, u.full_name AS sahip,
        date(a.scheduled_at) AS muayene_tarihi,
        p.name AS recete_ilaci, pi.dose AS doz
+-- ↓ ana tablo
 FROM pets pet
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = pet.owner_id
+-- ↓ ilişkili tabloyu bağla
 JOIN appointments a ON a.pet_id = pet.id
+-- ↓ ilişkili tabloyu bağla
 JOIN prescriptions pr ON pr.appointment_id = a.id
+-- ↓ ilişkili tabloyu bağla
 JOIN prescription_items pi ON pi.prescription_id = pr.id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = pi.product_id
+-- ↓ sıralama
 ORDER BY a.scheduled_at DESC
+-- ↓ satır sınırı
 LIMIT 30;
 
 
@@ -3610,14 +3981,25 @@ LIMIT 30;
 --  Amaç    : Kategori başına ürün sayısı, ortalama fiyat ve fiyat aralığı.
 --  Teknik  : GROUP BY, COUNT, AVG, MIN, MAX
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 28 · Kategori bazında ürün sayısı ve ortalama fiyat
+-- ==========================================================================
+-- Amaç    : Kategori başına ürün sayısı, ortalama fiyat ve fiyat aralığı.
+-- Teknik  : GROUP BY, COUNT, AVG, MIN, MAX
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.name AS kategori,
        COUNT(*) AS urun_sayisi,
        ROUND(AVG(p.price_kurus) / 100.0, 2) AS ort_fiyat,
        MIN(p.price_kurus) / 100 AS en_dusuk,
        MAX(p.price_kurus) / 100 AS en_yuksek
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ gruplama
 GROUP BY c.id
+-- ↓ sıralama
 ORDER BY urun_sayisi DESC;
 
 
@@ -3626,15 +4008,29 @@ ORDER BY urun_sayisi DESC;
 --  Amaç    : Her müşterinin sipariş sayısı ve toplam harcaması.
 --  Teknik  : GROUP BY, COUNT, SUM
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 29 · Müşteri bazında toplam harcama
+-- ==========================================================================
+-- Amaç    : Her müşterinin sipariş sayısı ve toplam harcaması.
+-- Teknik  : GROUP BY, COUNT, SUM
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS musteri,
        COUNT(DISTINCT o.id) AS siparis,
        SUM(oi.quantity * oi.unit_price_kurus) / 100 AS harcama_tl
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla
 JOIN order_items oi ON oi.order_id = o.id
+-- ↓ filtre koşulu
 WHERE o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
+-- ↓ gruplama
 GROUP BY u.id
+-- ↓ sıralama
 ORDER BY harcama_tl DESC
+-- ↓ satır sınırı
 LIMIT 15;
 
 
@@ -3643,11 +4039,21 @@ LIMIT 15;
 --  Amaç    : Ay bazında satış adedi ve ciro.
 --  Teknik  : GROUP BY, COUNT, SUM
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 30 · Aylık satış trendi
+-- ==========================================================================
+-- Amaç    : Ay bazında satış adedi ve ciro.
+-- Teknik  : GROUP BY, COUNT, SUM
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT strftime('%Y-%m', s.sale_date) AS ay,
        COUNT(*) AS satis,
        SUM(s.total_kurus) / 100 AS ciro_tl
+-- ↓ ana tablo
 FROM sales s
+-- ↓ gruplama
 GROUP BY ay
+-- ↓ sıralama
 ORDER BY ay DESC;
 
 
@@ -3656,13 +4062,25 @@ ORDER BY ay DESC;
 --  Amaç    : Şubelerin ortalama sepet tutarını karşılaştırır.
 --  Teknik  : GROUP BY, AVG
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 31 · Şube bazında ortalama sepet
+-- ==========================================================================
+-- Amaç    : Şubelerin ortalama sepet tutarını karşılaştırır.
+-- Teknik  : GROUP BY, AVG
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube,
        COUNT(s.id) AS satis,
        ROUND(AVG(s.total_kurus) / 100.0, 2) AS ort_sepet_tl
+-- ↓ ana tablo
 FROM sales s
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = s.order_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = o.branch_id
+-- ↓ gruplama
 GROUP BY b.id
+-- ↓ sıralama
 ORDER BY ort_sepet_tl DESC;
 
 
@@ -3671,10 +4089,20 @@ ORDER BY ort_sepet_tl DESC;
 --  Amaç    : Ödemelerin yöntem bazında adet ve tutarı.
 --  Teknik  : GROUP BY, COUNT, SUM
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 32 · Ödeme yöntemi dağılımı
+-- ==========================================================================
+-- Amaç    : Ödemelerin yöntem bazında adet ve tutarı.
+-- Teknik  : GROUP BY, COUNT, SUM
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT pm.method AS yontem, COUNT(*) AS islem,
        SUM(pm.amount_kurus) / 100 AS toplam_tl
+-- ↓ ana tablo
 FROM payments pm
+-- ↓ gruplama
 GROUP BY pm.method
+-- ↓ sıralama
 ORDER BY toplam_tl DESC;
 
 
@@ -3688,11 +4116,23 @@ ORDER BY toplam_tl DESC;
 --  Amaç    : HAVING ile gruplama sonucunu filtreler.
 --  Teknik  : GROUP BY, HAVING, COUNT
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 33 · 10'dan fazla sipariş alan müşteriler
+-- ==========================================================================
+-- Amaç    : HAVING ile gruplama sonucunu filtreler.
+-- Teknik  : GROUP BY, HAVING, COUNT
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS musteri, COUNT(*) AS siparis_sayisi
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ gruplama
 GROUP BY u.id
+-- ↓ grup filtresi
 HAVING COUNT(*) > 10
+-- ↓ sıralama
 ORDER BY siparis_sayisi DESC;
 
 
@@ -3701,17 +4141,30 @@ ORDER BY siparis_sayisi DESC;
 --  Amaç    : Kategori cirosu genel ortalamanın üzerinde olanları bulur.
 --  Teknik  : GROUP BY, HAVING, AVG
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 34 · Ortalama üstü ciro yapan kategoriler
+-- ==========================================================================
+-- Amaç    : Kategori cirosu genel ortalamanın üzerinde olanları bulur.
+-- Teknik  : GROUP BY, HAVING, AVG
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.name AS kategori, SUM(oi.quantity * oi.unit_price_kurus) / 100 AS ciro_tl
+-- ↓ ana tablo
 FROM order_items oi
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = oi.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ gruplama
 GROUP BY c.id
+-- ↓ grup filtresi
 HAVING SUM(oi.quantity * oi.unit_price_kurus) >
        (SELECT AVG(kategori_ciro) FROM (
             SELECT SUM(oi2.quantity * oi2.unit_price_kurus) AS kategori_ciro
             FROM order_items oi2
             JOIN products p2 ON p2.id = oi2.product_id
             GROUP BY p2.category_id))
+-- ↓ sıralama
 ORDER BY ciro_tl DESC;
 
 
@@ -3720,12 +4173,25 @@ ORDER BY ciro_tl DESC;
 --  Amaç    : Şube başına satılan farklı ürün sayısını HAVING ile filtreler.
 --  Teknik  : GROUP BY, HAVING, COUNT DISTINCT
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 35 · 3'ten fazla ürün çeşidi satan şubeler
+-- ==========================================================================
+-- Amaç    : Şube başına satılan farklı ürün sayısını HAVING ile filtreler.
+-- Teknik  : GROUP BY, HAVING, COUNT DISTINCT
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube, COUNT(DISTINCT oi.product_id) AS urun_cesidi
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN order_items oi ON oi.order_id = o.id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = o.branch_id
+-- ↓ gruplama
 GROUP BY b.id
+-- ↓ grup filtresi
 HAVING COUNT(DISTINCT oi.product_id) > 3
+-- ↓ sıralama
 ORDER BY urun_cesidi DESC;
 
 
@@ -3739,9 +4205,19 @@ ORDER BY urun_cesidi DESC;
 --  Amaç    : Fiyatı katalog ortalamasını aşan ürünler (skaler alt sorgu).
 --  Teknik  : Subquery (skaler)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 36 · Ortalama fiyatın üzerindeki ürünler
+-- ==========================================================================
+-- Amaç    : Fiyatı katalog ortalamasını aşan ürünler (skaler alt sorgu).
+-- Teknik  : Subquery (skaler)
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT name, price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products
+-- ↓ filtre koşulu
 WHERE price_kurus > (SELECT AVG(price_kurus) FROM products)
+-- ↓ sıralama
 ORDER BY price_kurus DESC;
 
 
@@ -3750,8 +4226,17 @@ ORDER BY price_kurus DESC;
 --  Amaç    : Sipariş almamış şubeleri alt sorgu ile bulur.
 --  Teknik  : Subquery (NOT IN)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 37 · Hiç satış yapılmamış şubeler
+-- ==========================================================================
+-- Amaç    : Sipariş almamış şubeleri alt sorgu ile bulur.
+-- Teknik  : Subquery (NOT IN)
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.code, b.name, b.city
+-- ↓ ana tablo
 FROM branches b
+-- ↓ filtre koşulu
 WHERE b.id NOT IN (SELECT DISTINCT branch_id FROM orders);
 
 
@@ -3760,9 +4245,19 @@ WHERE b.id NOT IN (SELECT DISTINCT branch_id FROM orders);
 --  Amaç    : En yüksek fiyatlı ürünün kategorisini alt sorgu ile getirir.
 --  Teknik  : Subquery (IN)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 38 · En pahalı ürünün kategorisi
+-- ==========================================================================
+-- Amaç    : En yüksek fiyatlı ürünün kategorisini alt sorgu ile getirir.
+-- Teknik  : Subquery (IN)
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.name AS kategori, p.name AS urun, p.price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE p.category_id IN (
     SELECT category_id FROM products
     WHERE price_kurus = (SELECT MAX(price_kurus) FROM products)
@@ -3774,12 +4269,25 @@ WHERE p.category_id IN (
 --  Amaç    : Sepet tutarı ortalamanın üzerinde olan siparişler.
 --  Teknik  : Subquery (skaler), INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 39 · Ortalama sipariş tutarını aşan siparişler
+-- ==========================================================================
+-- Amaç    : Sepet tutarı ortalamanın üzerinde olan siparişler.
+-- Teknik  : Subquery (skaler), INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, u.full_name AS musteri, s.total_kurus / 100 AS tutar
+-- ↓ ana tablo
 FROM sales s
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = s.order_id
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ filtre koşulu
 WHERE s.total_kurus > (SELECT AVG(total_kurus) FROM sales)
+-- ↓ sıralama
 ORDER BY s.total_kurus DESC
+-- ↓ satır sınırı
 LIMIT 20;
 
 
@@ -3788,9 +4296,19 @@ LIMIT 20;
 --  Amaç    : Aşı ürünü reçete edilmiş hayvanları alt sorgu ile listeler.
 --  Teknik  : Subquery (IN)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 40 · Reçetesinde aşı olan hayvanlar
+-- ==========================================================================
+-- Amaç    : Aşı ürünü reçete edilmiş hayvanları alt sorgu ile listeler.
+-- Teknik  : Subquery (IN)
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT DISTINCT pet.name AS hayvan, u.full_name AS sahip
+-- ↓ ana tablo
 FROM pets pet
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = pet.owner_id
+-- ↓ filtre koşulu
 WHERE pet.id IN (
     SELECT a.pet_id
     FROM appointments a
@@ -3799,6 +4317,7 @@ WHERE pet.id IN (
     JOIN products p ON p.id = pi.product_id
     WHERE p.category_id = 8
 )
+-- ↓ sıralama
 ORDER BY hayvan;
 
 
@@ -3812,14 +4331,25 @@ ORDER BY hayvan;
 --  Amaç    : Korelasyonlu alt sorgu ile kategori başına maksimum fiyatlı ürün.
 --  Teknik  : Correlated Subquery
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 41 · Her kategorinin en pahalı ürünü
+-- ==========================================================================
+-- Amaç    : Korelasyonlu alt sorgu ile kategori başına maksimum fiyatlı ürün.
+-- Teknik  : Correlated Subquery
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.name AS kategori, p.name AS urun, p.price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE p.price_kurus = (
     SELECT MAX(p2.price_kurus)
     FROM products p2
     WHERE p2.category_id = p.category_id
 )
+-- ↓ sıralama
 ORDER BY c.name;
 
 
@@ -3828,19 +4358,33 @@ ORDER BY c.name;
 --  Amaç    : Korelasyonlu alt sorgu: müşteri harcaması kendi şubesi ortalamasının üzerinde mi?
 --  Teknik  : Correlated Subquery
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 42 · Ortalama üstü harcayan müşteriler
+-- ==========================================================================
+-- Amaç    : Korelasyonlu alt sorgu: müşteri harcaması kendi şubesi ortalamasının üzerinde mi?
+-- Teknik  : Correlated Subquery
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS musteri, b.name AS sube,
        SUM(s.total_kurus) / 100 AS harcama_tl
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = o.branch_id
+-- ↓ ilişkili tabloyu bağla
 JOIN sales s ON s.order_id = o.id
+-- ↓ gruplama
 GROUP BY u.id, b.id
+-- ↓ grup filtresi
 HAVING SUM(s.total_kurus) > (
     SELECT AVG(s2.total_kurus)
     FROM sales s2
     JOIN orders o2 ON o2.id = s2.order_id
     WHERE o2.branch_id = b.id
 )
+-- ↓ sıralama
 ORDER BY harcama_tl DESC;
 
 
@@ -3854,13 +4398,22 @@ ORDER BY harcama_tl DESC;
 --  Amaç    : CASE WHEN ile bütçe / orta / premium segmentasyonu.
 --  Teknik  : CASE WHEN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 43 · Ürünleri fiyat segmentine ayırma
+-- ==========================================================================
+-- Amaç    : CASE WHEN ile bütçe / orta / premium segmentasyonu.
+-- Teknik  : CASE WHEN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT name, price_kurus / 100 AS fiyat,
        CASE
            WHEN price_kurus < 20000 THEN 'Bütçe'
            WHEN price_kurus < 50000 THEN 'Orta'
            ELSE 'Premium'
        END AS segment
+-- ↓ ana tablo
 FROM products
+-- ↓ sıralama
 ORDER BY price_kurus DESC;
 
 
@@ -3869,6 +4422,13 @@ ORDER BY price_kurus DESC;
 --  Amaç    : Stok miktarına göre durum etiketi üretir (kritik / az / yeterli).
 --  Teknik  : CASE WHEN, INNER JOIN
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 44 · Stok durumu sınıflandırması
+-- ==========================================================================
+-- Amaç    : Stok miktarına göre durum etiketi üretir (kritik / az / yeterli).
+-- Teknik  : CASE WHEN, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name AS urun, b.name AS sube, i.quantity AS stok,
        CASE
            WHEN i.quantity = 0 THEN 'Tükendi'
@@ -3876,10 +4436,15 @@ SELECT p.name AS urun, b.name AS sube, i.quantity AS stok,
            WHEN i.quantity <= i.reorder_level * 2 THEN 'Az'
            ELSE 'Yeterli'
        END AS durum
+-- ↓ ana tablo
 FROM inventory i
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = i.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = i.branch_id
+-- ↓ sıralama
 ORDER BY i.quantity ASC
+-- ↓ satır sınırı
 LIMIT 30;
 
 
@@ -3888,12 +4453,22 @@ LIMIT 30;
 --  Amaç    : Online ve mağaza satışlarını CASE WHEN ile yan yana gösterir.
 --  Teknik  : CASE WHEN, SUM, GROUP BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 45 · Sipariş kanalı bazında özet
+-- ==========================================================================
+-- Amaç    : Online ve mağaza satışlarını CASE WHEN ile yan yana gösterir.
+-- Teknik  : CASE WHEN, SUM, GROUP BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT strftime('%Y-%m', o.order_date) AS ay,
        SUM(CASE WHEN o.channel = 'ONLINE' THEN 1 ELSE 0 END) AS online,
        SUM(CASE WHEN o.channel = 'POS' THEN 1 ELSE 0 END) AS magaza,
        COUNT(*) AS toplam
+-- ↓ ana tablo
 FROM orders o
+-- ↓ gruplama
 GROUP BY ay
+-- ↓ sıralama
 ORDER BY ay DESC;
 
 
@@ -3907,9 +4482,19 @@ ORDER BY ay DESC;
 --  Amaç    : v_order_summary görünümünden sipariş bazlı toplamlar.
 --  Teknik  : View
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 46 · View: sipariş özeti
+-- ==========================================================================
+-- Amaç    : v_order_summary görünümünden sipariş bazlı toplamlar.
+-- Teknik  : View
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT order_no, musteri, sube, status AS durum, kalem_sayisi, toplam_tl
+-- ↓ ana tablo
 FROM v_order_summary
+-- ↓ sıralama
 ORDER BY toplam_tl DESC
+-- ↓ satır sınırı
 LIMIT 20;
 
 
@@ -3918,9 +4503,19 @@ LIMIT 20;
 --  Amaç    : v_product_profitability görünümünden kâr marjı sıralaması.
 --  Teknik  : View
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 47 · View: ürün kârlılık raporu
+-- ==========================================================================
+-- Amaç    : v_product_profitability görünümünden kâr marjı sıralaması.
+-- Teknik  : View
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT urun, kategori, fiyat_tl, maliyet_tl, birim_kar_tl, marj_yuzde, satilan_adet
+-- ↓ ana tablo
 FROM v_product_profitability
+-- ↓ sıralama
 ORDER BY toplam_kar_tl DESC
+-- ↓ satır sınırı
 LIMIT 20;
 
 
@@ -3929,9 +4524,19 @@ LIMIT 20;
 --  Amaç    : v_customer_value görünümünden müşteri değer analizi.
 --  Teknik  : View
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 48 · View: müşteri yaşam boyu değeri
+-- ==========================================================================
+-- Amaç    : v_customer_value görünümünden müşteri değer analizi.
+-- Teknik  : View
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT musteri, email, siparis_sayisi, toplam_harcama_tl, ilk_siparis, son_siparis
+-- ↓ ana tablo
 FROM v_customer_value
+-- ↓ sıralama
 ORDER BY toplam_harcama_tl DESC
+-- ↓ satır sınırı
 LIMIT 20;
 
 
@@ -3945,15 +4550,29 @@ LIMIT 20;
 --  Amaç    : Son 90 günün en çok ciro yapan 10 müşterisi.
 --  Teknik  : Analiz: ilk 10, GROUP BY, ORDER BY LIMIT
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 49 · Dönemin en yüksek performanslı ilk 10 kaydı
+-- ==========================================================================
+-- Amaç    : Son 90 günün en çok ciro yapan 10 müşterisi.
+-- Teknik  : Analiz: ilk 10, GROUP BY, ORDER BY LIMIT
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS musteri,
        COUNT(DISTINCT o.id) AS siparis,
        SUM(oi.quantity * oi.unit_price_kurus) / 100 AS ciro_tl
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla
 JOIN order_items oi ON oi.order_id = o.id
+-- ↓ filtre koşulu
 WHERE date(o.order_date) >= date('now', '-90 days')
+-- ↓ gruplama
 GROUP BY u.id
+-- ↓ sıralama
 ORDER BY ciro_tl DESC
+-- ↓ satır sınırı
 LIMIT 10;
 
 
@@ -3962,13 +4581,24 @@ LIMIT 10;
 --  Amaç    : Her ürünün fiyatını kendi kategorisinin ortalamasıyla karşılaştırır.
 --  Teknik  : Analiz: kategori ortalaması, correlated subquery
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 50 · Kategori ortalamasının üzerindeki ürünler
+-- ==========================================================================
+-- Amaç    : Her ürünün fiyatını kendi kategorisinin ortalamasıyla karşılaştırır.
+-- Teknik  : Analiz: kategori ortalaması, correlated subquery
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.name AS kategori, p.name AS urun, p.price_kurus / 100 AS fiyat,
        ROUND((SELECT AVG(p2.price_kurus) FROM products p2
                WHERE p2.category_id = p.category_id) / 100.0, 2) AS kategori_ort
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE p.price_kurus > (SELECT AVG(p2.price_kurus) FROM products p2
                         WHERE p2.category_id = p.category_id)
+-- ↓ sıralama
 ORDER BY kategori, fiyat DESC;
 
 
@@ -3977,6 +4607,13 @@ ORDER BY kategori, fiyat DESC;
 --  Amaç    : Window function (ROW_NUMBER) ile kategori içi ilk 3.
 --  Teknik  : Analiz: ROW_NUMBER, PARTITION BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 51 · Her kategoride en başarılı ilk 3 ürün
+-- ==========================================================================
+-- Amaç    : Window function (ROW_NUMBER) ile kategori içi ilk 3.
+-- Teknik  : Analiz: ROW_NUMBER, PARTITION BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ geçici sonuç kümesi (CTE)
 WITH siralama AS (
     SELECT c.name AS kategori, p.name AS urun,
            SUM(oi.quantity) AS adet,
@@ -3987,9 +4624,13 @@ WITH siralama AS (
     JOIN categories c ON c.id = p.category_id
     GROUP BY c.id, p.id
 )
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT kategori, sira, urun, adet, ciro_tl
+-- ↓ ana tablo
 FROM siralama
+-- ↓ filtre koşulu
 WHERE sira <= 3
+-- ↓ sıralama
 ORDER BY kategori, sira;
 
 
@@ -3998,16 +4639,26 @@ ORDER BY kategori, sira;
 --  Amaç    : Ay bazında cironun bir önceki aya göre yüzde değişimi.
 --  Teknik  : Analiz: window LAG, değişim oranı
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 52 · Aylık değişim oranı
+-- ==========================================================================
+-- Amaç    : Ay bazında cironun bir önceki aya göre yüzde değişimi.
+-- Teknik  : Analiz: window LAG, değişim oranı
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ geçici sonuç kümesi (CTE)
 WITH aylik AS (
     SELECT strftime('%Y-%m', sale_date) AS ay, SUM(total_kurus) AS ciro
     FROM sales
     GROUP BY ay
 )
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT ay, ciro / 100 AS ciro_tl,
        LAG(ciro) OVER (ORDER BY ay) / 100 AS onceki_ay,
        ROUND(100.0 * (ciro - LAG(ciro) OVER (ORDER BY ay))
              / NULLIF(LAG(ciro) OVER (ORDER BY ay), 0), 1) AS degisim_yuzde
+-- ↓ ana tablo
 FROM aylik
+-- ↓ sıralama
 ORDER BY ay DESC;
 
 
@@ -4016,6 +4667,13 @@ ORDER BY ay DESC;
 --  Amaç    : Bu ay ile geçen ayın aynı dönemini yan yana kıyaslar.
 --  Teknik  : Analiz: dönem karşılaştırma, koşullu toplam
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 53 · İki dönemin karşılaştırılması
+-- ==========================================================================
+-- Amaç    : Bu ay ile geçen ayın aynı dönemini yan yana kıyaslar.
+-- Teknik  : Analiz: dönem karşılaştırma, koşullu toplam
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube,
        SUM(CASE WHEN strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now')
                 THEN s.total_kurus ELSE 0 END) / 100 AS bu_ay,
@@ -4023,10 +4681,15 @@ SELECT b.name AS sube,
                  AND CAST(strftime('%d', s.sale_date) AS INTEGER)
                      <= CAST(strftime('%d', 'now') AS INTEGER)
                 THEN s.total_kurus ELSE 0 END) / 100 AS gecen_ay_ayni_donem
+-- ↓ ana tablo
 FROM sales s
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = s.order_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = o.branch_id
+-- ↓ gruplama
 GROUP BY b.id
+-- ↓ sıralama
 ORDER BY bu_ay DESC;
 
 
@@ -4035,14 +4698,26 @@ ORDER BY bu_ay DESC;
 --  Amaç    : Kategori cirosunun genel ciroya oranı (yüzdelik dağılım).
 --  Teknik  : Analiz: toplam payı, alt sorgu
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 54 · Bir grubun toplam içindeki payı
+-- ==========================================================================
+-- Amaç    : Kategori cirosunun genel ciroya oranı (yüzdelik dağılım).
+-- Teknik  : Analiz: toplam payı, alt sorgu
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.name AS kategori,
        SUM(oi.quantity * oi.unit_price_kurus) / 100 AS ciro_tl,
        ROUND(100.0 * SUM(oi.quantity * oi.unit_price_kurus)
              / (SELECT SUM(quantity * unit_price_kurus) FROM order_items), 1) AS pay_yuzde
+-- ↓ ana tablo
 FROM order_items oi
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = oi.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ gruplama
 GROUP BY c.id
+-- ↓ sıralama
 ORDER BY ciro_tl DESC;
 
 
@@ -4051,14 +4726,29 @@ ORDER BY ciro_tl DESC;
 --  Amaç    : Aynı siparişte birlikte satılan ürün ikilileri (market basket).
 --  Teknik  : Analiz: self join, birlikte görülme
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 55 · En sık birlikte alınan ürün çiftleri
+-- ==========================================================================
+-- Amaç    : Aynı siparişte birlikte satılan ürün ikilileri (market basket).
+-- Teknik  : Analiz: self join, birlikte görülme
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p1.name AS urun_1, p2.name AS urun_2, COUNT(*) AS birlikte
+-- ↓ ana tablo
 FROM order_items oi1
+-- ↓ ilişkili tabloyu bağla
 JOIN order_items oi2 ON oi1.order_id = oi2.order_id AND oi1.product_id < oi2.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p1 ON p1.id = oi1.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p2 ON p2.id = oi2.product_id
+-- ↓ gruplama
 GROUP BY oi1.product_id, oi2.product_id
+-- ↓ grup filtresi
 HAVING COUNT(*) >= 3
+-- ↓ sıralama
 ORDER BY birlikte DESC
+-- ↓ satır sınırı
 LIMIT 15;
 
 
@@ -4067,15 +4757,28 @@ LIMIT 15;
 --  Amaç    : Aylık cirosu belirlenen eşiğin altında kalan şubeler.
 --  Teknik  : Analiz: eşik filtresi, HAVING
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 56 · Eşik değerin altındaki şubeler
+-- ==========================================================================
+-- Amaç    : Aylık cirosu belirlenen eşiğin altında kalan şubeler.
+-- Teknik  : Analiz: eşik filtresi, HAVING
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube,
        COALESCE(SUM(CASE WHEN strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now')
                          THEN s.total_kurus END), 0) / 100 AS bu_ay_ciro
+-- ↓ ana tablo
 FROM branches b
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN orders o ON o.branch_id = b.id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN sales s ON s.order_id = o.id
+-- ↓ gruplama
 GROUP BY b.id
+-- ↓ grup filtresi
 HAVING COALESCE(SUM(CASE WHEN strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now')
                          THEN s.total_kurus END), 0) < 3000000
+-- ↓ sıralama
 ORDER BY bu_ay_ciro;
 
 
@@ -4084,15 +4787,31 @@ ORDER BY bu_ay_ciro;
 --  Amaç    : Veri kalitesi: aynı e-posta veya aynı çip numarası birden fazla mı?
 --  Teknik  : Analiz: veri kalitesi, HAVING COUNT>1
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 57 · Tekrarlanan kayıt kontrolü
+-- ==========================================================================
+-- Amaç    : Veri kalitesi: aynı e-posta veya aynı çip numarası birden fazla mı?
+-- Teknik  : Analiz: veri kalitesi, HAVING COUNT>1
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT 'email' AS alan, email AS deger, COUNT(*) AS adet
+-- ↓ ana tablo
 FROM users
+-- ↓ gruplama
 GROUP BY email
+-- ↓ grup filtresi
 HAVING COUNT(*) > 1
+-- ↓ ikinci sonuç kümesi
 UNION ALL
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT 'microchip', microchip_no, COUNT(*)
+-- ↓ ana tablo
 FROM pets
+-- ↓ filtre koşulu
 WHERE microchip_no IS NOT NULL
+-- ↓ gruplama
 GROUP BY microchip_no
+-- ↓ grup filtresi
 HAVING COUNT(*) > 1;
 
 
@@ -4101,20 +4820,34 @@ HAVING COUNT(*) > 1;
 --  Amaç    : Zorunlu olması gereken alanların doluluk oranı.
 --  Teknik  : Analiz: NULL kontrolü, oran
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 58 · Eksik veri tespiti
+-- ==========================================================================
+-- Amaç    : Zorunlu olması gereken alanların doluluk oranı.
+-- Teknik  : Analiz: NULL kontrolü, oran
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT 'users.phone' AS alan,
        SUM(CASE WHEN phone IS NULL THEN 1 ELSE 0 END) AS eksik,
        COUNT(*) AS toplam,
        ROUND(100.0 * SUM(CASE WHEN phone IS NULL THEN 1 ELSE 0 END) / COUNT(*), 1) AS eksik_yuzde
+-- ↓ ana tablo
 FROM users
+-- ↓ ikinci sonuç kümesi
 UNION ALL
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT 'pets.weight_kg',
        SUM(CASE WHEN weight_kg IS NULL THEN 1 ELSE 0 END), COUNT(*),
        ROUND(100.0 * SUM(CASE WHEN weight_kg IS NULL THEN 1 ELSE 0 END) / COUNT(*), 1)
+-- ↓ ana tablo
 FROM pets
+-- ↓ ikinci sonuç kümesi
 UNION ALL
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT 'appointments.diagnosis',
        SUM(CASE WHEN diagnosis IS NULL THEN 1 ELSE 0 END), COUNT(*),
        ROUND(100.0 * SUM(CASE WHEN diagnosis IS NULL THEN 1 ELSE 0 END) / COUNT(*), 1)
+-- ↓ ana tablo
 FROM appointments;
 
 
@@ -4129,13 +4862,26 @@ FROM appointments;
 --  Teknik  : Parametreli sorgu, BETWEEN
 --  Parametre: baslangic, bitis (uygulamada bağlanır)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 59 · Tarih aralığında sipariş arama
+-- ==========================================================================
+-- Amaç    : Kullanıcının girdiği tarih aralığında siparişleri getirir (parametreli).
+-- Teknik  : Parametreli sorgu, BETWEEN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, date(o.order_date) AS tarih, u.full_name AS musteri,
        o.status AS durum, s.total_kurus / 100 AS tutar
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN sales s ON s.order_id = o.id
+-- ↓ filtre koşulu
 WHERE date(o.order_date) BETWEEN ? AND ?
+-- ↓ sıralama
 ORDER BY o.order_date DESC
+-- ↓ satır sınırı
 LIMIT 100;
 
 
@@ -4145,10 +4891,21 @@ LIMIT 100;
 --  Teknik  : Parametreli sorgu, BETWEEN
 --  Parametre: min_fiyat, maks_fiyat (uygulamada bağlanır)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 60 · Fiyat aralığında ürün arama
+-- ==========================================================================
+-- Amaç    : Minimum ve maksimum fiyat parametreleriyle ürün filtreler (TL).
+-- Teknik  : Parametreli sorgu, BETWEEN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.sku, p.name, c.name AS kategori, p.price_kurus / 100 AS fiyat
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE p.price_kurus BETWEEN ? * 100 AND ? * 100
+-- ↓ sıralama
 ORDER BY p.price_kurus;
 
 
@@ -4158,11 +4915,22 @@ ORDER BY p.price_kurus;
 --  Teknik  : Parametreli sorgu, INNER JOIN
 --  Parametre: kategori (uygulamada bağlanır)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 61 · Kategoriye göre ürün listesi
+-- ==========================================================================
+-- Amaç    : Seçilen kategorideki ürünleri listeler (parametreli).
+-- Teknik  : Parametreli sorgu, INNER JOIN
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name, p.sku, p.price_kurus / 100 AS fiyat,
        COALESCE((SELECT SUM(quantity) FROM inventory WHERE product_id = p.id), 0) AS toplam_stok
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE c.name = ?
+-- ↓ sıralama
 ORDER BY p.name;
 
 
@@ -4172,13 +4940,26 @@ ORDER BY p.name;
 --  Teknik  : Parametreli sorgu, LIKE
 --  Parametre: isim (uygulamada bağlanır)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 62 · Müşteri adına göre sipariş arama
+-- ==========================================================================
+-- Amaç    : Müşteri adında geçen kelimeye göre siparişleri bulur (LIKE, parametreli).
+-- Teknik  : Parametreli sorgu, LIKE
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS musteri, o.order_no, date(o.order_date) AS tarih,
        o.status AS durum, s.total_kurus / 100 AS tutar
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN sales s ON s.order_id = o.id
+-- ↓ filtre koşulu
 WHERE u.full_name LIKE '%' || ? || '%'
+-- ↓ sıralama
 ORDER BY o.order_date DESC
+-- ↓ satır sınırı
 LIMIT 50;
 
 
@@ -4188,12 +4969,24 @@ LIMIT 50;
 --  Teknik  : Parametreli sorgu, WHERE
 --  Parametre: durum, kanal (uygulamada bağlanır)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 63 · Durum ve kanala göre siparişler
+-- ==========================================================================
+-- Amaç    : Sipariş durumu ve kanalı birlikte filtreler (parametreli).
+-- Teknik  : Parametreli sorgu, WHERE
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT o.order_no, date(o.order_date) AS tarih, u.full_name AS musteri,
        o.channel AS kanal, o.status AS durum
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ filtre koşulu
 WHERE o.status = ? AND o.channel = ?
+-- ↓ sıralama
 ORDER BY o.order_date DESC
+-- ↓ satır sınırı
 LIMIT 100;
 
 
@@ -4207,17 +5000,32 @@ LIMIT 100;
 --  Amaç    : Ödev sorusu: Bu ay en çok hangi ürün satıldı?
 --  Teknik  : JOIN, GROUP BY, SUM, ORDER BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 64 · Bu ay en çok satılan ürünler
+-- ==========================================================================
+-- Amaç    : Ödev sorusu: Bu ay en çok hangi ürün satıldı?
+-- Teknik  : JOIN, GROUP BY, SUM, ORDER BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.sku, p.name AS urun, c.name AS kategori,
        SUM(oi.quantity) AS satilan_adet,
        SUM(oi.quantity * oi.unit_price_kurus) / 100 AS ciro_tl
+-- ↓ ana tablo
 FROM order_items oi
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = oi.order_id
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = oi.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ filtre koşulu
 WHERE o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
   AND strftime('%Y-%m', o.order_date) = strftime('%Y-%m', 'now')
+-- ↓ gruplama
 GROUP BY p.id
+-- ↓ sıralama
 ORDER BY satilan_adet DESC, ciro_tl DESC
+-- ↓ satır sınırı
 LIMIT 10;
 
 
@@ -4226,16 +5034,30 @@ LIMIT 10;
 --  Amaç    : Ödev sorusu: Bu ay en çok hangi müşteri alışveriş yaptı?
 --  Teknik  : JOIN, GROUP BY, SUM, COUNT DISTINCT
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 65 · Bu ay en çok alışveriş yapan müşteriler
+-- ==========================================================================
+-- Amaç    : Ödev sorusu: Bu ay en çok hangi müşteri alışveriş yaptı?
+-- Teknik  : JOIN, GROUP BY, SUM, COUNT DISTINCT
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.id AS musteri_no, u.full_name AS musteri, u.email,
        COUNT(DISTINCT o.id) AS siparis_sayisi,
        SUM(oi.quantity * oi.unit_price_kurus) / 100 AS harcama_tl
+-- ↓ ana tablo
 FROM orders o
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = o.customer_id
+-- ↓ ilişkili tabloyu bağla
 JOIN order_items oi ON oi.order_id = o.id
+-- ↓ filtre koşulu
 WHERE o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
   AND strftime('%Y-%m', o.order_date) = strftime('%Y-%m', 'now')
+-- ↓ gruplama
 GROUP BY u.id
+-- ↓ sıralama
 ORDER BY harcama_tl DESC
+-- ↓ satır sınırı
 LIMIT 10;
 
 
@@ -4244,13 +5066,23 @@ LIMIT 10;
 --  Amaç    : Ödev sorusu: Bu ay toplam kaç satış yapıldı?
 --  Teknik  : COUNT, SUM, AVG, ROUND
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 66 · Bu ayın satış özeti
+-- ==========================================================================
+-- Amaç    : Ödev sorusu: Bu ay toplam kaç satış yapıldı?
+-- Teknik  : COUNT, SUM, AVG, ROUND
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT COUNT(*) AS satis_adedi,
        SUM(s.total_kurus) / 100 AS toplam_ciro_tl,
        SUM(s.discount_kurus) / 100 AS toplam_indirim_tl,
        ROUND(AVG(s.total_kurus) / 100.0, 2) AS ortalama_sepet_tl,
        COUNT(DISTINCT o.customer_id) AS farkli_musteri
+-- ↓ ana tablo
 FROM sales s
+-- ↓ ilişkili tabloyu bağla
 JOIN orders o ON o.id = s.order_id
+-- ↓ filtre koşulu
 WHERE strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now');
 
 
@@ -4259,6 +5091,13 @@ WHERE strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now');
 --  Amaç    : Ödev sorusu: Hangi kasiyer en çok satış yaptı?
 --  Teknik  : LEFT JOIN, koşullu SUM (CASE WHEN)
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 67 · Kasiyer performansı
+-- ==========================================================================
+-- Amaç    : Ödev sorusu: Hangi kasiyer en çok satış yaptı?
+-- Teknik  : LEFT JOIN, koşullu SUM (CASE WHEN)
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT c.employee_no, u.full_name AS kasiyer, b.name AS sube,
        COUNT(s.id) AS toplam_satis,
        SUM(s.total_kurus) / 100 AS toplam_ciro_tl,
@@ -4266,12 +5105,19 @@ SELECT c.employee_no, u.full_name AS kasiyer, b.name AS sube,
                 THEN 1 ELSE 0 END) AS bu_ay_satis,
        SUM(CASE WHEN strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now')
                 THEN s.total_kurus ELSE 0 END) / 100 AS bu_ay_ciro_tl
+-- ↓ ana tablo
 FROM cashiers c
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = c.user_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = c.branch_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN orders o ON o.cashier_id = c.id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN sales s ON s.order_id = o.id
+-- ↓ gruplama
 GROUP BY c.id
+-- ↓ sıralama
 ORDER BY toplam_ciro_tl DESC;
 
 
@@ -4280,6 +5126,13 @@ ORDER BY toplam_ciro_tl DESC;
 --  Amaç    : Ödev sorusu: Kategori bazında en çok hangi ürün alındı?
 --  Teknik  : Window ROW_NUMBER, PARTITION BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 68 · Kategori bazında en çok satılan ürün
+-- ==========================================================================
+-- Amaç    : Ödev sorusu: Kategori bazında en çok hangi ürün alındı?
+-- Teknik  : Window ROW_NUMBER, PARTITION BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ geçici sonuç kümesi (CTE)
 WITH kategori_satislari AS (
     SELECT COALESCE(ust.id, c.id) AS ust_kategori_id,
            COALESCE(ust.name, c.name) AS ust_kategori,
@@ -4295,9 +5148,13 @@ WITH kategori_satislari AS (
     WHERE o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
     GROUP BY COALESCE(ust.id, c.id), p.id
 )
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT ust_kategori AS kategori, urun AS en_cok_satan, adet AS toplam_adet
+-- ↓ ana tablo
 FROM kategori_satislari
+-- ↓ filtre koşulu
 WHERE sira = 1
+-- ↓ sıralama
 ORDER BY adet DESC;
 
 
@@ -4306,6 +5163,13 @@ ORDER BY adet DESC;
 --  Amaç    : Ek rapor: Bu ay ve geçen ayın aynı dönemi şube bazında.
 --  Teknik  : Koşullu SUM (CASE WHEN), GROUP BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 69 · Şube bazında ciro karşılaştırması
+-- ==========================================================================
+-- Amaç    : Ek rapor: Bu ay ve geçen ayın aynı dönemi şube bazında.
+-- Teknik  : Koşullu SUM (CASE WHEN), GROUP BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube,
        SUM(CASE WHEN strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now')
                 THEN s.total_kurus ELSE 0 END) / 100 AS bu_ay_tl,
@@ -4313,10 +5177,15 @@ SELECT b.name AS sube,
                  AND CAST(strftime('%d', s.sale_date) AS INTEGER) <= CAST(strftime('%d', 'now') AS INTEGER)
                 THEN s.total_kurus ELSE 0 END) / 100 AS gecen_ay_tl,
        COUNT(CASE WHEN strftime('%Y-%m', s.sale_date) = strftime('%Y-%m', 'now') THEN 1 END) AS bu_ay_satis
+-- ↓ ana tablo
 FROM branches b
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN orders o ON o.branch_id = b.id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN sales s ON s.order_id = o.id
+-- ↓ gruplama
 GROUP BY b.id
+-- ↓ sıralama
 ORDER BY bu_ay_tl DESC;
 
 
@@ -4325,15 +5194,28 @@ ORDER BY bu_ay_tl DESC;
 --  Amaç    : Ek rapor: tedarik uyarısı listesi.
 --  Teknik  : WHERE, INNER JOIN, türetilmiş sütun
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 70 · Kritik stok seviyesindeki ürünler
+-- ==========================================================================
+-- Amaç    : Ek rapor: tedarik uyarısı listesi.
+-- Teknik  : WHERE, INNER JOIN, türetilmiş sütun
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT b.name AS sube, p.sku, p.name AS urun,
        i.quantity AS mevcut_stok, i.reorder_level AS kritik_seviye,
        (i.reorder_level - i.quantity) AS eksik_miktar,
        sup.name AS tedarikci
+-- ↓ ana tablo
 FROM inventory i
+-- ↓ ilişkili tabloyu bağla
 JOIN products p ON p.id = i.product_id
+-- ↓ ilişkili tabloyu bağla
 JOIN branches b ON b.id = i.branch_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN suppliers sup ON sup.id = p.supplier_id
+-- ↓ filtre koşulu
 WHERE i.quantity <= i.reorder_level
+-- ↓ sıralama
 ORDER BY eksik_miktar DESC, p.name;
 
 
@@ -4342,18 +5224,32 @@ ORDER BY eksik_miktar DESC, p.name;
 --  Amaç    : Ek rapor: birim kâr ve toplam kâr sıralaması.
 --  Teknik  : LEFT JOIN, aritmetik, GROUP BY
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 71 · En kârlı ürünler
+-- ==========================================================================
+-- Amaç    : Ek rapor: birim kâr ve toplam kâr sıralaması.
+-- Teknik  : LEFT JOIN, aritmetik, GROUP BY
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT p.name AS urun, c.name AS kategori,
        p.price_kurus / 100 AS fiyat_tl, p.cost_kurus / 100 AS maliyet_tl,
        (p.price_kurus - p.cost_kurus) / 100 AS birim_kar_tl,
        ROUND(100.0 * (p.price_kurus - p.cost_kurus) / p.price_kurus, 1) AS marj_yuzde,
        COALESCE(SUM(oi.quantity), 0) AS satilan_adet,
        COALESCE(SUM(oi.quantity * (oi.unit_price_kurus - p.cost_kurus)), 0) / 100 AS toplam_kar_tl
+-- ↓ ana tablo
 FROM products p
+-- ↓ ilişkili tabloyu bağla
 JOIN categories c ON c.id = p.category_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN order_items oi ON oi.product_id = p.id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN orders o ON o.id = oi.order_id AND o.status IN ('PAID', 'SHIPPED', 'COMPLETED')
+-- ↓ gruplama
 GROUP BY p.id
+-- ↓ sıralama
 ORDER BY toplam_kar_tl DESC
+-- ↓ satır sınırı
 LIMIT 10;
 
 
@@ -4362,6 +5258,13 @@ LIMIT 10;
 --  Amaç    : Ek rapor: nakit/kart/online oranları.
 --  Teknik  : CASE WHEN, skaler alt sorgu, yüzde
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 72 · Ödeme yöntemi dağılımı
+-- ==========================================================================
+-- Amaç    : Ek rapor: nakit/kart/online oranları.
+-- Teknik  : CASE WHEN, skaler alt sorgu, yüzde
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT CASE pm.method
            WHEN 'CASH' THEN 'Nakit'
            WHEN 'CARD' THEN 'Kredi/Banka Kartı'
@@ -4373,9 +5276,13 @@ SELECT CASE pm.method
        ROUND(100.0 * SUM(pm.amount_kurus) /
              (SELECT SUM(amount_kurus) FROM payments
                WHERE strftime('%Y-%m', paid_at) = strftime('%Y-%m', 'now')), 1) AS pay_yuzde
+-- ↓ ana tablo
 FROM payments pm
+-- ↓ filtre koşulu
 WHERE strftime('%Y-%m', pm.paid_at) = strftime('%Y-%m', 'now')
+-- ↓ gruplama
 GROUP BY pm.method
+-- ↓ sıralama
 ORDER BY toplam_tl DESC;
 
 
@@ -4384,6 +5291,13 @@ ORDER BY toplam_tl DESC;
 --  Amaç    : Ek rapor (klinik): son aşısı 365 günden eski veya hiç aşısı olmayanlar.
 --  Teknik  : CTE, LEFT JOIN, julianday tarih farkı
 -- -----------------------------------------------------------------------------
+-- ==========================================================================
+-- SORGU 73 · Aşısı geciken hayvanlar
+-- ==========================================================================
+-- Amaç    : Ek rapor (klinik): son aşısı 365 günden eski veya hiç aşısı olmayanlar.
+-- Teknik  : CTE, LEFT JOIN, julianday tarih farkı
+-- Tip     : SELECT — panelden çalıştırılabilir
+-- ↓ geçici sonuç kümesi (CTE)
 WITH son_asi AS (
     SELECT ap.pet_id, MAX(ap.scheduled_at) AS son_tarih
     FROM prescriptions pr
@@ -4393,16 +5307,22 @@ WITH son_asi AS (
     WHERE p.category_id = 8
     GROUP BY ap.pet_id
 )
+-- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 SELECT u.full_name AS sahip, pet.name AS hayvan, pet.species AS tur, pet.breed AS irk,
        COALESCE(date(sa.son_tarih), 'Hiç aşı kaydı yok') AS son_asi,
        CASE WHEN sa.son_tarih IS NULL THEN 'Aşı kaydı yok'
             ELSE CAST(julianday('now') - julianday(sa.son_tarih) AS INTEGER) || ' gün geçti'
        END AS durum
+-- ↓ ana tablo
 FROM pets pet
+-- ↓ ilişkili tabloyu bağla
 JOIN users u ON u.id = pet.owner_id
+-- ↓ ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)
 LEFT JOIN son_asi sa ON sa.pet_id = pet.id
+-- ↓ filtre koşulu
 WHERE sa.son_tarih IS NULL
    OR julianday('now') - julianday(sa.son_tarih) > 365
+-- ↓ sıralama
 ORDER BY sa.son_tarih ASC NULLS FIRST;
 
 
@@ -4422,6 +5342,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : INSERT
 --  Ekran   : Yönetim > Ürünler > Yeni ürün
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 74 · INSERT — yeni ürün kaydı
+--   -- ==========================================================================
+--   -- Amaç    : Admin > Ürünler > Yeni ürün ekranında çalışır.
+--   -- Teknik  : INSERT
+--   -- Tip     : INSERT — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranındaki form tarafından çalıştırılır; SQL panelinden doğrudan çalıştırılamaz.
+--   -- ↓ yeni kayıt eklenecek tablo
 --   INSERT INTO products (sku, name, category_id, supplier_id, unit,
 --                         price_kurus, cost_kurus, requires_prescription, is_active)
 --   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -4433,7 +5361,16 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : INSERT ... SELECT
 --  Ekran   : Yönetim > Ürünler > Yeni ürün
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 75 · INSERT — yeni şube stok satırı
+--   -- ==========================================================================
+--   -- Amaç    : Ürün eklendiğinde her şube için stok satırı açılır (aynı transaction).
+--   -- Teknik  : INSERT ... SELECT
+--   -- Tip     : INSERT — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranındaki form tarafından çalıştırılır; SQL panelinden doğrudan çalıştırılamaz.
+--   -- ↓ yeni kayıt eklenecek tablo
 --   INSERT INTO inventory (product_id, branch_id, quantity, reorder_level)
+--   -- ↓ döndürülecek sütunlar ve hesaplanan alanlar
 --   SELECT ?, id, 0, 15 FROM branches
 
 
@@ -4443,6 +5380,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : INSERT
 --  Ekran   : Mağaza > Siparişi tamamla
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 76 · INSERT — yeni sipariş başlığı
+--   -- ==========================================================================
+--   -- Amaç    : Müşteri siparişi verdiğinde çalışır.
+--   -- Teknik  : INSERT
+--   -- Tip     : INSERT — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranındaki form tarafından çalıştırılır; SQL panelinden doğrudan çalıştırılamaz.
+--   -- ↓ yeni kayıt eklenecek tablo
 --   INSERT INTO orders (order_no, customer_id, branch_id, cashier_id,
 --                       channel, status, notes)
 --   VALUES (?, ?, ?, NULL, 'ONLINE', 'PAID', ?)
@@ -4454,6 +5399,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : INSERT (toplu)
 --  Ekran   : Mağaza > Siparişi tamamla / POS
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 77 · INSERT — sipariş kalemleri (toplu)
+--   -- ==========================================================================
+--   -- Amaç    : Sepetteki tüm kalemler tek executemany ile yazılır.
+--   -- Teknik  : INSERT (toplu)
+--   -- Tip     : INSERT — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranındaki form tarafından çalıştırılır; SQL panelinden doğrudan çalıştırılamaz.
+--   -- ↓ yeni kayıt eklenecek tablo
 --   INSERT INTO order_items (order_id, product_id, quantity, unit_price_kurus)
 --   VALUES (?, ?, ?, ?)
 --   -- executemany: sepetteki her kalem için tekrarlanır
@@ -4465,8 +5418,17 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : INSERT
 --  Ekran   : Mağaza > Siparişi tamamla / POS
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 78 · INSERT — satış ve ödeme kaydı
+--   -- ==========================================================================
+--   -- Amaç    : Sipariş onaylanınca fatura ve ödeme satırı oluşur.
+--   -- Teknik  : INSERT
+--   -- Tip     : INSERT — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranındaki form tarafından çalıştırılır; SQL panelinden doğrudan çalıştırılamaz.
+--   -- ↓ yeni kayıt eklenecek tablo
 --   INSERT INTO sales (order_id, invoice_no, subtotal_kurus, discount_kurus, total_kurus)
 --   VALUES (?, ?, ?, ?, ?);
+--   -- ↓ yeni kayıt eklenecek tablo
 --   INSERT INTO payments (sale_id, method, amount_kurus, reference)
 --   VALUES (?, ?, ?, ?)
 
@@ -4477,6 +5439,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : UPDATE
 --  Ekran   : Yönetim > Ürünler > Düzenle
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 79 · UPDATE — ürün fiyat ve bilgisi güncelleme
+--   -- ==========================================================================
+--   -- Amaç    : Yönetim > Ürünler > Düzenle ekranında çalışır.
+--   -- Teknik  : UPDATE
+--   -- Tip     : UPDATE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; WHERE koşulu kaydı tekilleştirir.
+--   -- ↓ güncellenecek tablo
 --   UPDATE products
 --      SET sku = ?, name = ?, category_id = ?, supplier_id = ?, unit = ?,
 --          price_kurus = ?, cost_kurus = ?, requires_prescription = ?, is_active = ?
@@ -4489,6 +5459,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : UPDATE
 --  Ekran   : Yönetim > Stok
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 80 · UPDATE — stok miktarı güncelleme
+--   -- ==========================================================================
+--   -- Amaç    : Yönetim > Stok ekranında miktar ve kritik seviye güncellenir.
+--   -- Teknik  : UPDATE
+--   -- Tip     : UPDATE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; WHERE koşulu kaydı tekilleştirir.
+--   -- ↓ güncellenecek tablo
 --   UPDATE inventory
 --      SET quantity = ?, reorder_level = COALESCE(?, reorder_level),
 --          updated_at = datetime('now')
@@ -4501,6 +5479,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : UPDATE
 --  Ekran   : Yönetim > Sipariş detayı
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 81 · UPDATE — sipariş durumu değiştirme
+--   -- ==========================================================================
+--   -- Amaç    : Yönetim > Sipariş detayı ekranında durum güncellenir.
+--   -- Teknik  : UPDATE
+--   -- Tip     : UPDATE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; WHERE koşulu kaydı tekilleştirir.
+--   -- ↓ güncellenecek tablo
 --   UPDATE orders SET status = ? WHERE id = ?
 
 
@@ -4510,6 +5496,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : UPDATE
 --  Ekran   : Yönetim > Kullanıcılar
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 82 · UPDATE — kullanıcıyı pasife alma
+--   -- ==========================================================================
+--   -- Amaç    : Yönetim > Kullanıcılar ekranında hesap durumu ters çevrilir.
+--   -- Teknik  : UPDATE
+--   -- Tip     : UPDATE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; WHERE koşulu kaydı tekilleştirir.
+--   -- ↓ güncellenecek tablo
 --   UPDATE users SET is_active = 1 - is_active WHERE id = ?
 
 
@@ -4519,6 +5513,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : UPDATE
 --  Ekran   : Veteriner > Muayene
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 83 · UPDATE — muayene kaydı
+--   -- ==========================================================================
+--   -- Amaç    : Veteriner ekranında teşhis, not ve ücret kaydedilir.
+--   -- Teknik  : UPDATE
+--   -- Tip     : UPDATE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; WHERE koşulu kaydı tekilleştirir.
+--   -- ↓ güncellenecek tablo
 --   UPDATE appointments
 --      SET status = ?, diagnosis = ?, notes = ?, fee_kurus = ?
 --    WHERE id = ?
@@ -4530,6 +5532,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : DELETE
 --  Ekran   : Yönetim > Kategoriler
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 84 · DELETE — kategori silme
+--   -- ==========================================================================
+--   -- Amaç    : Yönetim > Kategoriler ekranında çalışır (FK RESTRICT korumalı).
+--   -- Teknik  : DELETE
+--   -- Tip     : DELETE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; şartname gereği silme işlemi yalnızca yetkili formdan yapılır.
+--   -- ↓ silinecek kayıtların tablosu
 --   DELETE FROM categories WHERE id = ?
 
 
@@ -4539,8 +5549,17 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : DELETE, UPDATE (fallback)
 --  Ekran   : Yönetim > Ürünler > Sil
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 85 · DELETE — ürün silme / pasife alma
+--   -- ==========================================================================
+--   -- Amaç    : Ürün silinir; geçmiş siparişte varsa FK hatası yakalanıp pasife alınır.
+--   -- Teknik  : DELETE, UPDATE (fallback)
+--   -- Tip     : DELETE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; şartname gereği silme işlemi yalnızca yetkili formdan yapılır.
+--   -- ↓ silinecek kayıtların tablosu
 --   DELETE FROM products WHERE id = ?;
 --   -- FOREIGN KEY hatası durumunda:
+--   -- ↓ güncellenecek tablo
 --   UPDATE products SET is_active = 0 WHERE id = ?
 
 
@@ -4550,6 +5569,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : DELETE, trigger
 --  Ekran   : Yönetim > Sipariş detayı
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 86 · DELETE — sipariş kalemi silme (stok iadesi)
+--   -- ==========================================================================
+--   -- Amaç    : Kalem silindiğinde stok geri eklenir (trigger).
+--   -- Teknik  : DELETE, trigger
+--   -- Tip     : DELETE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; şartname gereği silme işlemi yalnızca yetkili formdan yapılır.
+--   -- ↓ silinecek kayıtların tablosu
 --   DELETE FROM order_items WHERE id = ?;
 --   -- trg_order_items_stock_back trigger'ı stoğu geri ekler
 
@@ -4560,6 +5587,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : DELETE, WHERE
 --  Ekran   : Yönetim > Stok (ürün çıkarma)
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 87 · DELETE — ürünü bir şubeden çıkarma
+--   -- ==========================================================================
+--   -- Amaç    : Şube stok listesinden bir ürünün kaydı kaldırılır (şube kapanışı / ürün çıkarma). orders/order_items geçmişi etkilenmez (ON DELETE CASCADE yalnızca bu köprü satırını siler).
+--   -- Teknik  : DELETE, WHERE
+--   -- Tip     : DELETE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; şartname gereği silme işlemi yalnızca yetkili formdan yapılır.
+--   -- ↓ silinecek kayıtların tablosu
 --   DELETE FROM inventory WHERE product_id = ? AND branch_id = ?
 
 
@@ -4569,6 +5604,14 @@ ORDER BY sa.son_tarih ASC NULLS FIRST;
 --  Teknik  : DELETE, WHERE (tarih koşulu)
 --  Ekran   : Bakım betiği (Scripts/archive_log.py)
 -- -----------------------------------------------------------------------------
+--   -- ==========================================================================
+--   -- SORGU 88 · DELETE — süresi geçmiş SQL günlüğü
+--   -- ==========================================================================
+--   -- Amaç    : query_log arşivleme: 90 günden eski denetim kayıtları temizlenir.
+--   -- Teknik  : DELETE, WHERE (tarih koşulu)
+--   -- Tip     : DELETE — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)
+--   -- Not     : Bu ifade yönetim ekranında çalışır; şartname gereği silme işlemi yalnızca yetkili formdan yapılır.
+--   -- ↓ silinecek kayıtların tablosu
 --   DELETE FROM query_log
 --    WHERE executed_at < datetime('now', '-90 days')
 

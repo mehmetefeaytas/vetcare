@@ -751,6 +751,19 @@ ORDER BY adet DESC;</pre>
     <figure>{_img_tag("13-login.png", "Giriş ekranı")}
       <figcaption>Şekil 12. Giriş ekranı ve demo hesapları.</figcaption></figure>
   </div>
+  <figure>
+    {_img_tag("14-operations.png", "İşlem kapsamı — 8 işlem ve canlı kanıt sayacı")}
+    <figcaption>Şekil 13. İşlem kapsamı sayfası: ekleme, silme, güncelleme,
+    listeleme, sorgulama, analiz, görselleştirme ve raporlama; her biri ekranı,
+    örnek SQL'i ve query_log'dan okunan canlı çalışma sayısıyla.</figcaption>
+  </figure>
+  <div class="screen-grid">
+    <figure>{_img_tag("15-appointment-form.png", "Randevu alma formu")}
+      <figcaption>Şekil 14. Randevu formu: hayvan, şube, hekim, tarih, saat ve
+      muayene nedeni; çalışma saatleri ve kurallar yanda.</figcaption></figure>
+    <figure>{_img_tag("16-my-appointments.png", "Randevularım")}
+      <figcaption>Şekil 15. Müşterinin randevu listesi; iptal ve erteleme.</figcaption></figure>
+  </div>
 
   <h3>7.3 Dashboard: KPI ve grafikler</h3>
   <p>

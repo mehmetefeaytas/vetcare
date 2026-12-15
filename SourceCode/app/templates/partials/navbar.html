@@ -57,6 +57,8 @@
             {% if 'customer' in current_roles %}
               <li><a class="dropdown-item" href="{{ url_for('shop.my_orders') }}">Siparişlerim</a></li>
               <li><a class="dropdown-item" href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('shop.my_appointments') }}">Randevularım</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('shop.appointment_new') }}">Randevu al</a></li>
             {% endif %}
             {% if 'admin' in current_roles %}
               <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}">Yönetim paneli</a></li>
@@ -93,6 +95,8 @@
       {% if current_user and 'customer' in current_roles %}
         <a href="{{ url_for('shop.my_orders') }}">Siparişlerim</a>
         <a href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a>
+        <a class="{{ 'active' if request.endpoint in ('shop.my_appointments', 'shop.appointment_new') }}"
+           href="{{ url_for('shop.my_appointments') }}">Randevularım</a>
       {% endif %}
       {% if current_user and 'admin' in current_roles %}
         <a href="{{ url_for('admin.dashboard') }}">Yönetim paneli</a>

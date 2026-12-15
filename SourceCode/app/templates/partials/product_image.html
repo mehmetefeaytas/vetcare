@@ -1,0 +1,128 @@
+{#- ===========================================================================
+    Ürün görselleri — kategoriye göre gerçek fotoğraf, yoksa SVG illüstrasyon.
+
+    Neden hibrit?
+      · Wikimedia Commons / Openverse'tan alınan açık lisanslı fotoğraflar
+        (10 kategori) gerçek ürün dokusunu veriyor: mama tanesi, blister,
+        flakon, tasma, şampuan...
+      · Fotoğraf bulunamayan kategoriler (oyuncak, kedi kumu) için SVG
+        ambalaj illüstrasyonu üretiliyor; liste hiçbir zaman boş kutu göstermez.
+
+    Kullanım:  {{ product_image(p, 300) }}
+    Lisans listesi: app/image_credits.py + /gorsel-kaynaklari
+    =========================================================================== -#}
+
+{#- fotoğrafı olan kategoriler -#}
+{%- set PHOTO_SLUGS = {
+  'Kedi Maması': 'kedi-mamasi',
+  'Köpek Maması': 'kopek-mamasi',
+  'Kuş Yemi': 'kus-yemi',
+  'Antibiyotik': 'antibiyotik',
+  'Parazit Kontrolü': 'parazit',
+  'Aşı': 'asi',
+  'Vitamin & Mineral': 'vitamin',
+  'Eklem & Kemik': 'eklem',
+  'Tasma & Gezdirme': 'tasma',
+  'Bakım & Hijyen': 'bakim',
+} -%}
+
+{#- fotoğrafı olmayan kategoriler için SVG ailesi -#}
+{%- macro _family(cat) -%}
+  {%- if cat == 'Oyuncak' -%}toy
+  {%- elif cat == 'Kedi Kumu' -%}litter
+  {%- else -%}box
+  {%- endif -%}
+{%- endmacro -%}
+
+{% macro product_image(product, size=300) -%}
+  {%- set cat = product['category_name'] -%}
+  {%- set slug = PHOTO_SLUGS.get(cat) -%}
+  {%- set seed = product['id'] | int -%}
+
+  {#- ürün adı kategoriyle çelişiyorsa ad kazanır (örn. "Kiltix Tasma Köpek"
+      parazit kategorisinde olsa da tasma fotoğrafı göstermeli) -#}
+  {%- set n = (product['name'] or '')|lower -%}
+  {%- if 'tasma' in n -%}{% set slug = 'tasma' %}
+  {%- elif 'şampuan' in n or 'sampuan' in n or 'pudra' in n or 'tarak' in n -%}{% set slug = 'bakim' %}
+  {%- elif 'kum' in n -%}{% set slug = 'kedi-kumu' %}{% set slug = none %}
+  {%- elif 'oyuncak' in n or 'tüylü olta' in n or 'top' in n -%}{% set slug = none %}
+  {%- elif 'tablet' in n and cat == 'Parazit Kontrolü' -%}{% set slug = 'antibiyotik' %}
+  {%- endif -%}
+
+  {%- if slug -%}
+    {#- her kategori için 3 gerçek kırpım varyasyonu var; ürün id'si seçer -#}
+    {%- set variant = seed % 3 -%}
+    {%- set fname = slug ~ ('.jpg' if variant == 0 else '-' ~ (variant + 1) ~ '.jpg') -%}
+    <img src="{{ url_for('static', filename='img/products/' ~ fname) }}"
+         alt="{{ product['name'] }}"
+         width="{{ size }}" height="{{ size }}" loading="lazy" decoding="async"
+         style="display:block;width:100%;height:100%;object-fit:cover">
+  {%- else -%}
+    {#- SVG ambalaj illüstrasyonu -#}
+    {%- set fam = _family(cat) -%}
+    {%- set pal = {
+        'toy':    [('#fbd5dc', '#e89aa6'), ('#dbeafe', '#9db8dd'), ('#dcf5e3', '#9fceb0')],
+        'litter': [('#e2e8f0', '#aab7c6'), ('#eef2e6', '#c0cbb0'), ('#e9e4f2', '#b9aed0')],
+        'box':    [('#e5e7eb', '#9ca3af')],
+    }[fam] -%}
+    {%- set base, dark = pal[seed % (pal | length)] -%}
+    <svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"
+         role="img" aria-label="{{ product['name'] }}" style="display:block">
+      <defs>
+        <linearGradient id="bg{{ product['id'] }}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fbfbfc"/><stop offset="100%" stop-color="#f1f2f4"/>
+        </linearGradient>
+        <linearGradient id="m{{ product['id'] }}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="{{ base }}"/><stop offset="100%" stop-color="{{ dark }}"/>
+        </linearGradient>
+        <filter id="sh{{ product['id'] }}" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#1c1c21" flood-opacity=".14"/>
+        </filter>
+      </defs>
+      <rect width="300" height="300" fill="url(#bg{{ product['id'] }})"/>
+      <g filter="url(#sh{{ product['id'] }})">
+      {%- if fam == 'toy' -%}
+        {#- oyuncak top: renkli şeritli #}
+        <circle cx="132" cy="176" r="56" fill="url(#m{{ product['id'] }})"/>
+        <path d="M76 176 q56 -26 112 0" fill="none" stroke="#ffffffcc" stroke-width="8"/>
+        <path d="M84 200 q48 -18 96 0" fill="none" stroke="#ffffff99" stroke-width="6"/>
+        {#- tüylü olta: çubuk + tüyler #}
+        <g transform="translate(196 74) rotate(16)">
+          <rect x="-4" y="0" width="8" height="72" rx="4" fill="#b08a5f"/>
+          <g transform="translate(0 72)">
+            {%- for a in [-34, -16, 4, 24, 42] -%}
+              <path d="M0 0 q{{ a * 0.75 }} 18 {{ a }} 34" fill="none"
+                    stroke="{{ '#f472b6' if loop.index % 2 else '#fb923c' }}"
+                    stroke-width="6" stroke-linecap="round"/>
+            {%- endfor -%}
+            <path d="M-30 6 q30 14 60 0" fill="none" stroke="#e5e7eb" stroke-width="3"/>
+          </g>
+        </g>
+      {%- elif fam == 'litter' -%}
+        <path d="M96 116 h108 l10 112 a12 12 0 0 1 -12 12 h-104 a12 12 0 0 1 -12 -12 z"
+              fill="url(#m{{ product['id'] }})"/>
+        <path d="M96 116 h108 l-5 20 h-98 z" fill="#00000018"/>
+        <rect x="112" y="158" width="76" height="52" rx="7" fill="#ffffffdd"/>
+        <path d="M124 176 h52 M124 190 h38" stroke="{{ dark }}" stroke-width="3.5"
+              stroke-linecap="round" opacity=".5"/>
+        <g fill="{{ dark }}" opacity=".55">
+          {%- for i in range(9) -%}
+            <circle cx="{{ 118 + (i * 37) % 70 }}" cy="{{ 220 + (i * 23) % 22 }}" r="2.6"/>
+          {%- endfor -%}
+        </g>
+      {%- else -%}
+        <path d="M84 128 l66 -26 l66 26 v96 l-66 26 l-66 -26 z" fill="url(#m{{ product['id'] }})"/>
+        <path d="M84 128 l66 26 l66 -26" fill="none" stroke="{{ dark }}" stroke-width="3" opacity=".5"/>
+        <rect x="120" y="176" width="60" height="40" rx="5" fill="#ffffffe0"/>
+      {%- endif -%}
+      </g>
+      {%- if product['requires_prescription'] -%}
+        <g transform="translate(252 50)">
+          <circle cx="0" cy="0" r="15" fill="#fff" stroke="#e01e2b" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-family="Inter, Arial, sans-serif"
+                font-size="12" font-weight="700" fill="#e01e2b">Rx</text>
+        </g>
+      {%- endif -%}
+    </svg>
+  {%- endif -%}
+{%- endmacro %}

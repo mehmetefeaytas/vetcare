@@ -20,6 +20,104 @@ from __future__ import annotations
 from typing import Any
 
 
+
+# ---------------------------------------------------------------------------
+# SQL yorumlayıcı
+# ---------------------------------------------------------------------------
+# Her sorgunun başına ne yaptığını anlatan bir blok, gövdesine de satır satır
+# açıklama ekler. Böylece arayüzdeki "SQL kodu" alanı ve TumKodlar.sql
+# kendi kendini açıklayan bir dokümana dönüşür.
+#
+# Sözlük: anahtar kelime -> (üst satır yorumu, satır sonu yorumu)
+_LINE_HINTS = {
+    "SELECT":   ("döndürülecek sütunlar ve hesaplanan alanlar", "hangi bilgiler listelenecek"),
+    "FROM":     ("ana tablo", "kayıtların geldiği tablo"),
+    "JOIN":     ("ilişkili tabloyu bağla", "aradaki anahtar/yabancı anahtar eşleşmesi"),
+    "LEFT JOIN": ("ilişkili tabloyu bağla (eşleşme olmasa da satır kalsın)", "LEFT JOIN: boş taraf NULL döner"),
+    "INNER JOIN": ("ilişkili tabloyu bağla (yalnızca eşleşenler)", "INNER JOIN: iki tarafta da kayıt şart"),
+    "WHERE":    ("filtre koşulu", "hangi kayıtlar seçilecek"),
+    "GROUP BY": ("gruplama", "her grup için tek satır üretilir"),
+    "HAVING":   ("grup filtresi", "gruplandıktan sonra eleme"),
+    "ORDER BY": ("sıralama", "sonuç sırası"),
+    "LIMIT":    ("satır sınırı", "fazla kaydı kırp"),
+    "UNION":    ("ikinci sonuç kümesi", "iki sonucu alt alta birleştir"),
+    "WITH":     ("geçici sonuç kümesi (CTE)", "alt sorguya isim ver"),
+    "INSERT INTO": ("yeni kayıt eklenecek tablo", "INSERT: kayıt oluşturma"),
+    "UPDATE":   ("güncellenecek tablo", "UPDATE: mevcut kaydı değiştirme"),
+    "DELETE FROM": ("silinecek kayıtların tablosu", "DELETE: kayıt silme"),
+}
+
+_DML_NOTES = {
+    "INSERT": "Bu ifade yönetim ekranındaki form tarafından çalıştırılır; "
+              "SQL panelinden doğrudan çalıştırılamaz.",
+    "UPDATE": "Bu ifade yönetim ekranında çalışır; WHERE koşulu kaydı tekilleştirir.",
+    "DELETE": "Bu ifade yönetim ekranında çalışır; şartname gereği silme işlemi "
+              "yalnızca yetkili formdan yapılır.",
+}
+
+
+def _strip_comments(sql: str) -> str:
+    """Teknik sayımı yorumlardan etkilenmesin diye yorumları temizler."""
+    out = []
+    for line in sql.splitlines():
+        code = line.split("--", 1)[0]
+        if code.strip():
+            out.append(code)
+    return "\n".join(out)
+
+
+def annotate_sql(sql: str, *, title: str, purpose: str, technique: str,
+                 qid: int, kind: str = "SELECT",
+                 statement: str = "SELECT") -> str:
+    """Sorguya açıklayıcı yorumlar ekler.
+
+    · Baş sorgu bloğu: numara, ad, amaç, kullanılan teknik
+    · Gövdedeki her üst düzey anahtar kelimenin üstüne ne yaptığını söyleyen yorum
+    · DML ifadelerinde nerede çalıştığını belirten ek not
+    Satırların girintisi korunur; iç içe (girintili) satırlara dokunulmaz ki
+    alt sorgular dağınık görünmesin.
+    """
+    body = sql.strip("\n")
+    # zaten yorum eklenmişse tekrar ekleme
+    if body.lstrip().startswith("--"):
+        return body
+
+    lines = body.splitlines()
+    out = [
+        f"-- {'=' * 74}",
+        f"-- SORGU {qid} · {title}",
+        f"-- {'=' * 74}",
+        f"-- Amaç    : {purpose}",
+        f"-- Teknik  : {technique}",
+        f"-- Tip     : {'SELECT — panelden çalıştırılabilir' if kind == 'SELECT' else statement + ' — yalnızca kod olarak gösterilir (yönetim ekranında çalışır)'}",
+    ]
+    if kind != "SELECT":
+        out.append(f"-- Not     : {_DML_NOTES.get(statement, '')}")
+
+    for raw in lines:
+        stripped = raw.strip()
+        if not stripped:
+            out.append(raw)
+            continue
+
+        # yalnızca girintisiz (üst düzey) anahtar kelimeler için yorum ekle
+        top_level = raw == raw.lstrip()
+        hint = None
+        for key in ("LEFT JOIN", "INNER JOIN", "INSERT INTO", "DELETE FROM",
+                    "SELECT", "FROM", "JOIN", "WHERE", "GROUP BY", "HAVING",
+                    "ORDER BY", "LIMIT", "UNION", "WITH", "UPDATE"):
+            if stripped.upper().startswith(key):
+                hint = _LINE_HINTS.get(key)
+                break
+
+        if hint and top_level:
+            indent = raw[:len(raw) - len(raw.lstrip())]
+            out.append(f"{indent}-- ↓ {hint[0]}")
+        out.append(raw)
+
+    return "\n".join(out)
+
+
 def q(id: int, title: str, purpose: str, technique: str, category: str,
       sql: str, params: list[dict[str, Any]] | None = None,
       *, kind: str = "SELECT", screen: str | None = None) -> dict:
@@ -31,7 +129,11 @@ def q(id: int, title: str, purpose: str, technique: str, category: str,
     """
     return {
         "id": id, "title": title, "purpose": purpose, "technique": technique,
-        "category": category, "sql": sql.strip(), "params": params or [],
+        "category": category,
+        "sql": annotate_sql(sql, title=title, purpose=purpose,
+                            technique=technique, qid=id, kind=kind,
+                            statement=category),
+        "params": params or [],
         "kind": kind, "screen": screen,
         "runnable": kind == "SELECT",
     }
@@ -1221,7 +1323,7 @@ def stats(conn=None) -> dict:
     found = {key: 0 for key in required}
 
     for item in QUERIES:
-        sql = item["sql"].upper()
+        sql = _strip_comments(item["sql"]).upper()
         tech = item["technique"].upper()
         category = item["category"]
 

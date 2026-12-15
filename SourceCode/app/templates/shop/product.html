@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% from 'partials/icons.html' import icon %}
 {% from 'partials/macros.html' import category_icon %}
+{% from 'partials/product_image.html' import product_image %}
 {% block title %}{{ product['name'] }}{% endblock %}
 
 {% block content %}
@@ -17,8 +18,9 @@
     <div class="card-vet">
       <div class="card-body">
         <div class="d-flex gap-4 align-items-start flex-wrap">
-          <div class="product-thumb rounded-3" style="width:120px;height:120px;border:1px solid var(--border);border-radius:10px">
-            {{ category_icon(product['category_name'], 40) }}
+          <div class="product-thumb rounded-3 flex-shrink-0"
+               style="width:230px;height:230px;border:1px solid var(--border);border-radius:12px">
+            {{ product_image(product, 440) }}
           </div>
           <div class="flex-grow-1 min-w-0">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">

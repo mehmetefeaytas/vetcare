@@ -463,13 +463,21 @@ hr { border-color: var(--border); opacity: 1; }
   transform: translateY(-2px);
 }
 .product-thumb {
-  display: grid; place-items: center;
-  height: 150px;
+  display: block; overflow: hidden;
+  height: 190px;
   color: var(--accent);
-  background: radial-gradient(120px 120px at 50% 50%, #fff 0%, #f4f4f6 100%);
+  background: var(--surface-2);
   border-bottom: 1px solid var(--border-soft);
+  position: relative;
 }
 .product-thumb .icon { width: 46px; height: 46px; stroke-width: 1.25; opacity: .85; }
+.product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* fotoğraf üzerine hafif üst gölge: rx rozeti okunur kalsın */
+.product-thumb::after {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 56px;
+  background: linear-gradient(#0000001f, transparent); pointer-events: none;
+}
+.product-card:hover .product-thumb img { transform: scale(1.06) !important; }
 .product-body {
   padding: 14px 16px 16px; display: flex; flex-direction: column;
   flex: 1; gap: 7px;

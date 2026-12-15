@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% from 'partials/icons.html' import icon %}
 {% from 'partials/macros.html' import category_icon %}
+{% from 'partials/product_image.html' import product_image %}
 {% block title %}Sepet{% endblock %}
 
 {% block content %}
@@ -21,8 +22,8 @@
           {% for item in items %}
             {% set p = item.product %}
             <div class="cart-line">
-              <div class="product-thumb" style="width:56px;height:56px;border:1px solid var(--border);border-radius:8px;flex:0 0 56px">
-                {{ category_icon(p['category_name'], 22) }}
+              <div class="overflow-hidden" style="width:64px;height:64px;border:1px solid var(--border);border-radius:8px;flex:0 0 64px">
+                {{ product_image(p, 64) }}
               </div>
               <div class="flex-grow-1 min-w-0">
                 <a class="fw-semibold d-block text-truncate" style="color:var(--ink);font-size:13.5px"

@@ -32,6 +32,8 @@
     {{ icon('database') }} SQL günlüğü</a>
 
   <div class="admin-section">Kalite</div>
+  <a class="admin-link {{ 'active' if ep == 'admin.operations' }}" href="{{ url_for('admin.operations') }}">
+    {{ icon('check') }} İşlem kapsamı</a>
   <a class="admin-link {{ 'active' if ep == 'quality.business_rules' }}"
      href="{{ url_for('quality.business_rules') }}">{{ icon('shield') }} İş kuralları
      <span class="count">15</span></a>

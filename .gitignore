@@ -37,3 +37,10 @@ Thumbs.db
 !docs/screenshots/*.png
 exports/*.csv
 .vercel
+
+# Sunum ve anlatım belgeleri (kişisel/teslim dışı; betiklerle yeniden üretilir)
+Sunum/
+Proje_Anlatimi.pdf
+Proje_Anlatimi.html
+Sunum_Metni.pdf
+Sunum_Metni.html

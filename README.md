@@ -25,7 +25,7 @@ içeren uçtan uca bir sistem.
 | **Frontend** | Jinja2 + Bootstrap 5 + sunucu tarafı SVG grafikler |
 | **Şema** | 20 tablo · 5 view · 3 trigger · 20+ indeks |
 | **SQL** | 73 SELECT + 15 INSERT/UPDATE/DELETE |
-| **Veri** | 2.726 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
+| **Veri** | 2.767 kayıt (API'den çekilen 169 ırk + üretilen işlem verisi) |
 
 ---
 
@@ -34,7 +34,7 @@ içeren uçtan uca bir sistem.
 | Dosya / klasör | Açıklama | Durum |
 |---|---|---|
 | `README.md` | Açıklama, kurulum, kullanım | ✓ |
-| `Project_Report.pdf` | Proje raporu (18 sayfa, 11 bölüm) | ✓ |
+| `Project_Report.pdf` | Proje raporu (29 sayfa, 11 bölüm) | ✓ |
 | `ER_Diagram.pdf` | ER diyagramı (20 tablo, 27 ilişki) | ✓ |
 | `TumKodlar.sql` | Şema + veri + 88 sorgu, tek dosya | ✓ |
 | `Database.bak` | Veritabanı yedeği (SQLite) | ✓ |
@@ -185,6 +185,10 @@ Ayrıca her yönetici sayfasının altında "Bu sayfada çalışan sorgular" şe
 | `Scripts/test_scenarios.py` | 20 test senaryosunu çalıştırır → `docs/test_results.json` |
 | `Scripts/smoke_test.py` | 70 kontrollük uçtan uca test |
 | `Scripts/verify.py` | 41 kontrollük gereksinim + bütünlük denetimi |
+| `Scripts/verify_sql.py` | 21 SQL tekniği kapsamasını denetler |
+| `Scripts/build_presentation.py` | `Sunum/VetCare_Sunum.pptx` sunum destesi |
+| `Scripts/build_guide.py` | `Proje_Anlatimi.pdf` — sade + teknik anlatım |
+| `Scripts/build_talk.py` | `Sunum_Metni.pdf` — konuşma metni + soru-cevap |
 
 ---
 
@@ -259,9 +263,40 @@ reddeder. Yani "stoktan fazla satış" veritabanı düzeyinde imkânsızdır.
 
 ---
 
+## Öne çıkan özellikler
+
+- **Randevu sistemi** — müşteri hayvanını seçip şube, hekim, tarih ve saat
+  belirliyor. Geçmiş tarih, Pazar günü, mesai dışı saat, aynı hekimde çakışma
+  ve sahiplik kuralları denetleniyor; planlanmış randevu iptal/ertele edilebiliyor.
+- **Ürün fotoğrafları** — 10 kategoride Wikimedia Commons/Openverse'tan alınmış
+  açık lisanslı fotoğraflar (her ürüne 3 kırpım varyasyonu), fotoğrafı olmayan
+  kategorilerde SVG illüstrasyon. Lisans ve atıflar `/gorsel-kaynaklari`
+  sayfasında (`app/image_credits.py`).
+- **İşlem kapsamı sayfası** — `/admin/islemler` ekleme, silme, güncelleme,
+  listeleme, sorgulama, analiz, görselleştirme ve raporlamanın her birini
+  ekranı, örnek SQL'i ve `query_log`'dan canlı okunan çalışma sayısıyla eşleştirir.
+- **SQL yorumları** — katalogdaki her sorgunun başına numara, ad, amaç ve
+  teknik; gövdesine satır satır ne yaptığını anlatan yorum eklenir
+  (`sql_queries.annotate_sql`).
+
+## Sunum ve anlatım belgeleri
+
+Bu belgeler `.gitignore` kapsamındadır (kişisel çalışma dosyaları); betiklerle
+yeniden üretilir:
+
+| Dosya | Betik | İçerik |
+|---|---|---|
+| `Sunum/VetCare_Sunum.pptx` · `.pdf` | `Scripts/build_presentation.py` | 21 slayt, 16:9, ekran görüntüleriyle |
+| `Proje_Anlatimi.pdf` | `Scripts/build_guide.py` | Sade anlatım + teknik anlatım + grafikler |
+| `Sunum_Metni.pdf` | `Scripts/build_talk.py` | Slayt slayt konuşma metni + 34 soru-cevap |
+
+---
+
 ## Lisans ve kaynaklar
 
 - Kod: proje teslimi için yazıldı, MIT benzeri serbest kullanım
 - Irk verisi: [Dog CEO API](https://dog.ceo/dog-api/) — açık veri
+- Ürün fotoğrafları: Wikimedia Commons / Openverse (CC0, CC BY, CC BY-SA) —
+  ayrıntı `app/image_credits.py` ve `/gorsel-kaynaklari`
 - İkonlar: Lucide (MIT)
 - Bootstrap 5 (MIT)

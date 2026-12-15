@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% from 'partials/macros.html' import pet_icon %}
+{% block title %}Randevularım{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="mb-0" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Randevularım</h1>
+    <div class="text-muted" style="font-size:12.5px">
+      Yalnızca kendi hayvanlarınızın randevuları listelenir (sahiplik filtresi)
+    </div>
+  </div>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('shop.appointment_new') }}">
+    {{ icon('plus', 14) }} Yeni randevu
+  </a>
+</div>
+
+{% if appointments %}
+<div class="card-vet">
+  <div class="table-wrap">
+    <table class="table-vet">
+      <thead>
+        <tr>
+          <th>Tarih / saat</th>
+          <th>Hayvan</th>
+          <th class="d-none d-md-table-cell">Veteriner</th>
+          <th class="d-none d-lg-table-cell">Şube</th>
+          <th>Neden</th>
+          <th>Durum</th>
+          <th class="text-end">İşlem</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+          <tr>
+            <td class="nowrap">
+              <span class="num fw-semibold">{{ a['scheduled_at']|dt('%d.%m.%Y') }}</span>
+              <div class="text-muted num" style="font-size:11px">{{ a['scheduled_at']|dt('%H:%M') }}</div>
+            </td>
+            <td>
+              <span class="d-inline-flex align-items-center gap-1">
+                <span style="color:var(--accent);display:inline-flex">{{ pet_icon(a['species'], 14) }}</span>
+                {{ a['pet_name'] }}
+              </span>
+            </td>
+            <td class="d-none d-md-table-cell text-muted nowrap">{{ a['vet_name'] }}</td>
+            <td class="d-none d-lg-table-cell text-muted nowrap">
+              {{ a['branch_name'] }}{% if a['district'] %} · {{ a['district'] }}{% endif %}
+            </td>
+            <td class="text-muted" style="max-width:220px">
+              {{ a['reason'] or '—' }}
+              {% if a['diagnosis'] %}
+                <div style="font-size:11px;color:var(--ink-3)">Teşhis: {{ a['diagnosis'] }}</div>
+              {% endif %}
+            </td>
+            <td class="nowrap">
+              <span class="status {{ STATUS_CLASS.get(a['status'], 'muted') }}">{{ STATUS_TR.get(a['status'], a['status']) }}</span>
+              {% if a['rx_count'] %}
+                <div class="text-muted" style="font-size:10.5px">{{ a['rx_count'] }} reçete</div>
+              {% endif %}
+            </td>
+            <td class="text-end nowrap">
+              {% if a['status'] == 'SCHEDULED' %}
+                <button class="btn btn-sm btn-soft" data-bs-toggle="collapse"
+                        data-bs-target="#ertele-{{ a['id'] }}" aria-expanded="false"
+                        title="Ertele">{{ icon('clock', 13) }}</button>
+                <form method="post" class="d-inline"
+                      action="{{ url_for('shop.appointment_cancel', appointment_id=a['id']) }}"
+                      onsubmit="return confirm('Randevu iptal edilsin mi?');">
+                  <button class="btn btn-sm btn-soft text-danger" type="submit" title="İptal et">
+                    {{ icon('x', 13) }}
+                  </button>
+                </form>
+              {% else %}
+                <span class="text-muted" style="font-size:11px">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% if a['status'] == 'SCHEDULED' %}
+            <tr class="collapse" id="ertele-{{ a['id'] }}">
+              <td colspan="7" style="background:var(--surface-2)">
+                <form method="post" class="d-flex flex-wrap align-items-end gap-2 py-1"
+                      action="{{ url_for('shop.appointment_reschedule', appointment_id=a['id']) }}">
+                  <div>
+                    <label class="form-label mb-1" style="font-size:11.5px">Yeni tarih</label>
+                    <input type="date" class="form-control form-control-sm" name="date" required>
+                  </div>
+                  <div>
+                    <label class="form-label mb-1" style="font-size:11.5px">Yeni saat</label>
+                    <select class="form-select form-select-sm" name="time" required>
+                      {% for h in range(9, 20) %}
+                        {% for m in [0, 30] %}
+                          <option value="{{ '%02d:%02d'|format(h, m) }}">{{ '%02d:%02d'|format(h, m) }}</option>
+                        {% endfor %}
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <button class="btn btn-sm btn-brand" type="submit">Ertele</button>
+                </form>
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <span class="icon-empty">{{ icon('calendar', 18) }}</span>
+  <div class="fw-semibold" style="color:var(--ink-2)">Henüz randevunuz yok</div>
+  <div style="font-size:12.5px">Muayene için randevu oluşturabilirsiniz.</div>
+  <a class="btn btn-sm btn-brand mt-3" href="{{ url_for('shop.appointment_new') }}">
+    {{ icon('plus', 14) }} Randevu al
+  </a>
+</div>
+{% endif %}
+{% endblock %}

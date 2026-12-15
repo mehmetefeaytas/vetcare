@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}Görsel kaynakları{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <h1 class="mb-1" style="font-size:19px;font-weight:660;letter-spacing:-.02em">Görsel kaynakları ve lisanslar</h1>
+  <div class="text-muted" style="font-size:12.5px;max-width:760px;line-height:1.65">
+    Ürün fotoğrafları Wikimedia Commons ve Openverse üzerinden alınmış
+    <strong>açık lisanslı</strong> görsellerdir. CC BY ve CC BY-SA lisansları
+    atıf zorunluluğu getirdiği için kaynak, fotoğrafçı ve lisans bilgisi bu
+    sayfada listelenir. CC0 lisanslı görsellerde atıf zorunlu değildir, yine de
+    şeffaflık için gösterilir.
+  </div>
+</div>
+
+<div class="card-vet">
+  <div class="table-wrap">
+    <table class="table-vet">
+      <thead>
+        <tr>
+          <th style="width:76px">Örnek</th>
+          <th>Kategori</th>
+          <th>Dosya</th>
+          <th>Fotoğrafçı</th>
+          <th>Lisans</th>
+          <th class="text-end">Kaynak</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in credits %}
+          <tr>
+            <td>
+              <div style="width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--border)">
+                <img src="{{ url_for('static', filename='img/products/' ~ c['slug'] ~ '.jpg') }}"
+                     alt="{{ c['category'] }}" loading="lazy"
+                     style="width:100%;height:100%;object-fit:cover">
+              </div>
+            </td>
+            <td class="fw-semibold">{{ c['category'] }}</td>
+            <td class="text-muted" style="font-size:12px">{{ c['file'] }}</td>
+            <td class="text-muted" style="font-size:12px">{{ c['artist'] }}</td>
+            <td>
+              {% if c['license']|lower == 'cc0' %}
+                <span class="badge badge-soft">CC0 · kamu malı</span>
+              {% else %}
+                <span class="badge badge-soft">{{ c['license'] }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              {% if c['page'] %}
+                <a class="btn btn-sm btn-soft" href="{{ c['page'] }}" target="_blank" rel="noopener">
+                  {{ icon('arrow-right', 12) }} Kaynak
+                </a>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card-vet mt-3">
+  <div class="card-header">{{ icon('shield', 14) }} Lisans notu</div>
+  <div class="card-body">
+    <ul class="small text-muted mb-0 ps-3" style="line-height:1.8">
+      <li><strong>CC0</strong> — kamu malı; ticari kullanım ve değiştirme serbest, atıf gerekmez.</li>
+      <li><strong>CC BY</strong> — atıf verildiği sürece ticari kullanım serbest.</li>
+      <li><strong>CC BY-SA</strong> — atıf + türev eserin aynı lisansla paylaşılması gerekir.</li>
+      <li>Görseller yalnızca eğitim amaçlı dönem projesinde kullanılmıştır.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

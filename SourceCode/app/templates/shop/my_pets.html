@@ -57,6 +57,19 @@
                   </div>
                 {% endif %}
               </div>
+              <div class="card-footer d-flex gap-2 pt-0" style="border-top:0;background:none">
+                <a class="btn btn-sm btn-soft flex-fill"
+                   href="{{ url_for('shop.pet_edit', pet_id=pet['id']) }}">
+                  {{ icon('pencil', 13) }} Düzenle
+                </a>
+                <form method="post" class="flex-fill"
+                      action="{{ url_for('shop.pet_delete', pet_id=pet['id']) }}"
+                      onsubmit="return confirm('{{ pet['name'] }} kaydı ve bağlı muayeneleri silinecek. Onaylıyor musunuz?');">
+                  <button class="btn btn-sm btn-soft text-danger w-100" type="submit">
+                    {{ icon('trash', 13) }} Sil
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         {% endfor %}

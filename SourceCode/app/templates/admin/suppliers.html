@@ -17,6 +17,7 @@
               <th>Telefon</th>
               <th>Şehir</th>
               <th class="text-center">Ürün</th>
+              <th class="text-end"></th>
             </tr>
           </thead>
           <tbody>
@@ -30,6 +31,15 @@
                 <td class="mono text-muted">{{ s['phone'] or '—' }}</td>
                 <td class="text-muted">{{ s['city'] or '—' }}</td>
                 <td class="text-center"><span class="badge badge-soft num">{{ s['product_count'] }}</span></td>
+                <td class="text-end">
+                  <form method="post" class="d-inline"
+                        action="{{ url_for('admin.supplier_delete', supplier_id=s['id']) }}"
+                        onsubmit="return confirm('Tedarikçi silinsin mi?');">
+                    <button class="btn btn-sm btn-soft text-danger" type="submit" title="Sil">
+                      {{ icon('trash', 13) }}
+                    </button>
+                  </form>
+                </td>
               </tr>
             {% endfor %}
           </tbody>

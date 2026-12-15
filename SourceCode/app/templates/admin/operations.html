@@ -1,0 +1,118 @@
+{% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}İşlem kapsamı{% endblock %}
+{% block page_title %}İşlem kapsamı{% endblock %}
+{% block page_subtitle %}Ekleme · silme · güncelleme · listeleme · sorgulama · analiz · görselleştirme · raporlama{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <div class="text-muted" style="font-size:12.5px;max-width:820px;line-height:1.6">
+      Şartname: “Uygulama veri ekleme, silme, güncelleme, listeleme, sorgulama,
+      analiz, görselleştirme ve raporlama işlemlerini desteklemelidir.”
+      Sekiz işlemin her biri aşağıda ekranı, SQL örneği ve canlı çalışma sayısıyla
+      eşleştirilmiştir.
+    </div>
+  </div>
+  <a class="btn btn-sm btn-soft" href="{{ url_for('admin.sql_log') }}">
+    {{ icon('database', 14) }} SQL günlüğü
+  </a>
+</div>
+
+{#- Özet şerit -#}
+<div class="row g-3 mb-3">
+  {% for label, value, hint in [
+      ('Toplam ifade', totals['total'], 'günlüğe yazılan SQL'),
+      ('SELECT', totals['selects'], 'listeleme · sorgulama · analiz'),
+      ('INSERT', totals['inserts'], 'ekleme'),
+      ('UPDATE', totals['updates'], 'güncelleme'),
+      ('DELETE', totals['deletes'], 'silme'),
+      ('Farklı ekran', totals['pages'], 'işlem yapılan sayfa')] %}
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="stat-card h-100">
+        <div class="stat-label">{{ label }}</div>
+        <div class="stat-value num">{{ value or 0 }}</div>
+        <div class="stat-hint">{{ hint }}</div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card-vet">
+  <div class="table-wrap">
+    <table class="table-vet align-middle">
+      <thead>
+        <tr>
+          <th style="width:44px">#</th>
+          <th style="width:190px">İşlem</th>
+          <th>Açıklama ve ekranlar</th>
+          <th style="width:260px">Örnek SQL</th>
+          <th style="width:110px" class="text-end">Canlı kanıt</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for op in operations %}
+          <tr>
+            <td class="num text-muted">{{ op['no'] }}</td>
+            <td>
+              <div class="fw-semibold d-flex align-items-center gap-2">
+                <span class="badge badge-soft mono">{{ op['statement'] }}</span>
+                {{ op['title'] }}
+              </div>
+            </td>
+            <td>
+              <div class="text-muted" style="font-size:12.5px;line-height:1.6">{{ op['desc'] }}</div>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                {% for link in op['links'] %}
+                  <a class="badge badge-soft text-decoration-none" style="font-weight:500"
+                     href="{{ link['href'] }}">{{ link['label'] }}</a>
+                {% endfor %}
+              </div>
+            </td>
+            <td>
+              <pre class="sql-block mb-0" style="max-height:150px;overflow:auto"><code>{{ op['sql'] }}</code></pre>
+            </td>
+            <td class="text-end">
+              <div class="num fw-semibold" style="font-size:15px">{{ op['runs'] }}</div>
+              <div class="text-muted" style="font-size:10.5px">bu işlemde çalıştı</div>
+              <div class="text-muted num mt-1" style="font-size:10.5px">
+                {{ op['statement_total'] }} {{ op['statement'] }} toplam
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card-vet mt-3">
+  <div class="card-header">{{ icon('shield', 14) }} Neden bu sayfa var?</div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="fw-semibold mb-1" style="font-size:13px">Kanıt veritabanından gelir</div>
+        <div class="text-muted" style="font-size:12.5px;line-height:1.6">
+          Sağdaki sayılar elle yazılmadı; uygulamanın <code class="mono">query_log</code>
+          tablosundan canlı okunur. Bir ekranı kullanıp bu sayfaya döndüğünüzde
+          sayaç artar.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fw-semibold mb-1" style="font-size:13px">Yazma işlemleri yalnızca formlardan</div>
+        <div class="text-muted" style="font-size:12.5px;line-height:1.6">
+          SQL paneli yalnızca SELECT çalıştırır. INSERT/UPDATE/DELETE yalnızca
+          yönetim ekranlarındaki doğrulanmış formlarla yapılır.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fw-semibold mb-1" style="font-size:13px">Hatalı işlem geri alınır</div>
+        <div class="text-muted" style="font-size:12.5px;line-height:1.6">
+          Çok adımlı işlemler (sipariş + kalem + satış + ödeme) tek transaction
+          içinde çalışır; biri başarısız olursa tamamı geri alınır.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -574,6 +574,19 @@ def suppliers():
     return render_template("admin/suppliers.html", suppliers=rows)
 
 
+@bp.route("/tedarikciler/<int:supplier_id>/sil", methods=("POST",))
+@role_required("admin")
+def supplier_delete(supplier_id: int):
+    """DELETE örneği: bağlı ürün varsa FK kısıtı devreye girer."""
+    try:
+        db.execute("DELETE FROM suppliers WHERE id = ?", (supplier_id,),
+                   page="admin.supplier_delete")
+        flash("Tedarikçi silindi.", "success")
+    except sqlite3.IntegrityError:
+        flash("Tedarikçiye bağlı ürün olduğu için silinemedi.", "danger")
+    return redirect(url_for("admin.suppliers"))
+
+
 # ---------------------------------------------------------------------------
 # Kullanıcılar
 # ---------------------------------------------------------------------------
@@ -848,3 +861,249 @@ def sql_log_csv():
     headers = ["ID", "Zaman", "Kullanıcı", "Rol", "Sayfa", "Tip", "Satır",
                "Süre (ms)", "SQL", "Parametreler"]
     return _csv_response([tuple(r) for r in rows], headers, "vetcare_sql_gunlugu.csv")
+
+
+# ---------------------------------------------------------------------------
+# İşlem kapsamı: ekleme / silme / güncelleme / listeleme / sorgulama /
+# analiz / görselleştirme / raporlama — her biri ekran + SQL + canlı kanıt
+# ---------------------------------------------------------------------------
+OPERATIONS = [
+    {
+        "key": "insert", "no": 1, "title": "Veri ekleme",
+        "statement": "INSERT",
+        "desc": "Yeni kayıt oluşturan tüm formlar. Her ekleme tek transaction "
+                "içinde çalışır, birleşik kayıtlar (ürün + şube stoğu) birlikte yazılır.",
+        "sql": """INSERT INTO products (sku, name, category_id, price_kurus, is_active)
+VALUES ('KTM-099', 'Yetişkin Kedi Maması 2 kg', 2, 24500, 1);""",
+        "screens": [
+            ("admin.product_new", "Ürün ekle"),
+            ("admin.categories", "Kategori ekle"),
+            ("admin.suppliers", "Tedarikçi ekle"),
+            ("admin.inventory", "Stok girişi"),
+            ("shop.appointment_new", "Randevu al"),
+            ("shop.my_pets", "Hayvan kaydı"),
+            ("staff.pos", "POS satışı"),
+        ],
+        "pages": ["admin.product_insert", "admin.product_inventory_init",
+                  "admin.category_insert", "admin.supplier_insert",
+                  "shop.appointment_insert", "shop.pet_insert",
+                  "shop.checkout_order", "staff.pos_order"],
+    },
+    {
+        "key": "update", "no": 2, "title": "Veri güncelleme",
+        "statement": "UPDATE",
+        "desc": "Kayıt düzenleme, stok düzeltme, durum değiştirme ve randevu "
+                "erteleme. UPDATE'lerin WHERE koşulunda sahiplik/rol filtresi vardır.",
+        "sql": """UPDATE products
+   SET price_kurus = 25900, is_active = 1
+ WHERE id = 42;""",
+        "screens": [
+            ("admin.product_edit", "Ürün düzenle", {"product_id": "$product_id"}),
+            ("admin.inventory", "Stok düzelt"),
+            ("admin.toggle_user", "Kullanıcı durumu", {"user_id": "$user_id"}),
+            ("admin.order_status", "Sipariş durumu", {"order_id": "$order_id"}),
+            ("staff.vet_appointment_detail", "Muayene kaydı", {"appointment_id": "$appointment_id"}),
+            ("shop.appointment_reschedule", "Randevu ertele"),
+            ("shop.pet_edit", "Hayvan düzenle"),
+        ],
+        "pages": ["admin.product_update", "admin.inventory_update",
+                  "admin.user_toggle", "admin.order_status",
+                  "staff.vet_update_appointment", "shop.appointment_reschedule",
+                  "shop.pet_update"],
+    },
+    {
+        "key": "delete", "no": 3, "title": "Veri silme",
+        "statement": "DELETE",
+        "desc": "Fiziksel silme ve iptal. Geçmiş satışı olan ürün FK kısıtı "
+                "nedeniyle silinmez, otomatik olarak pasife alınır.",
+        "sql": """DELETE FROM suppliers
+ WHERE id = 12;      -- bağlı ürün varsa FK hatası verir""",
+        "screens": [
+            ("admin.products", "Ürün sil / pasife al"),
+            ("admin.categories", "Kategori sil"),
+            ("admin.suppliers", "Tedarikçi sil"),
+            ("shop.my_pets", "Hayvan sil"),
+            ("shop.my_appointments", "Randevu iptal"),
+        ],
+        "pages": ["admin.product_delete", "admin.product_deactivate",
+                  "admin.category_delete", "admin.supplier_delete",
+                  "shop.pet_delete", "shop.appointment_cancel"],
+    },
+    {
+        "key": "list", "no": 4, "title": "Veri listeleme",
+        "statement": "SELECT",
+        "desc": "Tüm tablolar için sayfalı listeler, arama, kategori filtresi "
+                "ve rol bazlı sahiplik filtresi (? parametreli, injection'a kapalı).",
+        "sql": """SELECT p.sku, p.name, c.name AS kategori, p.price_kurus
+  FROM products p
+  JOIN categories c ON c.id = p.category_id
+ WHERE p.is_active = 1
+ ORDER BY p.name
+ LIMIT 24 OFFSET 0;""",
+        "screens": [
+            ("shop.index", "Ürün vitrini"),
+            ("admin.products", "Ürün listesi"),
+            ("admin.orders", "Siparişler"),
+            ("admin.appointments", "Randevular"),
+            ("admin.users", "Kullanıcılar"),
+            ("admin.sql_log", "SQL günlüğü"),
+        ],
+        "pages": ["shop.catalog", "admin.products_list", "admin.orders_list",
+                  "admin.appointments_list", "admin.users_list"],
+    },
+    {
+        "key": "query", "no": 5, "title": "Sorgulama",
+        "statement": "SELECT",
+        "desc": "88 sorguluk katalog: numara, ad, amaç, teknik, SQL kodu, "
+                "çalıştırma, parametre girişi, sonuç tablosu ve kayıt sayısı. "
+                "Serbest SQL yazılamaz (kontrolsüz komut engelli).",
+        "sql": """SELECT a.scheduled_at, pet.name, u.full_name AS sahip
+  FROM appointments a
+  JOIN pets  pet ON pet.id = a.pet_id
+  JOIN users u   ON u.id  = pet.owner_id
+ WHERE a.status = ?          -- parametre
+ ORDER BY a.scheduled_at;""",
+        "screens": [("explorer.index", "SQL sorgu paneli")],
+        "pages": ["explorer."],
+        "count_sql": "SELECT COUNT(*) FROM query_log WHERE page LIKE 'explorer.%'",
+    },
+    {
+        "key": "analysis", "no": 6, "title": "Analiz",
+        "statement": "SELECT",
+        "desc": "10 ileri düzey analiz: müşteri yaşam boyu değeri, RFM, stok "
+                "devir hızı, ürün kârlılığı, aylık büyüme, hekim iş yükü, "
+                "reçete dönüşümü, şube kıyaslaması, sadakat ve iade oranı.",
+        "sql": """-- Müşteri yaşam boyu değeri (CLV) ve segment
+SELECT u.full_name,
+       SUM(s.total_kurus) / 100.0                       AS clv_tl,
+       COUNT(DISTINCT o.id)                             AS siparis,
+       CASE WHEN SUM(s.total_kurus) > 500000 THEN 'VIP'
+            WHEN SUM(s.total_kurus) > 200000 THEN 'Sadık'
+            ELSE 'Yeni' END                             AS segment
+  FROM users u
+  JOIN orders o ON o.customer_id = u.id
+  JOIN sales  s ON s.order_id   = o.id
+ GROUP BY u.id
+ ORDER BY clv_tl DESC;""",
+        "screens": [("admin.reports", "Analiz raporları")],
+        "pages": ["admin.report_", "report."],
+    },
+    {
+        "key": "chart", "no": 7, "title": "Görselleştirme",
+        "statement": "SELECT",
+        "desc": "Sunucu tarafında üretilen SVG grafikler: çubuk, yatay çubuk, "
+                "çizgi, alan, halka, dağılım, ısı haritası ve histogram. "
+                "Harici JS/CDN gerekmez, çevrimdışı çalışır.",
+        "sql": """-- Grafiğe veri sağlayan toplulaştırma (halka grafik)
+SELECT c.name AS kategori,
+       SUM(oi.quantity * oi.unit_price_kurus) / 100.0 AS ciro_tl
+  FROM order_items oi
+  JOIN products   p ON p.id = oi.product_id
+  JOIN categories c ON c.id = p.category_id
+ GROUP BY c.id
+ ORDER BY ciro_tl DESC;""",
+        "screens": [("admin.dashboard", "Panel grafikleri"),
+                    ("admin.reports", "Rapor grafikleri"),
+                    ("explorer.detail", "Sorgu grafiği", {"query_id": 1})],
+        "pages": ["admin.dashboard_", "admin.chart_"],
+    },
+    {
+        "key": "report", "no": 8, "title": "Raporlama",
+        "statement": "SELECT",
+        "desc": "10 hazır rapor, CSV dışa aktarma, SQL çalışma günlüğü ve "
+                "teslim edilen PDF proje raporu (ekran görüntüleriyle).",
+        "sql": """-- R07: kritik stok raporu
+SELECT p.name AS urun, b.name AS sube,
+       i.quantity AS mevcut, i.reorder_level AS kritik
+  FROM inventory i
+  JOIN products p ON p.id = i.product_id
+  JOIN branches b ON b.id = i.branch_id
+ WHERE i.quantity <= i.reorder_level
+ ORDER BY i.quantity;""",
+        "screens": [("admin.reports", "Raporlar"),
+                    ("admin.report_detail", "Rapor detayı + CSV", {"key": "r07_kritik_stok"}),
+                    ("admin.sql_log", "SQL günlüğü")],
+        "pages": ["admin.report_", "report.", "admin.sql_log"],
+    },
+]
+
+
+def _link_samples() -> dict:
+    """Dinamik ekranlar için örnek kayıt kimlikleri (linkler 404 vermesin)."""
+    return {
+        "product_id": db.scalar("SELECT MIN(id) FROM products",
+                                page="admin.operations_sample"),
+        "appointment_id": db.scalar(
+            "SELECT MIN(id) FROM appointments WHERE status = 'COMPLETED'",
+            page="admin.operations_sample"),
+        "user_id": db.scalar("SELECT MIN(id) FROM users",
+                             page="admin.operations_sample"),
+        "order_id": db.scalar("SELECT MIN(id) FROM orders",
+                              page="admin.operations_sample"),
+    }
+
+
+def _resolve_screens(screens, samples):
+    out = []
+    for entry in screens:
+        endpoint, label = entry[0], entry[1]
+        values = entry[2] if len(entry) > 2 else {}
+        resolved = {}
+        for key, value in values.items():
+            if isinstance(value, str) and value.startswith("$"):
+                resolved[key] = samples.get(value[1:])
+            else:
+                resolved[key] = value
+        try:
+            href = url_for(endpoint, **resolved)
+        except Exception:                     # link kurulamazsa gizle
+            continue
+        out.append({"label": label, "href": href})
+    return out
+
+
+def _operation_evidence(op):
+    """Her işlem için canlı kanıt: ekranlarda kaç kez çalıştığı."""
+    if op.get("count_sql"):
+        total = db.scalar(op["count_sql"], page="admin.operations_evidence")
+    else:
+        clauses, params = [], []
+        for prefix in op["pages"]:
+            if prefix.endswith((".", "_")):
+                clauses.append("page LIKE ?")
+                params.append(prefix + "%")
+            else:
+                clauses.append("page = ?")
+                params.append(prefix)
+        total = db.scalar(
+            f"SELECT COUNT(*) FROM query_log WHERE ({' OR '.join(clauses)})",
+            params, page="admin.operations_evidence",
+        )
+    statements = db.scalar(
+        "SELECT COUNT(*) FROM query_log WHERE statement_type = ?",
+        (op["statement"],), page="admin.operations_evidence2",
+    )
+    return int(total or 0), int(statements or 0)
+
+
+@bp.route("/islemler")
+@role_required("admin")
+def operations():
+    samples = _link_samples()
+    rows = []
+    for op in OPERATIONS:
+        runs, statement_total = _operation_evidence(op)
+        rows.append({**op, "runs": runs, "statement_total": statement_total,
+                     "links": _resolve_screens(op["screens"], samples)})
+
+    totals = db.fetch_one(
+        """SELECT COUNT(*)                                                   AS total,
+                  SUM(statement_type = 'SELECT')                             AS selects,
+                  SUM(statement_type = 'INSERT')                             AS inserts,
+                  SUM(statement_type = 'UPDATE')                             AS updates,
+                  SUM(statement_type = 'DELETE')                             AS deletes,
+                  COUNT(DISTINCT page)                                       AS pages
+             FROM query_log""",
+        page="admin.operations_totals",
+    )
+    return render_template("admin/operations.html", operations=rows, totals=totals)
