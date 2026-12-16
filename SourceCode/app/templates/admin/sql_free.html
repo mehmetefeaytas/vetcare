@@ -1,0 +1,151 @@
+{% extends 'admin/layout.html' %}
+{% from 'partials/icons.html' import icon %}
+{% block title %}Serbest SELECT{% endblock %}
+{% block page_title %}Serbest SELECT konsolu{% endblock %}
+{% block page_subtitle %}Kendi yazdığınız okuma sorgusunu çalıştırın — yalnızca SELECT{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="text-muted" style="font-size:12.5px;max-width:820px;line-height:1.6">
+    Bu alan <strong>okuma amaçlıdır</strong>: tek bir <code class="mono">SELECT</code>
+    (veya <code class="mono">WITH ... SELECT</code>) yazıp çalıştırabilirsiniz.
+    <code class="mono">INSERT / UPDATE / DELETE / DROP / CREATE / PRAGMA</code> gibi
+    ifadeler burada reddedilir; veri değiştirme işlemleri yalnızca yönetim
+    ekranlarındaki formlardan yapılır. Sonuçlar en fazla {{ 200 }} satır gösterilir
+    ve {{ 3 }} saniyeyi aşan sorgular durdurulur. Çalıştırdığınız her sorgu
+    SQL günlüğüne yazılır.
+  </div>
+  <a class="btn btn-sm btn-soft" href="{{ url_for('explorer.index') }}">
+    {{ icon('database', 14) }} Hazır sorgular
+  </a>
+</div>
+
+<div class="card-vet mb-3">
+  <div class="card-header">{{ icon('database', 14) }} Sorgunuz</div>
+  <div class="card-body">
+    <form method="post">
+      <textarea class="form-control mono" name="sql" rows="7" spellcheck="false"
+                placeholder="SELECT p.name, c.name AS kategori, p.price_kurus / 100 AS fiyat_tl
+  FROM products p
+  JOIN categories c ON c.id = p.category_id
+ ORDER BY p.price_kurus DESC
+ LIMIT 10;"
+                style="font-size:12.5px;line-height:1.55;tab-size:2"
+                aria-label="SQL sorgusu">{{ sql_text }}</textarea>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <button class="btn btn-sm btn-brand" type="submit">
+          {{ icon('check', 14) }} Çalıştır
+        </button>
+        <span class="text-muted" style="font-size:11.5px">
+          Ctrl / Cmd + Enter ile de çalıştırabilirsiniz
+        </span>
+        <span class="ms-auto d-flex flex-wrap gap-1">
+          {% for label, example in [
+            ('Ürün sayısı', "SELECT COUNT(*) AS urun_sayisi FROM products"),
+            ('Kategori dağılımı', "SELECT c.name, COUNT(p.id) AS adet FROM categories c LEFT JOIN products p ON p.category_id = c.id GROUP BY c.id ORDER BY adet DESC"),
+            ('Son 5 sipariş', "SELECT o.order_no, o.order_date, u.full_name, o.status FROM orders o JOIN users u ON u.id = o.customer_id ORDER BY o.order_date DESC LIMIT 5")
+          ] %}
+            <button class="btn btn-sm btn-soft" type="button" data-sql="{{ example }}">
+              {{ label }}
+            </button>
+          {% endfor %}
+        </span>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if error %}
+  <div class="alert alert-danger" style="font-size:13px">
+    <strong>Çalıştırılamadı:</strong> {{ error }}
+  </div>
+{% endif %}
+
+{% if ran and not error %}
+  <div class="card-vet">
+    <div class="card-header">
+      {{ icon('chart', 14) }} Sonuç
+      <span class="ms-auto text-muted" style="font-size:12px;font-weight:400">
+        {{ rows|length }} satır{% if truncated %} (ilk {{ 200 }} gösteriliyor){% endif %}
+        · {{ '%.1f'|format(elapsed) }} ms
+      </span>
+    </div>
+    <div class="table-wrap">
+      {% if rows %}
+        <table class="table-vet tbl-compact">
+          <thead>
+            <tr>
+              <th style="width:44px">#</th>
+              {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td class="num text-muted">{{ loop.index }}</td>
+                {% for h in headers %}
+                  <td class="mono" style="font-size:11.5px">
+                    {{ row[h] if row[h] is not none else 'NULL' }}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty-state">
+          <span class="icon-empty">{{ icon('inbox', 18) }}</span>
+          <div class="fw-semibold" style="color:var(--ink-2)">Sorgu çalıştı, satır dönmedi</div>
+          <div style="font-size:12.5px">Koşulu gevşetmeyi deneyebilirsiniz.</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+<div class="card-vet mt-3">
+  <div class="card-header">{{ icon('shield', 14) }} Neden sınırlı?</div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="fw-semibold mb-1" style="font-size:13px">Veri değiştiremez</div>
+        <div class="text-muted" style="font-size:12.5px;line-height:1.6">
+          Yalnızca okuma yapılır. Yazma işlemleri yönetim ekranlarından geçer;
+          böylece iş kuralları, kısıtlar ve denetim kaydı atlanmaz.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fw-semibold mb-1" style="font-size:13px">Kaynağı tüketemez</div>
+        <div class="text-muted" style="font-size:12.5px;line-height:1.6">
+          {{ 200 }} satır sınırı ve {{ 3 }} saniye zaman aşımı var; yanlışlıkla
+          yazılan dev bir birleştirme sunucuyu kilitlemez.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fw-semibold mb-1" style="font-size:13px">İz bırakır</div>
+        <div class="text-muted" style="font-size:12.5px;line-height:1.6">
+          Her çalıştırma <code class="mono">query_log</code> tablosuna yazılır;
+          SQL günlüğünde <code class="mono">explorer.serbest</code> sayfası
+          olarak görünür.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var area = document.querySelector('textarea[name=sql]');
+    area.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { this.form.submit(); }
+    });
+    document.querySelectorAll('button[data-sql]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        area.value = btn.dataset.sql;
+        area.focus();
+      });
+    });
+  })();
+</script>
+{% endblock %}

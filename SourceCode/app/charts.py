@@ -330,9 +330,11 @@ def build_chart(spec: dict, headers: list, rows: list) -> dict | None:
     if builder is None:
         return None
 
+    svg = builder(pairs).replace('class="chart-svg"',
+                                 f'class="chart-svg" data-chart="{kind}"', 1)
     return {
         "type": kind,
         "title": spec.get("title", ""),
-        "svg": builder(pairs),
+        "svg": svg,
         "point_count": len(pairs),
     }

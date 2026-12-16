@@ -161,6 +161,21 @@ her minimum sayı karşılanır ve bu otomatik denetlenir.
 INSERT / UPDATE / DELETE komutları **yalnızca kod olarak** gösterilir; bunlar
 yönetim ekranlarında çalışır (ödev: "kontrolsüz SQL komutları çalıştırılmamalıdır").
 
+### Serbest SELECT konsolu (`/admin/sorgular/serbest`)
+
+Hocanın kendi yazdığı SELECT sorgusunu çalıştırabilmesi için ayrı bir okuma
+alanı vardır:
+
+- Yalnızca **tek bir `SELECT` / `WITH ... SELECT`** ifadesi kabul edilir.
+- `INSERT / UPDATE / DELETE / DROP / ALTER / CREATE / PRAGMA / ATTACH / VACUUM`
+  gibi yazma ve şema ifadeleri, çoklu ifadeler (`;` ile ayrılmış) reddedilir.
+- Metin sabiti içindeki kelimeler (`SELECT 'DELETE FROM ...' AS metin`)
+  yanlışlıkla reddedilmez (yorumlar ve tırnaklı sabitler taranmadan önce temizlenir).
+- Sonuç en fazla **200 satır** gösterilir; **3 saniyeyi** aşan sorgular
+  `set_progress_handler` ile durdurulur.
+- Her çalıştırma `query_log` tablosuna `explorer.serbest` sayfası olarak yazılır.
+- Yalnızca yönetici rolü erişebilir; kasiyer / veteriner / müşteri yönlendirilir.
+
 ### SQL günlüğü
 
 Uygulamanın çalıştırdığı **her** SQL ifadesi `query_log` tablosuna yazılır:
@@ -186,6 +201,7 @@ Ayrıca her yönetici sayfasının altında "Bu sayfada çalışan sorgular" şe
 | `Scripts/smoke_test.py` | 70 kontrollük uçtan uca test |
 | `Scripts/verify.py` | 41 kontrollük gereksinim + bütünlük denetimi |
 | `Scripts/verify_sql.py` | 21 SQL tekniği kapsamasını denetler |
+| `Scripts/audit.py` | Hoca denetimi: şartname · rol×sayfa matrisi · bağlantı taraması · form/işlem akışları · serbest SELECT (83 kontrol) → `docs/audit_results.json` |
 | `Scripts/build_presentation.py` | `Sunum/VetCare_Sunum.pptx` sunum destesi |
 | `Scripts/build_guide.py` | `Proje_Anlatimi.pdf` — sade + teknik anlatım |
 | `Scripts/build_talk.py` | `Sunum_Metni.pdf` — konuşma metni + soru-cevap |

@@ -1,0 +1,506 @@
+{
+ "generated_at": "2026-12-16T21:35:16",
+ "total": 83,
+ "passed": 83,
+ "failed": 0,
+ "results": [
+  {
+   "section": "şartname",
+   "name": "En az 10 ilişkili tablo",
+   "ok": true,
+   "detail": "20 tablo"
+  },
+  {
+   "section": "şartname",
+   "name": "1-1 / 1-N / N-N ilişkileri",
+   "ok": true,
+   "detail": "cashiers.user_id UNIQUE · order_items.order_id · product_suppliers"
+  },
+  {
+   "section": "şartname",
+   "name": "PK / FK / NOT NULL / UNIQUE / CHECK / DEFAULT",
+   "ok": true,
+   "detail": "altı kısıt türü de şemada"
+  },
+  {
+   "section": "şartname",
+   "name": "1.000+ gerçekçi kayıt",
+   "ok": true,
+   "detail": "2807 kayıt"
+  },
+  {
+   "section": "şartname",
+   "name": "API'den otomatik veri",
+   "ok": true,
+   "detail": "169 ırk"
+  },
+  {
+   "section": "şartname",
+   "name": "21 SQL tekniği kapsaması",
+   "ok": true,
+   "detail": "21/21"
+  },
+  {
+   "section": "şartname",
+   "name": "10+ ileri analiz",
+   "ok": true,
+   "detail": "10 analiz"
+  },
+  {
+   "section": "şartname",
+   "name": "10+ hazır rapor",
+   "ok": true,
+   "detail": "10 rapor"
+  },
+  {
+   "section": "şartname",
+   "name": "10+ iş kuralı",
+   "ok": true,
+   "detail": "15 kural"
+  },
+  {
+   "section": "şartname",
+   "name": "10+ test senaryosu",
+   "ok": true,
+   "detail": "20/20 başarılı"
+  },
+  {
+   "section": "şartname",
+   "name": "5+ view / 3+ trigger / 15+ indeks",
+   "ok": true,
+   "detail": "5 view · 3 trigger · 20 indeks"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: README.md",
+   "ok": true,
+   "detail": "12 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Project_Report.pdf",
+   "ok": true,
+   "detail": "4985 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: ER_Diagram.pdf",
+   "ok": true,
+   "detail": "180 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: TumKodlar.sql",
+   "ok": true,
+   "detail": "540 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Database.bak",
+   "ok": true,
+   "detail": "1548 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: SourceCode/",
+   "ok": true,
+   "detail": "0 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Data/breeds.csv",
+   "ok": true,
+   "detail": "8 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Scripts/",
+   "ok": true,
+   "detail": "0 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Sunum/VetCare_Sunum.pptx",
+   "ok": true,
+   "detail": "1454 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Proje_Anlatimi.pdf",
+   "ok": true,
+   "detail": "630 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "dosya: Sunum_Metni.pdf",
+   "ok": true,
+   "detail": "444 KB"
+  },
+  {
+   "section": "şartname",
+   "name": "Dashboard 5+ KPI",
+   "ok": true,
+   "detail": "8 KPI"
+  },
+  {
+   "section": "şartname",
+   "name": "5+ farklı grafik tipi",
+   "ok": true,
+   "detail": "area, bar, donut, hbar, histogram"
+  },
+  {
+   "section": "roller",
+   "name": "Rol × sayfa matrisi (39 sayfa × 5 rol)",
+   "ok": true,
+   "detail": "tümü beklenen durumda"
+  },
+  {
+   "section": "roller",
+   "name": "Yönetici POS'a kasiyer profili olmadan girince yönlendiriliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "roller",
+   "name": "Kasiyer POS'a erişebiliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "roller",
+   "name": "Olmayan kayıtlar 404 döndürüyor",
+   "ok": true,
+   "detail": "[404, 404, 404, 404]"
+  },
+  {
+   "section": "bağlantılar",
+   "name": "İç bağlantı taraması (528 bağlantı)",
+   "ok": true,
+   "detail": "kırık bağlantı yok"
+  },
+  {
+   "section": "işlem",
+   "name": "Ürün ekleme (INSERT + şube stok satırları)",
+   "ok": true,
+   "detail": "id=69"
+  },
+  {
+   "section": "işlem",
+   "name": "Ürün güncelleme (UPDATE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Ürün silme (DELETE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Satılmış ürün silinemez → pasife alınır (ON DELETE RESTRICT)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Kategori ekleme (INSERT)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Kategori silme (DELETE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Tedarikçi ekleme (INSERT)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Bağlı ürünü olan tedarikçi silinemez (FK)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Tedarikçi silme (DELETE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Stok güncelleme (UPDATE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Negatif stok reddediliyor (CHECK)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Kullanıcı aktif/pasif (UPDATE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Sipariş durumu değiştirme (UPDATE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Hayvan kaydı ekleme (INSERT)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Hayvan kaydı güncelleme (UPDATE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Randevu oluşturma (INSERT)",
+   "ok": true,
+   "detail": "id=88"
+  },
+  {
+   "section": "işlem",
+   "name": "Aynı hekim/saat çakışması engelleniyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Geçmiş tarihe randevu engelleniyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Pazar günü randevu engelleniyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Randevu erteleme (UPDATE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Randevu iptal (UPDATE status=CANCELLED)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Başkasının hayvanı adına randevu engelleniyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Hayvan silme (DELETE + randevu cascade)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Sepete ekleme (session)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Sepet adet güncelleme",
+   "ok": true,
+   "detail": "adet=2"
+  },
+  {
+   "section": "işlem",
+   "name": "Sipariş tamamlama (orders + items + sales + payments tek transaction)",
+   "ok": true,
+   "detail": "id=343"
+  },
+  {
+   "section": "işlem",
+   "name": "Sipariş stoğu düşürüyor (trigger)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Sepetten çıkarma",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "POS satışı (kasa)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Muayene kaydı (UPDATE appointments)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Reçete oluşturma (prescriptions + items)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Bir muayeneye ikinci reçete engelleniyor (UNIQUE)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Müşteri yönetim formuna yazamıyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Müşteri ürün silemiyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "işlem",
+   "name": "Veteriner SQL günlüğünü göremiyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Kendi yazılan SELECT çalışıyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "WITH ... SELECT çalışıyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Boş sonuç düzgün gösteriliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Hatalı tablo adı anlaşılır hata veriyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "DELETE reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "UPDATE reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "INSERT reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "DROP reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "PRAGMA reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "çoklu ifade reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "CREATE reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "ATTACH reddediliyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Reddedilen ifade veriyi değiştirmiyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "UNION / ifade çok satır üretiyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Metin sabiti içindeki yasak kelime yanlışlıkla reddedilmiyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Ağır sorgu zaman aşımıyla durduruluyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Serbest sorgular query_log'a yazılıyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Müşteri serbest konsola erişemiyor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "section": "serbest SQL",
+   "name": "Kasiyer serbest konsola erişemiyor",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -55,6 +55,9 @@
         <a class="btn btn-sm btn-light border" href="{{ url_for('explorer.index') }}">Temizle</a>
       {% endif %}
     </form>
+    <a class="btn btn-sm btn-brand" href="{{ url_for('explorer.free_query') }}">
+      {{ icon('database', 13) }} Serbest SELECT
+    </a>
     <span class="text-muted small">{{ items|length }} sorgu</span>
   </div>
 

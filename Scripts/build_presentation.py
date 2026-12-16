@@ -624,8 +624,8 @@ bullets(s, Inches(8.85), Inches(2.1), Inches(3.7), Inches(3), [
     "CSV olarak indirilebilir.",
 ], size=10.5, gap=0.72)
 text(s, Inches(8.85), Inches(5.9), Inches(3.7), Inches(0.7),
-     "Serbest SQL kutusu yok: kullanıcı yalnızca katalogdaki sorguları "
-     "parametreyle çalıştırır.", size=9.5, color=MUTED, italic=True, spacing=1.3)
+     "Ayrıca serbest SELECT konsolu: kendi SELECT'inizi çalıştırın; "
+     "yazma ifadeleri reddedilir.", size=9.5, color=MUTED, italic=True, spacing=1.3)
 footer(s)
 page_no(s, 12)
 

@@ -282,11 +282,13 @@ yorum satırları ekledik.""",
         "say": """Bu panel ödevin 9.3 maddesinin birebir karşılığı: soldan sorguyu
 seçiyorsunuz, SQL kodu yorumlarıyla görünüyor, parametre gerekiyorsa girip
 çalıştırıyorsunuz, sonuç tablosu ve kayıt sayısı geliyor, isterseniz CSV
-indiriyorsunuz. Burada bilinçli bir kısıt var: serbest SQL kutusu yok.
-Kullanıcı yalnızca katalogdaki sorguları parametreyle çalıştırabiliyor; bu da
-şartnamedeki "kontrolsüz SQL komutu çalıştırılmamalı" kuralının karşılığı.
-DML ifadeleri sadece kod olarak görünür, gerçek işlem yönetim ekranından yapılır.""",
-        "chips": [("Demo", "Bir sorgu çalıştırıp sonucu göstereceğim")],
+indiriyorsunuz. Bir de serbest SELECT konsolu var: kendi yazdığınız SELECT
+sorgusunu buraya yazıp çalıştırabiliyorsunuz. Yalnızca okuma yapılabiliyor;
+INSERT, UPDATE, DELETE gibi ifadeler reddediliyor, sonuç 200 satırla ve sorgu
+3 saniyeyle sınırlanıyor. Şartnamedeki "kontrolsüz SQL komutu çalıştırılmamalı"
+kuralının karşılığı bu: DML ifadeleri yalnızca yönetim ekranlarındaki formlardan
+çalışır, serbest alanda ise sadece SELECT kabul edilir.""",
+        "chips": [("Demo", "Katalogdan bir sorgu + serbest SELECT konsolunda kendi SELECT'imi çalıştıracağım")],
     },
     {
         "no": 13, "title": "İleri analiz", "time": "35 sn",

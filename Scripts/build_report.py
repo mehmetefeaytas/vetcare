@@ -301,7 +301,11 @@ def build() -> None:
     SQL tekniği, tam SQL kodu, çalıştırma butonu, varsa parametre alanları,
     sonuç tablosu ve kayıt sayısı gösterilir. Ayrıca {dml_count} INSERT / UPDATE
     / DELETE komutu kod olarak dokümante edilir; bunlar yönetim ekranlarında
-    çalışır (kontrolsüz DML yürütülmez).
+    çalışır (kontrolsüz DML yürütülmez). Ayrıca <strong>Serbest SELECT
+    konsolu</strong> (<code>/admin/sorgular/serbest</code>) ile kullanıcı kendi
+    yazdığı tek bir SELECT / WITH sorgusunu çalıştırabilir: yazma ifadeleri
+    reddedilir, sonuç 200 satır ve 3 saniye ile sınırlanır, her çalıştırma
+    SQL günlüğüne yazılır.
   </p>
 </section>
 """)
@@ -764,6 +768,12 @@ ORDER BY adet DESC;</pre>
     <figure>{_img_tag("16-my-appointments.png", "Randevularım")}
       <figcaption>Şekil 15. Müşterinin randevu listesi; iptal ve erteleme.</figcaption></figure>
   </div>
+  <figure>
+    {_img_tag("17-free-select.png", "Serbest SELECT konsolu — kendi sorgunuzu çalıştırın")}
+    <figcaption>Şekil 16. Serbest SELECT konsolu: kullanıcının yazdığı tek bir
+    SELECT / WITH sorgusu çalıştırılır; yazma ifadeleri reddedilir, sonuç satır
+    sayısı ve süre gösterilir, her çalıştırma SQL günlüğüne yazılır.</figcaption>
+  </figure>
 
   <h3>7.3 Dashboard: KPI ve grafikler</h3>
   <p>

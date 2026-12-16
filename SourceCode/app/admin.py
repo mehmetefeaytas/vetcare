@@ -577,13 +577,26 @@ def suppliers():
 @bp.route("/tedarikciler/<int:supplier_id>/sil", methods=("POST",))
 @role_required("admin")
 def supplier_delete(supplier_id: int):
-    """DELETE örneği: bağlı ürün varsa FK kısıtı devreye girer."""
+    """DELETE örneği: bağlı ürün varsa silme engellenir.
+
+    Şemadaki FK `ON DELETE SET NULL` olduğu için veritabanı silmeye izin verir
+    ve ürünlerin tedarikçi bağını boşaltır. Kayıt sahipliğini korumak için
+    uygulama katmanında bağlı ürün kontrolü yapıyoruz: ürünü olan tedarikçi
+    silinemez, önce ürünlerin tedarikçisi değiştirilmelidir.
+    """
+    product_count = db.scalar(
+        "SELECT COUNT(*) FROM products WHERE supplier_id = ?",
+        (supplier_id,), page="admin.supplier_product_count")
+    if product_count:
+        flash(f"Bu tedarikçiye bağlı {product_count} ürün var; silinemedi. "
+              "Önce ürünlerin tedarikçisini değiştirin.", "danger")
+        return redirect(url_for("admin.suppliers"))
     try:
         db.execute("DELETE FROM suppliers WHERE id = ?", (supplier_id,),
                    page="admin.supplier_delete")
         flash("Tedarikçi silindi.", "success")
     except sqlite3.IntegrityError:
-        flash("Tedarikçiye bağlı ürün olduğu için silinemedi.", "danger")
+        flash("Tedarikçi silinemedi: bağlı kayıt var.", "danger")
     return redirect(url_for("admin.suppliers"))
 
 

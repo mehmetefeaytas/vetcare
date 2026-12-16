@@ -28,6 +28,8 @@
   <a class="admin-link {{ 'active' if ep in ['explorer.index', 'explorer.detail'] }}"
      href="{{ url_for('explorer.index') }}">{{ icon('database') }} SQL sorguları
      <span class="count">88</span></a>
+  <a class="admin-link {{ 'active' if ep == 'explorer.free_query' }}"
+     href="{{ url_for('explorer.free_query') }}">{{ icon('search') }} Serbest SELECT</a>
   <a class="admin-link {{ 'active' if ep == 'admin.sql_log' }}" href="{{ url_for('admin.sql_log') }}">
     {{ icon('database') }} SQL günlüğü</a>
 

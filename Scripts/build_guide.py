@@ -628,9 +628,12 @@ gibi. Her sorgu aynı biçimde başlar: numara, ad, amaç, teknik, tip.</p>
  [["Temel sorgular", "40", "WHERE, JOIN, GROUP BY, HAVING"],
   ["İleri analiz / filtre / rapor", "28", "CLV, RFM, parametreli sorgular"],
   ["DML", str(S["dml"]), "Ekleme, güncelleme, silme"]], wide=True)}
-<p style="font-size:9.5pt;margin-bottom:0"><b>Serbest SQL yok.</b> Panel boş
-sorgu kutusu kabul etmiyor; yalnızca katalogdaki sorgular parametreyle
-çalışıyor.</p>
+<p style="font-size:9.5pt;margin-bottom:0"><b>Serbest SELECT konsolu.</b>
+Katalogdaki sorguların yanında, kendi yazdığınız sorguyu çalıştırabileceğiniz
+bir okuma kutusu da var (<code>/admin/sorgular/serbest</code>). Yalnızca tek
+bir <code>SELECT</code> / <code>WITH ... SELECT</code> kabul edilir; yazma
+ifadeleri reddedilir, sonuç 200 satırla ve sorgu 3 saniyeyle sınırlanır.
+Çalışan her ifade SQL günlüğüne yazılır.</p>
 
 ''')
 
