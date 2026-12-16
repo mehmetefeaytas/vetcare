@@ -29,6 +29,10 @@
     </form>
 
     <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
+      <a class="btn btn-sm btn-soft d-lg-none" href="{{ url_for('shop.appointment_new') }}"
+         title="Randevu al" aria-label="Randevu al">
+        {{ icon('calendar', 15) }}
+      </a>
       <a class="btn btn-sm btn-soft position-relative" href="{{ url_for('shop.cart') }}">
         {{ icon('cart', 15) }}
         <span class="d-none d-sm-inline">Sepetim</span>
@@ -92,6 +96,10 @@
              href="{{ url_for('shop.index', kategori=c['id']) }}">{{ c['name'] }}</a>
         {% endfor %}
       {% endif %}
+      <a class="nav-cta {{ 'active' if request.endpoint == 'shop.appointment_new' }}"
+         href="{{ url_for('shop.appointment_new') }}">
+        {{ icon('calendar', 14) }} Randevu Al
+      </a>
       {% if current_user and 'customer' in current_roles %}
         <a href="{{ url_for('shop.my_orders') }}">Siparişlerim</a>
         <a href="{{ url_for('shop.my_pets') }}">Hayvanlarım</a>
