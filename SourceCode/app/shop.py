@@ -380,6 +380,9 @@ def my_pets():
                 page="shop.pet_insert",
             )
             flash(f"{name} kaydı oluşturuldu.", "success")
+        next_url = request.form.get("next") or ""
+        if next_url.startswith("/") and not next_url.startswith("//"):
+            return redirect(next_url)
         return redirect(url_for("shop.my_pets"))
 
     pets = db.fetch_all(

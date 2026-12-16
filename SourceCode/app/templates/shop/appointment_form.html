@@ -13,14 +13,49 @@
 
 <div class="row g-3">
   <div class="col-lg-7">
+    {% if not pets %}
+      <div class="card-vet mb-3" style="border-color:var(--accent)">
+        <div class="card-header">{{ icon('plus', 14) }} Önce hayvan kaydı gerekli</div>
+        <div class="card-body">
+          <div class="alert alert-warning mb-3" style="font-size:12.5px">
+            <div class="fw-semibold mb-1">Henüz kayıtlı hayvanınız yok</div>
+            Randevu alabilmek için önce bir hayvan kaydı oluşturmalısınız.
+            Aşağıdaki hızlı formla ekleyin ya da
+            <a href="{{ url_for('shop.my_pets') }}" class="fw-semibold" style="color:var(--accent)">Hayvanlarım</a>
+            sayfasından detaylı kayıt açın.
+          </div>
+          <form method="post" action="{{ url_for('shop.my_pets') }}" class="row g-2 align-items-end">
+            <input type="hidden" name="next" value="{{ url_for('shop.appointment_new') }}">
+            <div class="col-md-4">
+              <label class="form-label" for="quick_name">Ad</label>
+              <input class="form-control" id="quick_name" name="name" required maxlength="60"
+                     placeholder="Örn. Boncuk">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="quick_species">Tür</label>
+              <select class="form-select" id="quick_species" name="species">
+                {% for s in ['Kedi', 'Köpek', 'Kuş', 'Tavşan', 'Diğer'] %}
+                  <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="quick_breed">Irk (isteğe bağlı)</label>
+              <input class="form-control" id="quick_breed" name="breed" maxlength="60">
+            </div>
+            <div class="col-12">
+              <button class="btn btn-brand w-100" type="submit">
+                {{ icon('check', 14) }} Kaydı oluştur ve devam et
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+
     <form method="post" class="card-vet">
       <div class="card-header">{{ icon('stethoscope', 14) }} Randevu bilgileri</div>
       <div class="card-body">
-        {% if not pets %}
-          <div class="alert alert-warning mb-3" style="font-size:12.5px">
-            Randevu alabilmek için önce bir hayvan kaydı oluşturmalısınız.
-          </div>
-        {% endif %}
 
         <div class="row g-3">
           <div class="col-md-6">
